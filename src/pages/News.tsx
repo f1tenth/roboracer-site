@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import Section from "../components/ui/Section";
 import SectionHeader from "../components/ui/SectionHeader";
 import Button from "../components/ui/Button";
@@ -8,6 +9,8 @@ import TagFilter from "../components/ui/TagFilter";
 import NewsCard from "../components/news/NewsCard";
 import NewsLead from "../components/news/NewsLead";
 import NewsEmpty from "../components/news/NewsEmpty";
+import WriteNudge from "../components/news/WriteNudge";
+import { nudgeWasClosed, rememberNudgeClosed } from "../components/news/nudgeState";
 import { eventLabel, formatIsoDate, loadNewsFeed, type NewsFeed, type NewsItem } from "../components/news/newsData";
 import { useDesktop } from "../lib/motion";
 
@@ -23,8 +26,10 @@ const LINK =
  * /research pattern: four fills two rows of the two-column grid). */
 const PER_YEAR = 4;
 /** The newest year opens with more: Cedric's call (2026-09-26), so its visible
- * run ends at UPenn's ICRA 2026 post and only the last two 2026 items fold. */
-const NEWEST_YEAR_OPEN = 14;
+ * run ends at UPenn's ICRA 2026 post and only the last two 2026 items fold.
+ * Fifteen since the AuRoRus post took the lead (2026-11-17): the IFAC 2026
+ * story it replaced there is a card in this run again. */
+const NEWEST_YEAR_OPEN = 15;
 /** On a phone only the newest years open; every older year is its heading,
  * its count and a closed fold. With the history back to 2016 (74 items) the
  * phone page was far past 12,000 px with every year open. */
@@ -109,6 +114,7 @@ export default function News() {
   const [feed, setFeed] = useState<NewsFeed | null>(null);
   const [failed, setFailed] = useState(false);
   const [tag, setTag] = useState<string | null>(null);
+  const [nudgeClosed, setNudgeClosed] = useState(nudgeWasClosed);
 
   useEffect(() => {
     let live = true;
@@ -176,12 +182,24 @@ export default function News() {
           phone it starts a rem under the bar, like the About and Race heroes,
           instead of a full section's padding down. */}
       <Section width="page" className="compact:pt-4" aria-labelledby="news-title">
+        {/* The page's label, and across from it the way in to the post
+            writer once the floating note (WriteNudge, below) has been
+            closed: the note is the invitation, this button is what is left
+            of it, so the way in never disappears and is never shown twice. */}
+        <div className="mb-4 flex min-h-9 flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <p className="flex items-center gap-2 font-mono text-small text-text-muted">
+            <span aria-hidden="true" className="h-1 w-1 bg-ink-950" />
+            <span>News</span>
+          </p>
+          {nudgeClosed && (
+            <Button href="/news/write" size="sm" className="coarse:min-h-11">
+              Write your own post
+              <span aria-hidden="true">&rarr;</span>
+            </Button>
+          )}
+        </div>
         <div className="grid gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
-            <p className="mb-4 flex items-center gap-2 font-mono text-small text-text-muted">
-              <span aria-hidden="true" className="h-1 w-1 bg-ink-950" />
-              <span>News</span>
-            </p>
             <h1
               id="news-title"
               className="max-w-[18ch] font-display text-display-xl font-semibold text-text-strong"
@@ -307,7 +325,7 @@ export default function News() {
                   sticks only where the window is tall enough to spare the
                   band (a landscape phone lost 38% of its height to bar plus
                   year), flush under the bar so no card text shows between.
-                  The newest year opens with fourteen, every other year with
+                  The newest year opens with fifteen, every other year with
                   four, and each folds the rest; on a phone the years before
                   the newest two are closed folds. A filter shows every match. */}
               {byYear.map(([year, group], index) => (
@@ -362,9 +380,25 @@ export default function News() {
                 </a>
                 .
               </p>
+              <p className="text-small text-text-body">
+                A longer story to tell?{" "}
+                <Link to="/news/write" className={LINK}>
+                  Write your own post
+                </Link>
+                .
+              </p>
             </div>
           </div>
         </Section>
+      )}
+
+      {!nudgeClosed && (
+        <WriteNudge
+          onClose={() => {
+            rememberNudgeClosed();
+            setNudgeClosed(true);
+          }}
+        />
       )}
     </div>
   );

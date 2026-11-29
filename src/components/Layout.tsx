@@ -18,12 +18,14 @@ const TITLES: Record<string, string> = {
   "/learn/courses": "Courses - RoboRacer",
   "/learn/teach": "Teach the course - RoboRacer",
   "/news": "News - RoboRacer",
+  "/news/write": "Write a post - RoboRacer",
   "/race": "Race - RoboRacer",
   "/research": "Research - RoboRacer",
   "/rules": "Competition rules - RoboRacer",
   "/chat": "Chat - RoboRacer",
   "/assembly": "The car, part by part - RoboRacer",
   "/styleguide": "Style guide - RoboRacer",
+  "/3d": "RoboRacer is going 3D",
 };
 
 export default function Layout() {
