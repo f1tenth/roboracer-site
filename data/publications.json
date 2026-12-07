@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-17",
+  "updated": "2026-12-07",
   "scholar_query_url": "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C39&q=f1tenth+%7C+roboracer+&btnG=",
   "tags": [
     {
@@ -242,6 +242,42 @@
       "featured_order": 8,
       "row_thumbnail": "/media/research/research-elgouhary-2026-learning-row-320.webp",
       "row_thumbnail_large": "/media/research/research-elgouhary-2026-learning-fig-1600.webp"
+    },
+    {
+      "id": "clement-2026-roboracer",
+      "title": "RoboRacer Arena: Specification-Driven Track Construction for Autonomous Racing",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "Agnes Poks",
+        "Ezio Bartocci"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "sim-to-real",
+        "reinforcement-learning"
+      ],
+      "featured": true,
+      "status": "published",
+      "added": "2026-12-07",
+      "source": "arxiv",
+      "arxiv": "2608.23040",
+      "url": "https://arxiv.org/abs/2608.23040",
+      "pdf": "https://arxiv.org/pdf/2608.23040",
+      "abstract": "Learning-based autonomous racing relies on diverse training environments, yet constructing a new track requires geometric design, validation, and simulation-asset generation. This coupling makes track geometry difficult to vary systematically during policy training and evaluation. To address this limitation, we present RoboRacer Arena, a specification-driven pipeline that exposes track geometry as an explicit experimental variable. Starting from natural-language requirements, a seeded coverage-guided constructor generates closed-loop layouts, validates the exported occupancy maps, and automatically builds the corresponding Isaac Sim environments. The same interface admits recorded maps and scaled circuits, yielding an initial reference collection of 130 tracks. Across our evaluation, RoboRacer Arena achieves the highest valid-map generation rate among the tested construction procedures under their respective computational budgets and converts eight benchmark maps into simulation assets in less than 2.5 seconds each. We further reconstruct the RoboRacer vehicle as a CAD and USD asset and use it for parallel residual-policy training and deployment on the physical platform. In physical experiments, policies trained with RoboRacer Arena complete ten consecutive laps at command settings up to four times the nominal training speed. These results demonstrate that explicit track requirements can be connected to validated simulation assets and physical evaluation within a reproducible autonomous-racing workflow.",
+      "summary": "Turns plain-language track requirements into validated maps and Isaac Sim scenes, building a set of 130 tracks; a residual policy trained across them completes ten straight laps on a physical RoboRacer car at commands up to four times its training speed.",
+      "institutions": [
+        "TU Wien",
+        "AIT Austrian Institute of Technology"
+      ],
+      "notes": "added 2026-12-07 at Cedric's request (arXiv abs link 2608.23040v2); resolved through scripts/resolve_paper.py on arXiv 2608.23040 (arXiv API, v2 of 2026-10-08, first version 2026-08-24; Semantic Scholar answered 429). TU Wien, Vienna (Clement also AIT Austrian Institute of Technology). The arXiv comment says submitted to ICRA 2027, so the venue stays arXiv until it is accepted; no DOI or journal reference. The paper opens with 'RoboRacer, formerly F1TENTH' and cites the F1TENTH platform paper; it rebuilds the RoboRacer car as a CAD and USD asset, trains residual PPO in Isaac Lab and deploys it on the physical car (GP Track A, TU Wien hall). License CC BY 4.0 (arXiv). Abstract verbatim from the arXiv API, 2026-12-07. Featured at Cedric's request (2026-12-07); placed right after the xLAB papers, ahead of the October 2026 featured set, so it leads the non-xLAB featured cards.",
+      "figure": "/media/research/research-clement-2026-roboracer-fig-1600.webp",
+      "thumbnail": "/media/research/research-clement-2026-roboracer-1200.webp",
+      "row_thumbnail": "/media/research/research-clement-2026-roboracer-row-320.webp",
+      "row_thumbnail_large": "/media/research/research-clement-2026-roboracer-fig-1600.webp"
     },
     {
       "id": "ilie-2026-race",
