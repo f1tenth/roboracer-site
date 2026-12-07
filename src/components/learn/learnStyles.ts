@@ -23,6 +23,11 @@ export const UNDER_NAV = "scroll-mt-[calc(var(--spacing-nav)+1rem)]";
 export const FOLD_SUMMARY =
   "flex cursor-pointer list-none items-baseline gap-x-4 gap-y-1 py-5 text-text-strong transition-colors hover:text-rr-violet [&::-webkit-details-marker]:hidden";
 
+/** The same summary on ink (the /3d race questions): light text, the AA
+ * accent on hover, a light focus ring (violet is too dark on ink). */
+export const FOLD_SUMMARY_INK =
+  "flex cursor-pointer list-none items-baseline gap-x-4 gap-y-1 py-5 text-text-on-ink transition-colors hover:text-rr-magenta-bright focus-visible:outline-text-on-ink [&::-webkit-details-marker]:hidden";
+
 /** A sub-block heading inside a section (course page columns, teach steps). */
 export const BLOCK_TITLE = "font-display text-display-s font-semibold text-text-strong";
 
