@@ -153,6 +153,23 @@
     "event_link": {
       "label": "See it on the ICRA 2027 site",
       "href": "https://2027.ieee-icra.org/program/competitions/#RoboRacerAutonomous"
-    }
+    },
+    "faq_heading": "Questions about the 3D tracks",
+    "faq": [
+      {
+        "id": "icra-2027-2d-track",
+        "q": "Will ICRA 2027 also have a standard 2D track, or only the off-road 3D one?",
+        "a": "Only the off-road 3D track, for now. That may change, and we want to hear what the community thinks.",
+        "link": {
+          "label": "Tell us on Slack",
+          "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw"
+        }
+      },
+      {
+        "id": "other-races-3d",
+        "q": "Will the other competitions switch to 3D non-planar tracks, or only ICRA?",
+        "a": "Only ICRA 2027 for now. Future seasons will bring more and more 3D races, and 2D races will continue alongside them."
+      }
+    ]
   }
 }
