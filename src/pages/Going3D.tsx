@@ -5,11 +5,13 @@ import Button from "../components/ui/Button";
 import TerrainScene from "../components/going3d/TerrainScene";
 import Turntable from "../components/going3d/Turntable";
 import LoopTile from "../components/going3d/LoopTile";
+import FaqList from "../components/learn/FaqList";
 import { useScrollToHash } from "../hooks/useScrollToHash";
 import { useLenis } from "../lib/motion";
 import { loadGoing3D, type Going3DFile } from "../lib/data";
 
 const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
+const CONTACT = "contact@roboracer.ai";
 
 /**
  * /3d: "RoboRacer is going 3D", the first teaser. One idea per screen, on
@@ -19,7 +21,8 @@ const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
  *            into 3D as the camera rises, then bumps growing out of it (TerrainScene)
  *   02       the car turns once as it scrolls (Turntable), four keywords
  *   03       what comes next: a first glimpse of the simulator, stack and car (paper)
- *   04       the first 3D race: ICRA 2027, Seoul
+ *   04       the first 3D race: ICRA 2027, Seoul, then the questions about the
+ *            3D tracks (race.faq, Rahul Mangharam via Cedric, 2026-12-07)
  * Copy and media paths: public/data/going3d.json. Motion is scroll-scrubbed
  * and explains the two ideas (flat to 3D, a first look at the car); under
  * reduced motion both render as their end state.
@@ -210,6 +213,20 @@ export default function Going3D() {
             </div>
           </div>
         </div>
+        {/* The questions teams ask about the race, as part of it: a ruled
+            list on the ink (no panels on ink), each answer opening in place.
+            Add one in going3d.json race.faq. */}
+        {race.faq && race.faq.length > 0 && (
+          <div className="mt-16 max-w-[60rem] lg:mt-24">
+            <h3
+              id="g3d-faq"
+              className="mb-6 font-display text-display-s font-semibold text-text-on-ink"
+            >
+              {race.faq_heading}
+            </h3>
+            <FaqList items={race.faq} email={CONTACT} on="ink" />
+          </div>
+        )}
       </Section>
     </>
   );

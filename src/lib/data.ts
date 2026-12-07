@@ -800,13 +800,18 @@ export type CourseOutline = {
   final_project: { title: string; body: string; weeks: number; href: string; modules: string[] };
 };
 
-export type CourseFaq = {
+/** One question in a FaqList: the course pages' (courses.json) and /3d's
+ * (going3d.json race.faq). */
+export type Faq = {
   id: string;
   q: string;
   a: string;
+  /** A link drawn after the answer. */
+  link?: { label: string; href: string };
   /** Open question about the answer. Not rendered. */
   note?: string;
 };
+
 
 /** One list for both pages: `pages` says where a feature appears. */
 export type CourseFeature = {
@@ -903,7 +908,7 @@ export type CoursesFile = {
   prerequisites: { lead: string; items: string[]; not_covered: string[]; source: string };
   staff: CourseStaff[];
   /** Student logistics, on every course page. */
-  faq: CourseFaq[];
+  faq: Faq[];
   features: CourseFeature[];
   /** Page copy and content for /learn/teach. */
   teach: {
@@ -939,7 +944,7 @@ export type CoursesFile = {
     recording: CourseHeading & { tips: { id: string; title: string; body: string }[] };
     resources: CourseHeading & { items: { id: string; title: string; body: string; href: string }[] };
     faq_heading: string;
-    faq: CourseFaq[];
+    faq: Faq[];
     contact: CourseHeading & CourseLink;
   };
 };
@@ -1259,6 +1264,9 @@ export type Going3DFile = {
     cta: Going3DLink;
     /** The competition's listing on the conference site. */
     event_link: Going3DLink;
+    /** Questions under the race, in page order (none: no block). */
+    faq_heading?: string;
+    faq?: Faq[];
   };
 };
 export const loadGoing3D = () => loadJson<Going3DFile>("going3d.json");
