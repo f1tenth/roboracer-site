@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-08-21",
+  "updated": "2026-12-07",
   "items": [
     {
       "id": "koirala-2024-f1tenth",
@@ -2647,6 +2647,1086 @@
       "url": "https://www.semanticscholar.org/paper/685a7aaeafcec81ae0f748a3e81fc203fe83ee5a",
       "pdf": "https://doi.org/10.1109/access.2026.3702246",
       "abstract": "Future Cooperative Intelligent Transport Systems (C-ITSs) will impose stringent requirements on 6G mobile networks in terms of latency, data rate, and reliability. These requirements must be met in rapidly changing wireless channel conditions. Hence, their fulfillment requires rigorous and reproducible testing environments that enable a seamless transition from simulation to real-world deployment. However, existing testbeds and simulation environments either lack physical realism or fail to scale cost-effectively, hindering comprehensive C-ITS evaluation. To overcome these limitations, we implement the concept of a Digital Triplet, comprising three complementary layers: a full-scale real-world test field, a co-simulation environment for integrating additional simulated entities, and a scaled-down replica of the test field. This architecture enables reliable, reproducible, and scalable testing of future 6G-enabled C-ITS applications across different levels of abstraction. We demonstrate the applicability of the Digital Triplet through multiple case studies. For remote driving, we deploy and optimize a low-latency video streaming system and simulate a mmWave communication channel incorporating Reconfigurable Intelligent Surfaces (RISs). An up to 74% reduced median Glass-to-Glass (G2G) latency is achieved in a mobile network compared to related work using a local network. Moreover, emulating real-world vehicle localization in the scaled test field enables the implementation of cross-domain Nonlinear Model Predictive Control (NMPC)-based vehicular platooning. Finally, we evaluate the NMPC platooning controller in both decentralized (on-vehicle) and centralized (edge cloud) configurations. The results highlight the strong potential of the Digital Triplet to accelerate the development and validation of C-ITS applications within future 6G networks. Video abstract: tiny.cc/digitaltriplet"
+    },
+    {
+      "id": "clement-2026-roboracer",
+      "title": "RoboRacer Arena: Specification-Driven Track Construction for Autonomous Racing",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "A. Poks",
+        "E. Bartocci"
+      ],
+      "year": 2026,
+      "venue": "arXiv preprint",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 8, cites the F1TENTH platform paper",
+      "arxiv": "2608.23040",
+      "url": "https://www.semanticscholar.org/paper/92305b9a1cec0f084dfbfedbde2756e76008de53",
+      "abstract": "Learning-based autonomous racing relies on diverse training environments, yet constructing a new track requires geometric design, validation, and simulation-asset generation. This coupling makes track geometry difficult to vary systematically during policy training and evaluation. To address this limitation, we present RoboRacer Arena, a specification-driven pipeline that exposes track geometry as an explicit experimental variable. Starting from natural-language requirements, a seeded coverage-guided constructor generates closed-loop layouts, validates the exported occupancy maps, and automatically builds the corresponding Isaac Sim environments. The same interface admits recorded maps and scaled circuits, yielding an initial reference collection of 130 tracks. Across our evaluation, RoboRacer Arena achieves the highest valid-map generation rate among the tested construction procedures under their respective computational budgets and converts eight benchmark maps into simulation assets in less than 2.5 seconds each. We further reconstruct the RoboRacer vehicle as a CAD and USD asset and use it for parallel residual-policy training and deployment on the physical platform. In physical experiments, policies trained with RoboRacer Arena complete ten consecutive laps at command settings up to four times the nominal training speed. These results demonstrate that explicit track requirements can be connected to validated simulation assets and physical evaluation within a reproducible autonomous-racing workflow."
+    },
+    {
+      "id": "clement-2026-roboracer-2",
+      "title": "RoboRacer Arena: Scaling High-Fidelity Autonomous Racing in Isaac Sim",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "A. Poks",
+        "E. Bartocci"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 6, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2608.23040",
+      "url": "https://www.semanticscholar.org/paper/04ef3e29f948ee4f8dcc738b600f14bbc57e3ac0"
+    },
+    {
+      "id": "ganguli-2026-f1tenth",
+      "title": "F1Tenth.jl",
+      "authors": [
+        "Prateek Ganguli"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "venue_short": "Zenodo (CERN European Organization fo...",
+      "type": "conference",
+      "tags": [
+        "sim-to-real",
+        "perception-estimation"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 5",
+      "doi": "10.5281/zenodo.24285206",
+      "url": "https://doi.org/10.5281/zenodo.24285206",
+      "pdf": "https://doi.org/10.5281/zenodo.24285206",
+      "abstract": "F1Tenth.jl is an F1TENTH simulator in Julia. It is a port of the Python f1tenth_gym, and it keeps the API of the Python code. It simulates one real F1TENTH car, ForzaETH's NUC5, from published values: Magic Formula tires with a friction ellipse, the low-level actuator chain of the car (command limiter, steering servo and VESC speed loop), and its Hokuyo UST-10LX LiDAR as its specification describes it.",
+      "institutions": [
+        "University of North Carolina at Chapel Hill"
+      ]
+    },
+    {
+      "id": "martin-2026-zero",
+      "title": "Zero-Shot Sim-to-Real Transfer of a Reinforcement Learning Policy for Autonomous Racing",
+      "authors": [
+        "Nico Märtin",
+        "J. Schoeman",
+        "Li-Jun Zhang"
+      ],
+      "year": 2026,
+      "venue": "2026 Society for Automation, Instrumentation, Mechatronics and Computer Engineering (SAIMC) International Interdisciplinary Summit for Progress, Innovation, Research and Excellence (INSPIRE) Conference (SAIMC-INSPIRE)",
+      "venue_short": "SAIMC-INSPIRE",
+      "type": "conference",
+      "tags": [
+        "systems-platform",
+        "sim-to-real",
+        "reinforcement-learning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 5, cites the F1TENTH platform paper",
+      "doi": "10.1109/saimc-inspire70184.2026.11772941",
+      "url": "https://www.semanticscholar.org/paper/b0d6e90de07089f3188eddf045f0fc0765b6f737",
+      "abstract": "Autonomous racing near the limits of vehicle dynamics is a demanding testbed for deploying reinforcement learning (RL) policies on physical hardware. While recent work has demonstrated successful sim-to-real transfer on scaled platforms, deployments typically rely on external motion capture for ground-truth state estimation. This work addresses the simto-real gap for a proximal policy optimisation (PPO) agent deployed zero-shot (without later real-world policy fine-tuning) on a 1:10-scale RoboRacer vehicle utilising only onboard sensing and relying on particle-filter localisation. The training pipeline is built around a system-identified vehicle model with Pacejka tyre and actuator dynamics, per-episode domain randomisation derived from real-world measurements, observation noise, decision-timing jitter, and conditioning for action policy smoothness (CAPS) regularisation. A six-configuration ablation study, evaluated across a Python simulator, a Robot Operating System 2 (ROS 2) bridge replicating the full communication and particle-filter stack, and the physical vehicle, shows that each technique helps transfer the final policy. The proposed agent is the only configuration to complete the full benchmark across all three environments, achieving a real-world lap time of 8.57 ± 0.13 s, within 20 percent of the theoretical minimum-time."
+    },
+    {
+      "id": "oh-2026-winning",
+      "title": "Winning a Won Game: Strict Reach-Avoid-Stay Control Barrier Functions for High-Dimensional Black-Box Systems",
+      "authors": [
+        "Donggeon David Oh",
+        "D. Nguyen",
+        "Gong-Kai Yuan",
+        "Qing-Chen Li",
+        "J. F. Fisac",
+        "Hai-Min Hu"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "multi-agent",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2609.19449",
+      "arxiv": "2609.19449",
+      "url": "https://www.semanticscholar.org/paper/afc2374e9a2899fc1bef9bb1b8cffe732890b85f",
+      "abstract": "Robots must complete their tasks and maintain the achieved outcomes while avoiding safety failures at all times. Strict reach-avoid-stay (sRAS) formalizes this requirement: safely reaching a target and remaining there indefinitely after first entry. We propose an sRAS Q-control barrier function (CBF) safety filter for high-dimensional black-box systems under bounded uncertainty. Our construction combines a stay value encoding safe permanent residence in a target subset with a reach-avoid value encoding safe reachability of this subset while avoiding target states from which safe permanent residence cannot be guaranteed. We prove that these values jointly yield a valid robust discrete-time CBF and lift them to state-action Q-functions for runtime intervention. For exact values and under a measure-zero condition, our filter preserves sRAS feasibility from almost every winnable initial state and keeps the system safely within the target after first entry, against all admissible uncertainty realizations. We adopt reachability-based adversarial reinforcement learning for scalable value approximation using only black-box interactions. Notably, neither synthesis nor deployment of our filter requires known dynamics, affine structure, value derivatives, or hand-designed barriers. We validate our framework in quadruped gap jumping in simulation and hardware, where the robot crosses the gap, lands safely, and remains safe afterward. Simulated F1TENTH races further demonstrate safe overtaking and lead retention.",
+      "citations": 2
+    },
+    {
+      "id": "al-sunni-2026-lba",
+      "title": "LBA-CBF: Rapidly Adaptive Safety Filters via Parallel Dynamics Inference",
+      "authors": [
+        "Maitham F. al-Sunni",
+        "Timeea-Andreea Radu",
+        "H. Almubarak",
+        "He-You Liao",
+        "Michael Görner",
+        "F. Maurelli",
+        "John M. Dolan"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.08765",
+      "arxiv": "2610.08765",
+      "url": "https://www.semanticscholar.org/paper/f94575fdb7ce865d240ac5b3d5b5f084924144d4",
+      "abstract": "Control barrier functions (CBFs) certify commands through an assumed dynamics model, so an abrupt, unmeasured regime change can undermine the certificate exactly when safety matters most. We present Look-Back Adaptive Control Barrier Functions (LBA-CBF), which rank a finite bank of candidate dynamics by recent prediction error over a short look-back window and enforce the high-order CBF condition against every model within a tolerance of the best, spanning best-fit adaptation to full-bank robust filtering. The dynamics may depend nonlinearly on the unknown parameters, and no switching model or continuously parameterized estimator is required. We prove that any feasible filtered input satisfies the true CBF condition whenever a safety-representative candidate is retained. In quadrotor simulation with abrupt wind reversals and an unknown payload, LBA-CBF is safe and reaches the goal from all random initial conditions, matching an oracle, while adaptive and robust baselines achieve 0-88% success. Banks of up to 250,000 models run inside the control loop, and Crazyflie 2.1 and F1TENTH experiments demonstrate adaptation to wind, payload release, and varying tire-road friction. Code, videos, and project details are available at: https://lla-control.github.io",
+      "citations": 1
+    },
+    {
+      "id": "gupta-2026-da",
+      "title": "DA-MCTS: Deadline-Aware Action Exploration for Safe Real-Time Planning",
+      "authors": [
+        "Samir Gupta",
+        "Michael Yuhas",
+        "Abhishek Dubey"
+      ],
+      "year": 2026,
+      "venue": "IEEE International Conference on Embedded and Real-Time Computing Systems and Applications",
+      "venue_short": "IEEE International Conference on Embe...",
+      "type": "conference",
+      "tags": [
+        "safety",
+        "systems-platform",
+        "planning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.1109/rtcsa71153.2026.00015",
+      "url": "https://www.semanticscholar.org/paper/3ccc5cb7561caf2b20b51c0948974d23bd35ff24",
+      "abstract": "Real-time motion planning for autonomous racing must operate under strict computational deadlines while maintaining safe and reliable behavior. However, the quality and safety of planning algorithms depend heavily on the computational budget available on the deployment hardware. Policies tuned on powerful systems can become unsafe on resource-constrained platforms, where limited planning iterations leave aggressive actions insufficiently explored. While existing planning approaches may limit the size of their search space, they do not explicitly adapt the risk profile of sampled actions to the available relative deadline. These approaches overlook how limited computational resources leave aggressive actions insufficiently explored, thereby compromising safety. We present Deadline-Aware MCTS (DA-MCTS), which adapts action exploration in continuous-space MCTS according to the available relative deadline. Our approach partitions the action space into conservative, aggressive, and Gaussian prior sampling categories, and uses a neural network that maps runtime features to a probability distribution over these categories. This enables safe behavior under tight budgets, where sampling shifts toward conservative actions, and improved performance as additional compute becomes available. We further extend DA-MCTS with a friction-aware feature representation that allows the planner to adapt its behavior and generalize to previously unseen friction conditions. In F1TENTH racing simulations with varying maps, friction conditions, and deadlines, we demonstrate that DA-MCTS drives conservatively and collisionfree across a wide range of friction conditions under tight deadlines while achieving progressively faster lap times as deadlines increase. We further validate these results with F1TENTH hardware-in-the-loop experiments. Source code is available at https://github.com/scope-lab-vu/DA_MCTS_RTCSA_2026",
+      "citations": 1
+    },
+    {
+      "id": "he-2026-at",
+      "title": "At the Limit: Autonomous Vehicle Drifting under Generative Policies",
+      "authors": [
+        "Jie He",
+        "Meixun Qu",
+        "Cheng Hu",
+        "Lei Xie",
+        "Ezio Bartocci",
+        "Radu Grosu"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "reinforcement-learning",
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.33040",
+      "arxiv": "2611.33040",
+      "url": "https://doi.org/10.48550/arxiv.2611.33040",
+      "pdf": "https://arxiv.org/pdf/2611.33040",
+      "abstract": "Autonomous drifting requires agile control despite tire-force saturation and highly nonlinear vehicle dynamics. We propose an online reinforcement learning method for flow policies that combines stochastic differential equation (SDE) sampling for exploration with value-based policy optimization. This method supports both training from scratch and fine-tuning a policy pretrained on expert demonstrations. After training, control actions can be generated using either SDEs or ordinary differential equations (ODEs). Experiments on circular and eight-shaped drifting in an F1TENTH digital twin platform show that both training strategies can achieve effective real-time drift control, with tighter tracking, higher success rates, and better robustness under noisy conditions.",
+      "institutions": [
+        "TU Wien",
+        "Zhejiang University"
+      ]
+    },
+    {
+      "id": "rajagopal-2026-fastfunnels",
+      "title": "FASTFUNNELS: Agile Multi Robot Navigation in Narrow Spaces via Adaptive Dynamic Funnels",
+      "authors": [
+        "Vignesh Rajagopal",
+        "Rohan Chandra"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "control-mpc",
+        "reinforcement-learning",
+        "safety"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.09005",
+      "arxiv": "2611.09005",
+      "url": "https://doi.org/10.48550/arxiv.2611.09005",
+      "pdf": "https://arxiv.org/pdf/2611.09005",
+      "abstract": "We focus on the problem of high-speed multi-robot navigation in cluttered spaces with tight spatial constraints. A key challenge is balancing safety with agility, as existing methods often trade one for the other (slowing down near a bottleneck to avoid collisions versus failing to swerve in time at high speeds), especially for car-like systems. Our approach belongs to the family of formation control methods, in which Ackermann-steering agents coordinate while navigating tight spaces. However, current formation control techniques rely on rigid, pre-defined shapes and transitions that depend on initial conditions, the environment, and vehicle dynamics, and are impractical to maintain at high speeds. For example, agents passing through a small gap must first form a square, transform into a line using analytical equations, and then return to a square. In contrast, our approach is inspired by a droplet of water that continuously adapts its shape to the space it flows through without slowing down. We propose a hierarchical algorithm in which, at the high level, a reinforcement learning policy produces a dynamic, blob-like elliptical patch that morphs its shape in real time, squeezing, stretching, and orienting itself around obstacles and through tight spaces. At the low level, the robots are controlled via distributed model predictive control (DMPC) to stay inside the patch, which acts as a soft forcing function, while avoiding collisions with each other. We evaluate our approach, FastFunnels, on simulated F1TENTH racing cars across 14 scenarios with N=1 to N=6 robots, averaged over 20 trials each. FastFunnels achieves an 89% completion rate at 7.73 m/s, while all baselines either fail to complete the track or succeed only at very low speeds (0.07-1.79 m/s, about 40% completion rate)."
+    },
+    {
+      "id": "yao-2026-atom",
+      "title": "ATOM: Abstract Transition and Option Modeling - Experience-Informed Hierarchical Navigation",
+      "authors": [
+        "Chang-Xuan Yao",
+        "Panagiotis Tsiotras"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.17555",
+      "arxiv": "2610.17555",
+      "url": "https://www.semanticscholar.org/paper/9a7b3dd80e6ddb68513b57846a7a2a70a1cb3167",
+      "abstract": "We propose ATOM (Abstract Transition and Option Modeling), a hierarchical navigation framework that combines higher-level graph planning with reusable lower-level option policies for efficient repeated navigation in large-scale 3D environments represented by hierarchical structures such as 3D scene graphs (3DSGs). ATOM operates on a hierarchical graph representation, implemented using, for instance, the Rooms and Places layers of a 3DSG, where each directed abstract transition is associated with a navigation option. For each transition, ATOM computes and stores a reusable option policy along with its state-dependent cost-to-go. Across repeated navigation tasks, ATOM maintains a smoothed empirical distribution over option initiation states and uses it to progressively refine the corresponding abstract transition cost. Ablation studies show that ATOM reduces cumulative repeated-planning time by 97.5% relative to a monolithic MDP baseline while maintaining trajectories within approximately 7% of a Global Places A* shortest-path reference. Experience-informed refinement further reduces abstract transition-cost estimation error by 10.3%. Physical experiments validate ATOM on an F1Tenth vehicle, successfully completing all five navigation queries with 43% of inter-region option executions reusing previously generated solutions."
+    },
+    {
+      "id": "baykal-2026-cloud",
+      "title": "Cloud-on-Demand: Automating Safety-Aware Cloud DNN Invocation for Edge-Cloud Hybrid CPS",
+      "authors": [
+        "Cem Baykal",
+        "Prateek Ganguli",
+        "Ting-An Zhu",
+        "Samarjit Chakraborty"
+      ],
+      "year": 2026,
+      "venue": "Coins",
+      "venue_short": "Coins",
+      "type": "conference",
+      "tags": [
+        "safety",
+        "perception-estimation",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 4, cites the F1TENTH platform paper",
+      "doi": "10.1109/coins69995.2026.11715565",
+      "url": "https://www.semanticscholar.org/paper/e2b294acafb6adbae25ceb4ef8560660ef44f5f4",
+      "abstract": "Hybrid edge-cloud perception DNNs combine fast on-board inference with more accurate but delayed cloud assistance for learning-enabled CPS. The key challenge is deciding when cloud inference should be invoked: always-on cloud usage improves information quality but increases latency, bandwidth, and monetary cost, while fixed schedules ignore time-varying control difficulty. We formulate this problem as runtime design automation for safety-aware cloud invocation in delayed edge-cloud CPS. To this end, we propose Cloud-on-Demand, a lightweight scheduling framework based on the Shift-Response Policy (SRP) and its causal refinement SRP-o. The method uses self-normalized feature-shift and control-response-shift signals with cloud-freshness safeguards to adapt cloud invocations online. We also compare against an approximate Bayesian neural network (BNN) baseline using Monte Carlo dropout to convert predictive uncertainty into a cloud-query signal. We evaluate the approach on a delayed F1Tenth edge-cloud autonomous racing stack using cloud-call rate, maximum cross-track error, RMSE, and failure-related outcomes. Results show that SRP-family methods substantially reduce cloud usage while remaining competitive with fixed-interval, probabilistic, and BNN-based baselines in worst-case tracking performance; at Dcloud = 20, SRP operates at about 4.4% cloud-call rate, while the BNN baseline achieves lower maximum cross-track error only by using substantially more cloud budget (≈ 15.9% CCR) and worse RMSE. These results demonstrate that automated, safety-aware cloud invocation improves the cost-performance tradeoff in CPS with hybrid edge-cloud perception DNNs."
+    },
+    {
+      "id": "beerwerth-2026-data",
+      "title": "Data-Driven Predictive Control for Autonomous Vehicle Racing under Varying Friction",
+      "authors": [
+        "Julius Beerwerth",
+        "Julius Tischbein",
+        "Bassam Alrifaee"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "sim-to-real",
+        "raceline-optimization",
+        "control-mpc"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 3, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.21378",
+      "arxiv": "2611.21378",
+      "url": "https://doi.org/10.48550/arxiv.2611.21378",
+      "pdf": "https://arxiv.org/pdf/2611.21378",
+      "abstract": "Data-driven predictive control (DPC) predicts future outputs by combining recorded input-output trajectory data such that the combined trajectory approximately matches a measured initial trajectory and tracks a provided reference. This paper investigates to what extent and under which conditions DPC using data pooled across operating conditions retains the prediction accuracy of DPC using data from the current operating condition. In autonomous vehicle racing, the tire-road friction varies between racetrack sections and tire sets. If the initial trajectory and the recorded data originate from different frictions, prediction accuracy of DPC degrades. Ensuring the frictions match requires knowing the friction during recording and estimating the current friction explicitly. Instead, we pool data recorded at different frictions. We compare the prediction accuracy of DPC using data recorded under the current friction (matched), a different friction (mismatched) and data pooled from both frictions. We evaluate in simulation and small-scale vehicle experiments in the Cyber-Physical Mobility Lab (CPM Lab). Our results show that pooled data keep the multi-step root-mean-square prediction error within 1.5 times that of matched data, whereas mismatched data increase it by a factor of 2.2 to 3.4. To assess how this prediction accuracy carries over to control, we evaluate the tracking error from the raceline in closed loop. In simulation, DPC with pooled data tracks comparably to nonlinear model predictive control (13.7 cm versus 13.3 cm) and close to DPC with matched data in the CPM Lab, differing by 0.1 cm on the low-friction tires (1.6 cm versus 1.5 cm) and by 0.2 cm on the high-friction tires (0.9 cm versus 1.1 cm). DPC thus provides partial adaptation to varying friction, without a dedicated adaptation method.",
+      "institutions": [
+        "Universität der Bundeswehr München"
+      ]
+    },
+    {
+      "id": "lapa-2026-interpretable",
+      "title": "Interpretable agent design in a large-scale multi-agent racing benchmark with low-dimensional observations",
+      "authors": [
+        "Krystian Lapa",
+        "Anna Uchronska"
+      ],
+      "year": 2026,
+      "venue": "Neurocomputing",
+      "venue_short": "Neurocomputing",
+      "type": "conference",
+      "tags": [
+        "multi-agent",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 3, cites the F1TENTH platform paper",
+      "doi": "10.1016/j.neucom.2026.135094",
+      "url": "https://www.semanticscholar.org/paper/00aa5c47db81be9935726679b4677017692745d7",
+      "pdf": "https://doi.org/10.1016/j.neucom.2026.135094"
+    },
+    {
+      "id": "feng-2026-gradient",
+      "title": "Gradient-Free Neural Hamilton-Jacobi Reachability for Scalable Safety-Critical Control",
+      "authors": [
+        "Ze-Yuan Feng",
+        "Ali Fuat Şahin",
+        "Santiago Thorup",
+        "Somil Bansal"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "systems-platform",
+        "control-mpc"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2609.14087",
+      "arxiv": "2609.14087",
+      "url": "https://www.semanticscholar.org/paper/594501229a7096687258de00dcd077cd25be2c28",
+      "abstract": "Hamilton-Jacobi (HJ) reachability provides a principled framework for synthesizing safety certificates and robust controllers for safety-critical robotic systems. However, applying reachability analysis to high-dimensional nonlinear systems remains challenging: classical grid-based solvers suffer from the curse of dimensionality, continuous-time neural solvers require accurate spatial value gradients, and reinforcement-learning-based approaches often suffer from weak boundary anchoring and non-stationary adversarial policy optimization. We propose a discrete-time neural reachability framework for control-disturbance-affine systems that learns backward reachable tubes (BRTs) and backward reach-avoid tubes (BRATs) through Bellman-Isaacs value propagation. Our key idea is to combine equation-driven self-supervision with structured policy learning: rather than computing explicit PDE-gradients, we exploit the bang-bang structure of optimal safety interventions to construct approximate teacher actions from gradient-free value probes, converting adversarial actor learning into supervised policy learning. To stabilize long-horizon value propagation, we leverage the learned actor to train the value function backward from the terminal boundary using a windowed temporal curriculum, where each window is used as the boundary condition for the next window. Across benchmark problems up to 80 dimensions, our method learns accurate reachability value functions while improving stability over existing learning-based solvers. We further demonstrate observation-space scalability on F1-tenth racing with over 16,000-dimensional egocentric inputs. The learned safety filter generalizes zero-shot to unseen tracks and transfers to a physical RC car, achieving real-time robust collision avoidance.",
+      "citations": 7
+    },
+    {
+      "id": "wang-2026-unified",
+      "title": "Unified Overview of Safety Certificate Functions: Techniques from Hamilton--Jacobi Reachability and Control Barrier Functions",
+      "authors": [
+        "Hao Wang",
+        "Max Cohen",
+        "Zeyuan Feng",
+        "Donggeon Oh",
+        "Oswin So",
+        "Songyuan Zhang",
+        "Javier Borquez",
+        "Chuchu Fan",
+        "Jaime F. Fisac",
+        "Haimin Hu",
+        "Jason J. Choi",
+        "Somil Bansal"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "systems-platform",
+        "education"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.07537",
+      "arxiv": "2611.07537",
+      "url": "https://doi.org/10.48550/arxiv.2611.07537",
+      "pdf": "https://arxiv.org/pdf/2611.07537",
+      "abstract": "Safety is a central concern in modern autonomous systems. Safety certificates---functions whose existence guarantees that a system meets its safety specification---have long been used as a principled tool for rigorously reasoning about safety. Methods for synthesizing such certificates are scattered across research areas, with little guidance on when to use a particular approach. This tutorial provides a holistic treatment of safety certificate synthesis centered on two widely used families: Hamilton--Jacobi (HJ) reachability analysis and control barrier functions (CBFs). For each family of methods, we first introduce its general formulation, along with classical and learning-based tools for certificate synthesis. Next, we introduce two benchmark problems consisting of vehicle systems of differing complexity to assess the certificate quality of different synthesis methods and their effectiveness in safety-critical control. We use these benchmarks to compare various methods and provide practical guidance for selecting an approach.",
+      "citations": 2,
+      "institutions": [
+        "Johns Hopkins University",
+        "Massachusetts Institute of Technology",
+        "Princeton University",
+        "Stanford University",
+        "Universidad de Santiago de Chile",
+        "University of California, Los Angeles",
+        "University of Southern California"
+      ]
+    },
+    {
+      "id": "rana-2026-alphatruck",
+      "title": "AlphaTruck: A Platform for High-Speed Off-Road Autonomy on Unstructured Terrain",
+      "authors": [
+        "Rwik Rana",
+        "Adam J. Thorpe",
+        "Jesse Quattrociocchi",
+        "William Ward",
+        "Goktug Poyrazoglu",
+        "Adam Uccello",
+        "Christian Ellis",
+        "Rahul Moorthy Mahesh",
+        "Yukang Cao",
+        "Nathan Tsoi",
+        "Garrett Warnell",
+        "Volkan Isler",
+        "Ufuk Topcu",
+        "Joydeep Biswas"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.19730",
+      "arxiv": "2611.19730",
+      "url": "https://doi.org/10.48550/arxiv.2611.19730",
+      "pdf": "https://arxiv.org/pdf/2611.19730",
+      "abstract": "Progress in autonomous navigation in off-road environments requires not only advances in algorithms, but also robust and capable physical platforms suited to both development and deployment. Today, off-road autonomy is typically developed and tested at one of two extremes of vehicle scale, each with different drawbacks. Full-size vehicles are capable but expensive, require large logistic infrastructure for deployment and maintenance, and expensive when pushed beyond their limits. RC-scale vehicles are small and inexpensive, but limited in the terrain they can traverse and the payload that they can carry, which includes their sensors and compute. We present the AlphaTruck platform, which leverages recent advances in compact sensing and compute to integrate multimodal sensing, embedded CPU-GPU compute, and an onboard autonomy stack for high-speed, off-road navigation, all integrated into a large-scale, 1/5th RC vehicle chassis. AlphaTruck is designed as both a research testbed and a field-deployable platform for commercial and defense missions such as survey, search and rescue, and agriculture, with the capacity to carry task-specific payloads. At 1/5 scale, the autonomy stack, sensors, and batteries all compete for the same mass, power, and cooling budget, so the platform must balance five needs: mobility over rough terrain, rich sensing, onboard computation, payload capacity to carry the autonomy stack while leaving room for task-specific equipment, and practical operation and repair. Thus, AlphaTruck navigates off-road environments autonomously at 6-10 m/s using only onboard sensing and compute.",
+      "citations": 1,
+      "institutions": [
+        "DEVCOM Army Research Laboratory",
+        "The University of Texas at Austin",
+        "United States Army",
+        "United States Army Combat Capabilities Development Command"
+      ]
+    },
+    {
+      "id": "sahin-2026-context",
+      "title": "Context-Conditioned Hamilton-Jacobi Reachability for Adaptive Safety Filtering",
+      "authors": [
+        "Ali Fuat Şahin",
+        "Yunus Yazoglu",
+        "John Talbot",
+        "Ze-Yuan Feng",
+        "J. Dallas",
+        "Somil Bansal"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "systems-platform",
+        "raceline-optimization"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.08115",
+      "arxiv": "2610.08115",
+      "url": "https://www.semanticscholar.org/paper/42479a019c22f421d600744b0fb2a2932c177d18",
+      "abstract": "Hamilton-Jacobi reachability constructs safety certificates for specified dynamics and safety constraints, tying each certificate to the deployment context for which it is synthesized. We ask whether a single certificate can instead represent a family of context-dependent safety problems and be queried across deployment conditions without re-synthesis. We learn a backward reachable tube for an eight-state vehicle model conditioned on local boundary geometry, friction coefficient, and adversarial disturbance scale. Geometry enters through an ego-frame boundary observation that defines the local containment constraint, while friction and disturbance scale enter as explicit operating-condition variables. This allows the same value function to be queried across friction coefficients from 0.4 to 2.0 and on geometries absent from synthesis. On 11 held-out evaluation geometries, the certificate maintains containment across the full tested friction range, including simultaneous geometry and grip shifts, while remaining within 1.2 percentage points in intervention rate and 0.09 m/s in speed of certificates re-synthesized with knowledge of the test geometry. We then deploy the certificate as a sampled discrete-time control barrier function filter on a full-scale vehicle near the handling limit. Lateral containment holds in every hardware session under both adversarial driving and autonomous racing, with 99th-percentile acceleration magnitude reaching 0.99 g. Across three certificates evaluated under a fixed autonomous racing controller, lap time varies by only 3.1%, demonstrating that a context-conditioned reachability certificate can transfer to deployment geometries absent from synthesis with modest performance cost.",
+      "citations": 1
+    },
+    {
+      "id": "couto-2026-low",
+      "title": "A Low-Cost, Open Platform for End-to-End Autonomous Driving on a Miniature Ackermann Vehicle",
+      "authors": [
+        "Gustavo Claudio Karl Couto",
+        "Eric A. Antonelo",
+        "Gabriel George Zipperer"
+      ],
+      "year": 2026,
+      "venue": "Anais do XXIII Encontro Nacional de Inteligência Artificial e Computacional (ENIAC 2026)",
+      "venue_short": "Anais do XXIII Encontro Nacional de I...",
+      "type": "conference",
+      "tags": [
+        "systems-platform",
+        "sim-to-real",
+        "perception-estimation"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2609.04147",
+      "arxiv": "2609.04147",
+      "url": "https://www.semanticscholar.org/paper/9335a763e24223a2e466c11654e75e8aab68e7be",
+      "abstract": "This paper presents a low-cost, open experimental platform for research in end-to-end autonomous driving with miniature Ackermann vehicles. The platform combines a physical vehicle, a printed urban track, data collection tools, trajectory registration, and a Webots digital twin, enabling controlled experiments that connect simulation-based autonomous-driving methods to real-world execution. As a first baseline, we implement command-conditioned behavior cloning, in which a neural policy receives an on-board camera image and a high-level navigation command and outputs steering and speed. The system is evaluated both on the physical vehicle and in simulation. In real closed-loop experiments, the learned policy follows lanes and executes commanded turns, reaching a mean cross-track error of 6.1 cm with respect to the reference route, close to the 4.7 cm observed in human demonstrations. In the digital twin, camera field of view has a strong effect on performance, reducing the mean cross-track error from 35.6 to 3.3 cm when widened from 58◦ to 120◦. Using the digital twin to generate synthetic driving data and a learned sim-to-real image translator to reduce the appearance gap, we further show that a higher-capacity policy trained on this synthetic data combined with real demonstrations is the only configuration that completes all four track routes in closed loop, whereas the compact baseline and the same network trained on real data alone complete fewer. These results establish the open platform as a practical testbed for simto-real studies and provide an initial command-conditioned imitation-learning baseline; we release it to support reproducible research.",
+      "citations": 1
+    },
+    {
+      "id": "borquez-2026-confidence",
+      "title": "Confidence-Modulated Safety Filtering for End-to-End Policies",
+      "authors": [
+        "Javier Borquez",
+        "Jaime F. Fisac"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "control-mpc",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.48550/arxiv.2610.40922",
+      "url": "https://doi.org/10.48550/arxiv.2610.40922",
+      "pdf": "https://arxiv.org/pdf/2610.40922",
+      "abstract": "End-to-end policies, from task-specific controllers to robot foundation models, learn complex behavior from raw observations but are not guaranteed to remain safe, so they are often wrapped in a safety filter. The resulting system operates under two domains: the filter's operational design domain (ODD), where its assumptions hold and safety is certified, and the policy's competence domain, where it is reliable. Filters typically fix their conservativeness regardless of the policy's competence, trading performance inside the ODD against margin beyond it. We ask whether the policy's confidence should set that level, and propose a filter-agnostic pipeline that modulates it at runtime: inside the ODD, where every setting is safe, confidence buys performance; beyond it, low confidence adds margin, which helps when it flags where the filter's model fails. Preliminary F1TENTH simulations, where this holds, show the modulated filter combining the strengths of permissive and conservative filters.",
+      "institutions": [
+        "Princeton University"
+      ]
+    },
+    {
+      "id": "cometto-2026-method",
+      "title": "A Method for Human-Led UGV Convoying in Unstructured Environments",
+      "authors": [
+        "D. Benjamin Cometto",
+        "James Tukpah",
+        "Taşkın Padır"
+      ],
+      "year": 2026,
+      "venue": "IEEE International Symposium on Safety, Security, and Rescue Robotics (SSRR)",
+      "venue_short": "SSRR",
+      "type": "conference",
+      "tags": [
+        "perception-estimation",
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.1109/ssrr71773.2026.11813181",
+      "url": "https://doi.org/10.1109/ssrr71773.2026.11813181",
+      "abstract": "Rescue and disaster relief operations require moving equipment, personnel, and casualties through chaotic and dynamic environments. Unmanned ground vehicles (UGVs) can support these tasks, but autonomous navigation remains difficult in these settings, and teleoperation limits each operator to a single vehicle. This work presents a human-led convoying system that lets one operator manage multiple UGVs: the operator drives the lead vehicle, and additional vehicles autonomously follow. Each follower estimates its predecessor's relative state with an extended Kalman filter updated using 2D lidar tracking and radio range measurements, computes an offhooked target point, and tracks the target point using model predictive control. The system requires no GPS or global frame. We implemented the system on F1Tenth vehicles and evaluated it with 11 participants delivering three UGVs to a target zone, both in a simulator built from an aerial orthomosaic of a wildland fire and on a hardware obstacle course. In this study, the convoy system achieved mean speedups of 2.76× in simulation and 1.92× in hardware over individual teleoperation.",
+      "institutions": [
+        "Northeastern University"
+      ]
+    },
+    {
+      "id": "sarantinoudis-2026-creating",
+      "title": "Creating and Importing Environments",
+      "authors": [
+        "Nikolaos Sarantinoudis"
+      ],
+      "year": 2026,
+      "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+      "venue_short": "Zenodo (CERN European Organization fo...",
+      "type": "journal",
+      "tags": [
+        "systems-platform",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2",
+      "doi": "10.5281/zenodo.24056294",
+      "url": "https://doi.org/10.5281/zenodo.24056294",
+      "pdf": "https://zenodo.org/records/24056295/files/Creating%20and%20Importing%20Environments.pdf",
+      "abstract": "Supplementary guide accompanying “A new open-source RoboRacer simulator using ROS2 and Gazebo”. It explains occupancy-map creation, conversion to STL meshes using map2gazebo, and the configuration of custom Gazebo environments.",
+      "institutions": [
+        "Technical University of Crete"
+      ]
+    },
+    {
+      "id": "singh-2026-sigmo",
+      "title": "SIGMO: Sigmoid Gated Interaction-Aware Motion Planning",
+      "authors": [
+        "Avinash Singh",
+        "Manish Saroya",
+        "Fatemeh Cheraghi Pouria",
+        "Faizan M. Tariq",
+        "Jovin D’sa",
+        "David Isele",
+        "Yosuke Sakamoto",
+        "Sangjae Bae"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "multi-agent",
+        "planning",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.14414",
+      "arxiv": "2611.14414",
+      "url": "https://doi.org/10.48550/arxiv.2611.14414",
+      "pdf": "https://arxiv.org/pdf/2611.14414",
+      "abstract": "Despite the widespread adoption of autonomous vehicle technologies, reliable navigation within cluttered environments remains arduous due to the necessity of interaction-aware strategies; example scenarios include: narrow passages with multiple agents, lane changing in dense traffic, and crossing unsignalized intersections. These scenarios often require highly proactive strategies, simultaneously demanding interpretability and quick adaptability, which challenge end-to-end and data-driven methods. An effective strategy requires: scalability to multiple agents, adaptability to changes in other agents' behavior, and harmony with surrounding traffic without freezing or becoming overly conservative. To meet these requirements, we present SIGMO, a sigmoid-gated interaction-aware motion planner, with two main contributions. First, we formulate polynomial sigmoid functions that analytically estimate yield scores of surrounding agents using physics-grounded interaction features that capture driving intuitions. Second, we integrate the polynomial sigmoid functions into a receding-horizon planner, which facilitates interaction-aware planning with arbitrary trajectory predictions. We validate SIGMO in interaction-intensive simulations and hardware experiments. The results show that SIGMO balances proactive and defensive behavior while remaining computationally lightweight, serving as a strong baseline in a mobility stack. The simulation and hardware experiment videos are available here: https://sites.google.com/view/sigmoid-polygate.",
+      "institutions": [
+        "Honda Research Institute, USA"
+      ]
+    },
+    {
+      "id": "jin-2026-atlas",
+      "title": "Atlas-DeePC: Learning Behavioral Atlases for Predictive Control",
+      "authors": [
+        "Dian Jin",
+        "Zhiyuan Jin",
+        "Jeremy Coulson"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "control-mpc",
+        "systems-platform",
+        "planning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.18266",
+      "arxiv": "2611.18266",
+      "url": "https://doi.org/10.48550/arxiv.2611.18266",
+      "pdf": "https://arxiv.org/pdf/2611.18266",
+      "abstract": "Data-enabled Predictive Control (DeePC) uses linear combinations of recorded input-output trajectories to compute control actions without a parametric model. For nonlinear systems, these linear combinations may not satisfy the system dynamics, and the computational cost grows with dataset size. We propose Atlas-DeePC, which approximates the behavior of a dynamical system using a collection of low-dimensional subspaces, termed a behavioral atlas, to enable computationally efficient prediction and control. The atlas is constructed offline by clustering the data and fitting a subspace to each cluster. Online, the controller selects the subspace that best matches recent measurements and solves a predictive control problem parameterized by its orthonormal basis. A graph-based reference planner complements the controller by providing intermediate references across operating regions. We illustrate Atlas-DeePC on a planar robotic manipulator, where it achieves higher success rates and substantially lower online computation times than the compared controllers based on online data selection. An additional benchmark of an autonomous racing task is also included. The project website provides code and demonstrations https://dianjin-frederick.github.io/Atlas-DeePC/"
+    },
+    {
+      "id": "xiao-2026-dynlimit",
+      "title": "DynLimit: A Simulation Benchmark for Dynamics-Critical Planning and Control",
+      "authors": [
+        "Yang Xiao",
+        "Yongzhi Liu",
+        "Sunan Zhang",
+        "Kang Wang",
+        "Guodong Yin",
+        "Weichao Zhuang"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "sim-to-real",
+        "control-mpc"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.19785",
+      "arxiv": "2611.19785",
+      "url": "https://doi.org/10.48550/arxiv.2611.19785",
+      "pdf": "https://arxiv.org/pdf/2611.19785",
+      "abstract": "Experiments near vehicle handling limits must keep three questions apart: what a maneuver requests, what the closed-loop system executes, and whether the task is completed. We present DynLimit, a simulation platform that organizes this process end to end. Scenarios are composed from road, friction, obstacle, and reference objects; planners and controllers attach through a shared observation and control interface; a vehicle adapter runs either a license-free four-wheel model or an external dynamics solver; and synchronized records feed task evaluation, replay, and response inspection. The platform carries a task-oriented evaluation method that pairs a prescribed reference demand with a sampled passing set and event-aligned diagnosis. Across eight task families, three friction environments, and three reference-assisted baseline chains we executed 450 runs: 360 nominal, 18 locally refined, and 72 with prescribed initial offsets. Method differences depend on the task family, equal aggregate pass counts arise from different passing cells, and local refinement narrows two sampled transitions without locating a continuous boundary. Two case comparisons show why sideslip or tire-utilization peaks cannot replace task constraints. The three views therefore stay distinct in every reported run: an outcome can be traced from the prescribed demand, through the executed response, to the task rule that decided it. Code is available at https://github.com/Yang2581/dynlimit",
+      "institutions": [
+        "Southeast University"
+      ]
+    },
+    {
+      "id": "vamsi-2026-neural",
+      "title": "Neural Integral Control Barrier Functions for Agile Collision Avoidance",
+      "authors": [
+        "Dasari Raj Vamsi",
+        "Vrushabh Zinage",
+        "Efstathios Bakolas",
+        "Rohan Chandra"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "control-mpc",
+        "planning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.02626",
+      "arxiv": "2611.02626",
+      "url": "https://doi.org/10.48550/arxiv.2611.02626",
+      "pdf": "https://arxiv.org/pdf/2611.02626",
+      "abstract": "Control barrier functions (CBFs) are a standard way to keep a planner inside a safe set, but they assume control affine dynamics, a barrier function given in closed form, and a known nominal controller. Integral control barrier functions (ICBFs) remove the first assumption and absorb input constraints, yet they still assume a given nominal controller and a barrier function. In this work, we present an approach to learn all three from data, using neural ordinary differential equations (ODEs) for the dynamics, imitation for the nominal controller, and supervised regression for the barrier function. The learned dynamics, nominal controller, and the barrier function are used to build the ICBF filter constraint analytically. Furthermore, the barrier is trained on viability rather than geometry, meaning that a state counts as safe only if some emergency maneuver can still avoid the constraint under the actuator limits, a correction that geometric labels miss entirely and that grows with speed. Actuator limits then enter the online program as hard bounds while the learned barrier rows may be relaxed, which keeps the program solvable at every state and the actuator limits exact, and we bound how far the input it returns can drift from the one the true models would give. On agile racing with a 6-D dynamic bicycle, the filter removes all 12 unsafe episodes from 200 held out layouts at an unchanged success rate and above 100 Hz on one CPU core, holds the input constraint on every episode of a benchmark where a jointly trained baseline holds it on 53.38%, and keeps that advantage under large errors in the plant friction.",
+      "institutions": [
+        "Atal Bihari Vajpayee Indian Institute of Information Technology and Management",
+        "California Institute of Technology",
+        "The University of Texas at Austin",
+        "University of Virginia"
+      ]
+    },
+    {
+      "id": "truong-2026-learning",
+      "title": "Learning and Control in Physically Coupled Dynamical Systems",
+      "authors": [
+        "Bao Trung Truong",
+        "Dat Thanh Nguyen",
+        "Thinh T. Doan"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "reinforcement-learning"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "openalex",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2611.23502",
+      "arxiv": "2611.23502",
+      "url": "https://doi.org/10.48550/arxiv.2611.23502",
+      "pdf": "https://arxiv.org/pdf/2611.23502",
+      "abstract": "We introduce TAG (Testbed for Autonomous Games), a compact, low-cost robotic platform for studying learning and control in physically coupled dynamical systems. TAG combines an actively tilted and steered ball-in-maze board with a top-mounted rotary inverted pendulum. The pendulum's reaction torque and vibration disturb the board and marble, while the board's tilt, driven by the maze-solving policy, simultaneously disturbs the pendulum's balance. The main challenge in learning control policies for each subsystem is accounting for the impact of one subsystem's dynamics on the other's learning process. To address this challenge, we present complementary reinforcement learning paradigms, leveraging model-based and model-free approaches to learn the control policies for the maze and pendulum, respectively. Our key finding is that introducing the pendulum causes an immediate, sharp drop in the maze policy's success rate, but the policy adapts online and recovers to its pre-coupling performance within a small number of learning episodes. Experimental results show that both policies, trained independently, successfully control the maze board and the pendulum despite their physical coupling."
+    },
+    {
+      "id": "kim-2027-robot",
+      "title": "Robot-ground friction randomization for sim-to-real transfer of a mobile platform in physical AI-enabled construction environments",
+      "authors": [
+        "Minguk Kim",
+        "Minseong Kim",
+        "Youngjib Ham"
+      ],
+      "year": 2027,
+      "venue": "Automation in Construction",
+      "venue_short": "Automation in Construction",
+      "type": "conference",
+      "tags": [
+        "sim-to-real",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.1016/j.autcon.2026.107373",
+      "url": "https://www.semanticscholar.org/paper/e6650722b981490bd4e5c93466426d9f34e988cc"
+    },
+    {
+      "id": "azzam-2026-nonlinear",
+      "title": "Nonlinear Model Predictive Control for Autonomous Vehicle Overtaking with Bezier Curve Path",
+      "authors": [
+        "H. Azzam"
+      ],
+      "year": 2026,
+      "venue": "JAREE (Journal on Advanced Research in Electrical Engineering)",
+      "venue_short": "JAREE (Journal on Advanced Research i...",
+      "type": "conference",
+      "tags": [
+        "control-mpc",
+        "multi-agent",
+        "safety"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.12962/jaree.v10i2.533",
+      "url": "https://www.semanticscholar.org/paper/af355cabe092fea5eea409091d99f22ffd37733f",
+      "pdf": "https://jaree.its.ac.id/jaree/article/download/533/244",
+      "abstract": "Rapid advancements in autonomous vehicle technology have significantly improved driving safety, yet formulating safe and efficient overtaking strategies remains a key challenge. This study proposes an algorithmic framework for autonomous vehicles to perform overtaking maneuvers, validated through comprehensive simulations. The framework utilizes Nonlinear Model Predictive Control (NMPC) to manage complex vehicle dynamics, processing real-time velocity and steering angle inputs. Real-time feedback from LiDAR sensors enables dynamic trajectory generation using Bezier curve formulations, which provide reference inputs for the pure pursuit algorithm to guide the NMPC during overtaking. Once the vehicle aligns with the obstacle, the Bezier curve is adjusted to smoothly return the vehicle to its original path. The approach was thoroughly evaluated using the Robot Operating System (ROS) and Gazebo, ensuring realistic visualization and robust performance under dynamic conditions."
+    },
+    {
+      "id": "clement-2026-enumeration",
+      "title": "Enumeration-Guided Training of Neural Hamilton-Jacobi Safety Certificates",
+      "authors": [
+        "Mihaela-Larisa Clement",
+        "Tosca Pierro",
+        "E. Bartocci",
+        "Luca Marzari"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "control-mpc",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.27870",
+      "arxiv": "2610.27870",
+      "url": "https://www.semanticscholar.org/paper/a1973b6a7a109ab85a766b3dcc4f909428536d7b",
+      "abstract": "Hamilton-Jacobi (HJ) reachability analysis offers formal safety guarantees for control systems, but training accurate neural certificates remains difficult, particularly when unsafe regions are hard to characterize. We propose a verification-guided training framework that addresses this by using probabilistic enumeration of safety constraints to detect forward-invariance violations, i.e., states where the learned certificate incorrectly classifies unsafe behavior. This produces a compact, targeted set of counterexamples that more precisely captures the failure boundary than inputs generated by standard adversarial attack methods. Crucially, using this representation to fine-tune a pretrained HJ value function yields larger certified regions and reduces certification time across all tested benchmarks. We further introduce a shielding mechanism based on the refined certificates to enforce safety constraints at deployment time. We evaluate the proposed safety filter in a realistic, physics-based Isaac Sim environment and through real-world autonomous racing experiments, achieving zero safety constraint violations compared to a nominal controller and a backup policy based on Linear Quadratic Regulation (LQR). These results demonstrate the effectiveness of the proposed shielding mechanism in ensuring safe operation under high-speed, safety-critical conditions."
+    },
+    {
+      "id": "couto-2026-hardware",
+      "title": "A Hardware-Partitioned micro-ROS Mini-Vehicle for Operator-Supervised Neural Driving",
+      "authors": [
+        "Gustavo Claudio Karl Couto",
+        "Eric A. Antonelo",
+        "Gabriel George Zipperer"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "perception-estimation",
+        "safety"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.15966",
+      "arxiv": "2610.15966",
+      "url": "https://www.semanticscholar.org/paper/598107a1318ab284233b2413a4c0117a809e658c",
+      "abstract": "We present a low-cost miniature Ackermann vehicle for embedded neural-driving research, organized as a hardware-partitioned perceive-decide-act agent: an ESP32 camera node streams frames over Wi-Fi to a host computer, where neural inference and state estimation run, while an ESP32-S3 chassis controller executes safety-critical actuation in a 100 Hz per-wheel proportional-integral-derivative (PID) loop beneath a micro-ROS client. The partition isolates real-time control and safety on the vehicle while learning-based components run off-board, supervised by an operator from a gamepad. We characterize the complete pipeline during real closed-loop neural driving. Wireless sensing, rather than neural inference, dominates latency, with a 59.5 ms median capture-to-actuation delay; the platform absorbed wireless variability by holding the last safe command under a firmware watchdog, operating across twelve autonomous sessions with zero collisions or manual interventions; and encoder-inertial-measurement-unit (IMU) fusion cut odometry loop-closure error by 22%. These results indicate that carefully partitioned microcontroller-class vehicles support reproducible experiments in embedded AI, wireless control, and operator-supervised autonomous driving. The platform software is open source."
+    },
+    {
+      "id": "jang-2026-safe",
+      "title": "Safe Streaming Flow Planning by Aligning Sampling Dynamics with Execution Dynamics",
+      "authors": [
+        "Seunghwan Jang",
+        "Jeongyong Yang",
+        "Siddharth Ancha",
+        "Soojean Han"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "safety",
+        "planning",
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.03132",
+      "arxiv": "2610.03132",
+      "url": "https://www.semanticscholar.org/paper/675b9f3f8b082db536a0188b8590b43bc8bd7d18",
+      "abstract": "Generative planners based on diffusion/flow matching can learn to synthesize long-horizon trajectories from demonstrations. However, real-world deployment requires (i) enforcing safety constraints during execution and (ii) tight online replanning at fast execution rates. Prior safe diffusion/flow planners generate the agent's full trajectory at once, while repeatedly perturbing intermediate states to satisfy safety constraints. This approach is not only computationally intensive, but also introduces distribution shift since the learned sampling dynamics is distinct from the system's execution dynamics. We propose SafeStreamingFlow, a goal-conditioned planner that aligns flow sampling dynamics with execution dynamics by sequentially integrating a learned state vector field with hierarchical state prediction. Importantly, we need to enforce safety constraints only for the executed step via high order control barrier functions. Across navigation, racing, and locomotion benchmarks, SafeStreamingFlow reduces planning latency and improves safety compared to existing methods, while maintaining competitive goal-reaching success."
+    },
+    {
+      "id": "newatia-2026-co",
+      "title": "Co-design Gym: A Unified Benchmark for Embodiment-Policy Co-optimization",
+      "authors": [
+        "Aviraj Newatia",
+        "Yordan Tsvetkov",
+        "Leonard S. Pleiss",
+        "A. Spielberg",
+        "Rika Antonova"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "sim-to-real",
+        "multi-agent"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2610.02366",
+      "arxiv": "2610.02366",
+      "url": "https://www.semanticscholar.org/paper/160265be86e8759765048e63e8726af679da9240",
+      "abstract": "Finding an optimal behaviour policy within a given environment is a widely studied problem in domains as diverse as games, robotics, energy infrastructure, communication networks, and multi-agent systems. Numerous benchmarks have been developed to support such research, but the vast majority assume that the agent's embodiment (design) is fixed, focusing instead on policy learning alone. Lifting this assumption gives rise to a broader class of problems in which optimizing embodiment and policy separately is highly suboptimal. An agent's embodiment strongly shapes which control policies can be discovered, while the optimal embodiment is in turn defined by the policies it admits. To help the research community study this class of problems explicitly and systematically, we introduce Co-Design Gym - a suite of benchmark environments for jointly optimizing embodiment and policy. Our environments span domains such as robotic manipulation and locomotion, multi-robot cooperation, deformable and soft dynamics, video games, electricity grids, wireless networks, F1 racing, multi-agent warehouses, and optimal control, offering 20 environment families (domains), with over 85 distinct co-design presets in total. We further contribute a systematic evaluation of representative co-design algorithms, characterizing the current state of the art. Together, these contributions lay the groundwork for cumulative, comparable progress in co-design."
+    },
+    {
+      "id": "joshi-2026-imrsive",
+      "title": "IMRSIVE: Inverse Mixed Reality for Autonomous Systems Interacting with Virtual Environments",
+      "authors": [
+        "Ayan Joshi",
+        "Liam Seymour",
+        "S. Baidya"
+      ],
+      "year": 2026,
+      "venue": "International Symposium on Mixed and Augmented Reality",
+      "venue_short": "International Symposium on Mixed and...",
+      "type": "conference",
+      "tags": [
+        "sim-to-real",
+        "control-mpc",
+        "perception-estimation"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.1109/ismar70079.2026.00073",
+      "url": "https://www.semanticscholar.org/paper/0e542d466a9e21a15fd37faece5120282061b1d2",
+      "abstract": "Testing autonomous robots in hazardous scenarios presents a fundamental dilemma: pure simulation cannot capture real-world physical dynamics such as surface friction and center-of-gravity effects, while physical test environments are dangerous, expensive, and slow to reconfigure. We present IMRSIVE, an inverse mixed reality framework built on off-the-shelf hardware, in which physical robots navigate through virtual hazards while preserving real-world physics. The system provides dual synchronized perspectives: a firstperson augmented reality view rendered on an AR headset for the autonomous agent, and an external third-person spectator view composited from a live camera feed for outside observers. To achieve correct visual compositing in the spectator view, we introduce an inverse occlusion pipeline that renders motion capture-tracked physical objects behind virtual geometry in real time. To our knowledge, this is the first framework to unify first-person AR and third-person composited perspectives for autonomous system evaluation. The validated system operates open loop: the robot follows pre-programmed trajectories, and collisions with virtual obstacles are logged and displayed rather than fed back to a controller. We evaluate the system through sustained rendering performance analysis, end-to-end latency measurement, occlusion quality assessment, and a parametric physical fidelity experiment in which an 11.43 cm center-of-gravity shift under identical control inputs produces trajectory deviations of up to 79.6 cm (worst-case Hausdorff distance), roughly seven times the shift itself. These results demonstrate that the framework captures physical phenomena that conventional simulation cannot predict, while maintaining real-time performance suitable for interactive mixed reality."
+    },
+    {
+      "id": "mahajan-2026-raya",
+      "title": "RAYA: Learning Where and When to Intervene for Robot Recovery",
+      "authors": [
+        "Ishaan Mahajan",
+        "Charles Chen",
+        "F. Dümbgen",
+        "B. Plancher"
+      ],
+      "year": 2026,
+      "venue": "arXiv.org",
+      "venue_short": "arXiv",
+      "type": "preprint",
+      "tags": [
+        "systems-platform",
+        "control-mpc",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.48550/arxiv.2609.21690",
+      "arxiv": "2609.21690",
+      "url": "https://www.semanticscholar.org/paper/3eaac2e3c4bafd11b19df20fdb6909a05ec0bfab",
+      "abstract": "A robot can predict failure and still be unable to prevent it. By the time a safety mechanism reacts, the nominal plan may already have spent the control authority that recovery requires, and fixed task priorities may block whatever response remains. Our key insight is that both aspects are decided inside the controller. Recoverability must inform actions while they are chosen rather than veto them afterward, and task objectives must be adapted as recoverability shrinks. Building on this, we present RAYA, a hybrid learned-analytic framework that places a learned finite-horizon recoverability margin inside an optimal controller with hard constraints and pairs it with a bounded learned scheduler that shifts task weights to facilitate recovery. Across 7,200 simulation episodes per controller spanning quadrotor and autonomous-vehicle benchmarks, RAYA not only improves survival rates, but also transfers the learned components zero-shot to unseen trajectories, disturbances, plant shifts, and friction layouts. We developed an embedded realization of RAYA and deployed it on-board a 35g Crazyflie quadrotor. Across 40 combined hardware flights under wind with either aerodynamic mismatch or an unmodeled 40% motor-command loss, each of three baselines fails in all trials, while RAYA completes 10/10 six-cycle missions. Project Website: https://raya-control.github.io/."
+    },
+    {
+      "id": "odriozola-olalde-2026-shielded",
+      "title": "Shielded reinforcement learning for industrial applications: A systematic literature survey",
+      "authors": [
+        "Haritz Odriozola-Olalde",
+        "Filip Cano",
+        "Bettina Könighofer",
+        "N. Arana-Arexolaleiba",
+        "M. Zamalloa",
+        "Jon Pérez-Cerrolaza"
+      ],
+      "year": 2026,
+      "venue": "Intelligent Systems with Applications",
+      "venue_short": "Intelligent Systems with Applications",
+      "type": "conference",
+      "tags": [
+        "reinforcement-learning",
+        "safety"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.1016/j.iswa.2026.200729",
+      "url": "https://www.semanticscholar.org/paper/a95154fd1038b2f3915461ab08470926bfc72cdc",
+      "pdf": "https://www.sciencedirect.com/science/article/pii/S2667305326001031/pdf"
+    },
+    {
+      "id": "louali-2026-bridging",
+      "title": "Bridging the gap: A low-cost, ROS-based testbed for rapid prototyping of autonomous outdoor navigation",
+      "authors": [
+        "R. Louali",
+        "S. Sakhi",
+        "Kalamai Burinyuy Mbulai",
+        "Roumaissa Linda Chir",
+        "Atmane Khellal",
+        "Aimen Abdelhak Messaoui",
+        "F. Demim",
+        "B. Nebili",
+        "M. Boulahmar",
+        "Nabil Hebbache",
+        "Haithem Boukerche",
+        "Ramdane Medjahed"
+      ],
+      "year": 2026,
+      "venue": "Proceedings of the Institution of mechanical engineers. Part I, journal of systems and control engineering",
+      "venue_short": "Proceedings of the Institution of mec...",
+      "type": "conference",
+      "tags": [
+        "systems-platform",
+        "sim-to-real"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "doi": "10.1177/09596518261455958",
+      "url": "https://www.semanticscholar.org/paper/9374ea70a842606a2eec54b2ce30cabb561e8df6",
+      "abstract": "The development and validation of autonomous vehicle (AV) systems remain complex, costly, and high-risk endeavors. While simulations suffer from a “reality gap” and full-scale vehicle tests are prohibitively expensive, the lack of intermediate platforms creates a gap for agile, real-world algorithm prototyping. This paper presents the design and implementation of an affordable, small-scale car-like testbed that serves as a crucial bridge between simulation and full-scale deployment. Our platform is built using commercial off-the-shelf (COTS) components, including a Raspberry Pi, a low-cost GPS/IMU, and a standard RC car chassis, all orchestrated by a modular ROS-based software architecture. To demonstrate its effectiveness, we implement a complete Guidance, Navigation, and Control (GNC) stack, first verifying its design in simulation with realistic sensor and actuator models, followed by a successful demonstration of autonomous outdoor waypoint navigation in real-world tests. The complete platform provides an accessible, safe, and flexible tool for researchers and educators to rapidly develop, test, and benchmark autonomous driving algorithms."
+    },
+    {
+      "id": "beerwerth-2026-less",
+      "title": "Less is More: Contextual Sampling for Nonlinear Data-Driven Predictive Control",
+      "authors": [
+        "Julius Beerwerth",
+        "Bassam Alrifaee"
+      ],
+      "year": 2026,
+      "venue": "European Control Conference",
+      "venue_short": "European Control Conference",
+      "type": "conference",
+      "tags": [
+        "systems-platform"
+      ],
+      "featured": false,
+      "status": "candidate",
+      "added": "2026-12-07",
+      "source": "semanticscholar",
+      "notes": "relevance score 2, cites the F1TENTH platform paper",
+      "url": "https://www.semanticscholar.org/paper/f8adb306be605ec094d2238c4b9e09b05b3d246d"
     }
   ]
 }
