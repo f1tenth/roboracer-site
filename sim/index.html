@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RoboRacer Sim</title>
+<meta name="description" content="RoboRacer Sim: a 3-D MuJoCo racing simulator for 1/10-scale cars. Maps, map editing, live teleop, races, sensors, viewer and training." />
+<link rel="icon" href="assets/favicon.svg" />
+<style>
+@font-face { font-family: "Space Grotesk"; src: url(assets/fonts/space-grotesk.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(assets/fonts/manrope.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(assets/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+:root {
+  --ink-950: #07070d; --ink-900: #0b0c16; --ink-850: #11131f; --ink-800: #171a2b; --ink-700: #242841;
+  --paper: #fbfbfd; --paper-2: #f3f4f8; --line: #e4e6ee; --line-dark: rgba(255,255,255,.09);
+  --strong: #0b0c14; --body: #3b3f55; --muted: #6a6f86;
+  --cyan: #00d1da; --violet: #7c3aed; --magenta: #d946ef; --pink: #fb00ff; --deep: #6d28d9;
+  --grad: linear-gradient(90deg, #00d1da 0%, #7c5cff 45%, #d946ef 80%, #fb00ff 100%);
+  --display: "Space Grotesk", system-ui, sans-serif;
+  --sans: "Manrope", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --wrap: 1320px; --gutter: clamp(16px, 4vw, 56px);
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--paper); color: var(--body); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+code, kbd { font-family: var(--mono); font-size: .86em; }
+p code, li code, td code { background: var(--paper-2); border: 1px solid var(--line); border-radius: 5px; padding: .05em .35em; color: var(--strong); }
+.dark p code, .dark li code, .dark td code { background: rgba(255,255,255,.06); border-color: var(--line-dark); color: #e9eaf5; }
+kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05em .4em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: #fff; color: var(--strong); font-size: .8em; }
+.dark kbd { background: var(--ink-800); border-color: rgba(255,255,255,.16); color: #fff; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(251,251,253,.86); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--line); }
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 22px; width: auto; }
+.brand span { font: 600 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-left: 1px solid var(--line); padding-left: 12px; }
+.nav nav { margin-left: auto; display: flex; gap: 22px; }
+.nav nav a { text-decoration: none; font-size: 14px; color: var(--body); }
+.nav nav a:hover, .nav nav a.on { color: var(--strong); }
+.nav nav a.on { box-shadow: 0 2px 0 var(--violet); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 6px; font: 600 14px/1 var(--sans); text-decoration: none; border: 1px solid var(--line); background: #fff; color: var(--strong); }
+.btn.primary { background: var(--violet); border-color: var(--violet); color: #fff; }
+.btn.primary:hover { background: var(--deep); }
+.btn.ghost { background: transparent; border-color: rgba(255,255,255,.28); color: #fff; }
+.btn.ghost:hover { border-color: #fff; }
+@media (max-width: 1020px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background: var(--ink-950); color: #fff; min-height: min(88vh, 860px); display: flex; align-items: center; }
+.hero-bg { position: absolute; inset: 0; }
+.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .9; filter: saturate(1.1); }
+.hero-bg::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(ellipse 70% 60% at 50% 45%, rgba(7,7,13,.35), rgba(7,7,13,.7) 75%),
+  linear-gradient(180deg, rgba(7,7,13,.45) 0%, rgba(7,7,13,.05) 40%, rgba(7,7,13,.92) 100%); }
+.hero .wrap { position: relative; width: 100%; text-align: center; padding-top: 96px; padding-bottom: 72px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.eyebrow::before { content: ""; width: 6px; height: 6px; background: currentColor; }
+.hero .eyebrow { color: rgba(255,255,255,.7); }
+.hero h1 { font: 600 clamp(40px, 6.4vw, 96px)/1 var(--display); letter-spacing: -.035em; margin: 22px auto 26px; }
+@media (min-width: 720px) { .hero h1 .grad { white-space: nowrap; } }
+.grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p.lead { max-width: 640px; margin: 0 auto; font-size: clamp(16px, 1.4vw, 19px); color: rgba(255,255,255,.78); }
+.hero .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
+.stats { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 72px; border-top: 1px solid rgba(255,255,255,.14); text-align: left; }
+.stats div { padding: 18px 16px 0 0; }
+.stats b { display: block; font: 600 clamp(22px, 2.2vw, 30px)/1.1 var(--display); color: #fff; letter-spacing: -.02em; }
+.stats span { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+@media (max-width: 860px) { .stats { grid-template-columns: repeat(3, 1fr); row-gap: 18px; } }
+
+/* sections */
+section.band { padding: clamp(52px, 6vw, 84px) 0; border-top: 1px solid var(--line); }
+section.band.alt { background: var(--paper-2); }
+section.band.dark { background: var(--ink-900); color: rgba(255,255,255,.72); border-top-color: var(--ink-900); }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 64px; align-items: end; margin-bottom: clamp(28px, 3.5vw, 44px); }
+.head h2 { font: 600 clamp(34px, 4.2vw, 56px)/1.02 var(--display); letter-spacing: -.03em; color: var(--strong); margin: 16px 0 0; }
+.head .sub { font-size: 18px; margin: 0; max-width: 560px; justify-self: end; }
+.dark .head h2, .dark h3, .dark h4, .dark .feat h3 { color: #fff; }
+.dark .eyebrow { color: rgba(255,255,255,.5); }
+@media (max-width: 860px) { .head { grid-template-columns: 1fr; } .head .sub { justify-self: start; } }
+
+/* feature rows */
+.feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
+.dark .feat { border-top-color: var(--line-dark); }
+.feat:first-of-type { border-top: 0; padding-top: 0; }
+.feat.flip > .media { order: -1; }
+.feat .num { font: 500 12px/1 var(--mono); color: var(--muted); letter-spacing: .08em; }
+.dark .feat .num { color: rgba(255,255,255,.45); }
+.feat h3 { font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--display); letter-spacing: -.02em; color: var(--strong); margin: 10px 0 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.feat p { margin: 0 0 14px; }
+.feat ul.more { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; }
+.feat ul.more li { padding: 8px 0 8px 18px; border-top: 1px solid var(--line); position: relative; }
+.dark .feat ul.more li { border-top-color: var(--line-dark); }
+.feat ul.more li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; background: var(--violet); }
+.dark .feat ul.more li::before { background: var(--cyan); }
+.tag { font: 600 10px/1 var(--mono); letter-spacing: .12em; padding: 5px 7px; border-radius: 4px; background: var(--grad); color: #fff; }
+@media (max-width: 960px) { .feat, .feat.flip { grid-template-columns: 1fr; } .feat.flip > .media { order: 0; } }
+
+/* commands */
+.cmd { position: relative; display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 12px 14px 12px 34px; background: var(--ink-900); border: 1px solid var(--ink-800); border-radius: 8px; color: #e8e9f5; font: 13px/1.5 var(--mono); }
+.dark .cmd { background: #05050a; border-color: rgba(255,255,255,.08); }
+.cmd::before { content: "$"; position: absolute; left: 14px; top: 12px; color: var(--cyan); }
+.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: inherit; }
+.cmd code::-webkit-scrollbar { display: none; }
+.cmd .note { flex: none; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); }
+.cmd button { flex: none; cursor: pointer; font: 500 11px/1 var(--mono); color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 5px; padding: 6px 9px; }
+.cmd button:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* media: every picture in a row has the same frame, so rows line up */
+.media { display: grid; gap: 14px; }
+.media.g2 { grid-template-columns: 1fr 1fr; }
+figure { margin: 0; }
+.shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); background: var(--ink-850); border: 1px solid var(--line); cursor: zoom-in; }
+.dark .shot { border-color: rgba(255,255,255,.08); }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.shot:hover img { transform: scale(1.025); }
+.shot.ui img { object-position: left top; }
+.media:not(.g2):not(.g3) .shot { aspect-ratio: auto; }
+.media:not(.g2):not(.g3) .shot img { height: auto; }
+.media.g3 { grid-template-columns: repeat(3, 1fr); }
+.media.g2 .wide { grid-column: 1 / -1; }
+@media (max-width: 760px) { .media.g3 { grid-template-columns: 1fr; } }
+.shot.tall { aspect-ratio: 16 / 10; }
+.shot.contain { background: #fff; }
+.shot.contain img { object-fit: contain; }
+figcaption { margin-top: 9px; font: 500 11.5px/1.5 var(--mono); letter-spacing: .03em; color: var(--muted); }
+figcaption b { color: var(--strong); font-weight: 600; letter-spacing: .08em; margin-right: 6px; }
+.dark figcaption { color: rgba(255,255,255,.5); }
+.dark figcaption b { color: #fff; }
+@media (max-width: 600px) { .media.g2 { grid-template-columns: 1fr; } }
+
+/* intro: the car */
+.intro-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
+.carshot { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
+.carshot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.carshot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11,12,22,.75)); pointer-events: none; }
+.callout { position: absolute; z-index: 2; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.callout::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(0,209,218,.22); }
+.points { list-style: none; margin: 0; padding: 0; }
+.points li { padding: 18px 0; border-top: 1px solid var(--line-dark); }
+.points li:first-child { border-top: 0; padding-top: 0; }
+.points .num { font: 500 11px/1 var(--mono); color: rgba(255,255,255,.4); }
+.points h4 { font: 600 16px/1.3 var(--sans); margin: 8px 0 4px; }
+.points p { margin: 0; font-size: 14.5px; }
+.setup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
+.setup > div { background: var(--ink-850); border: 1px solid var(--line-dark); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; }
+.setup > div::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--grad); }
+.setup h4 { margin: 0 0 6px; font: 600 17px/1.3 var(--display); }
+.setup p { font-size: 14px; margin: 0 0 4px; }
+@media (max-width: 960px) { .intro-grid, .setup { grid-template-columns: 1fr; } }
+
+/* tables */
+table.spec { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+table.spec th { text-align: left; font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 12px 10px 0; border-bottom: 1px solid var(--line); }
+table.spec td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.spec td:first-child { color: var(--strong); font-weight: 600; white-space: nowrap; }
+.dark table.spec th { color: rgba(255,255,255,.45); border-bottom-color: var(--line-dark); }
+.dark table.spec td { border-bottom-color: var(--line-dark); }
+.dark table.spec td:first-child { color: #fff; }
+.quick { margin-top: 56px; }
+.quick h3 { font: 600 22px/1.2 var(--display); color: #fff; margin: 0 0 10px; }
+.quick td:last-child code { background: transparent; border: 0; padding: 0; color: #cfd2ea; }
+.scroll-x { overflow-x: auto; }
+
+/* code */
+pre.code { margin: 0; padding: 22px 24px; background: var(--ink-900); border-radius: 12px; color: #e7e8f4; font: 13px/1.7 var(--mono); overflow-x: auto; border: 1px solid var(--ink-800); }
+pre.code .k { color: #c792ea; } pre.code .s { color: #7fdbca; } pre.code .c { color: #6b7194; }
+
+/* module index cards */
+.mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mods a { --c: var(--violet); position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; min-height: 150px; box-shadow: 0 1px 2px rgba(11,12,20,.04); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.mods a::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); opacity: .85; }
+.mods a::after { content: attr(data-n); position: absolute; right: 14px; bottom: -18px; font: 700 92px/1 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(124,58,237,.16); transition: -webkit-text-stroke-color .25s; pointer-events: none; }
+.mods a:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(76,29,149,.35); border-color: rgba(124,58,237,.35); }
+.mods a:hover::after { -webkit-text-stroke-color: rgba(124,58,237,.45); }
+.mods .num { font: 500 11px/1 var(--mono); color: var(--violet); letter-spacing: .1em; }
+.mods b { font: 600 20px/1.2 var(--display); color: var(--strong); margin-top: 4px; }
+.mods span.d { font-size: 13.5px; color: var(--muted); max-width: 22ch; }
+.mods .go { margin-top: auto; padding-top: 14px; font: 500 12px/1 var(--mono); color: var(--strong); letter-spacing: .04em; }
+.mods a:hover .go { color: var(--violet); }
+@media (max-width: 960px) { .mods { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .mods { grid-template-columns: 1fr; } }
+
+/* footer */
+footer { background: var(--ink-950); color: rgba(255,255,255,.55); padding: 56px 0; font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
+footer img { height: 20px; filter: invert(1); }
+
+/* lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(5,5,10,.9); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
+.lightbox.open { display: grid; }
+.lightbox img { max-width: min(1500px, 96vw); max-height: 84vh; border-radius: 10px; }
+.lightbox p { color: rgba(255,255,255,.75); font: 500 12px/1.5 var(--mono); text-align: center; margin: 14px 0 0; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/wordmark.svg" alt="RoboRacer" /><span>Sim docs</span></a>
+    <nav aria-label="Sections">
+      <a href="#start">Start</a><a href="#maps">Maps</a><a href="#edit">Map editing</a><a href="#live">Live</a><a href="#race">Races</a><a href="#sensors">Sensors</a><a href="#viewer">Viewer</a><a href="#api">API</a><a href="#training">Training</a>
+    </nav>
+    <a class="btn primary" href="#start">Get started</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/img/hero_race.webp" alt="" /></div>
+  <div class="wrap">
+    <span class="eyebrow">RoboRacer · 3-D simulator</span>
+    <h1><span class="grad">Autonomous Racing,</span><br />simulated in 3D</h1>
+    <p class="lead">A MuJoCo-based racing sim for the 1/10-scale RoboRacer car. Drive it, race a full grid of cars, import your own scans and splats, edit the map, and train policies on accurate physics, all visualized live in the browser.</p>
+    <div class="ctas"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="#modules">Explore features ↓</a></div>
+    <div class="stats">
+      <div><b>8 + yours</b><span>Maps</span></div>
+      <div><b>500 Hz</b><span>MuJoCo / MJX physics</span></div>
+      <div><b>50 Hz</b><span>Control, up to 10 m/s</span></div>
+      <div><b>3</b><span>Live modes</span></div>
+      <div><b>1080</b><span>Lidar beams</span></div>
+      <div><b>20</b><span>Trackside props</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 00 START -->
+<section class="band dark" id="start">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">00 · Start here</span><h2>Real car.<br />Real physics.</h2></div>
+      <p class="sub">The simulated car is the RoboRacer car: a 1/10 4WD chassis with the Jetson, ZED X camera, VESC and rear wing, on steering, suspension and per-wheel tyre friction.</p>
+    </div>
+    <div class="intro-grid">
+      <figure>
+        <div class="carshot shot" style="border:0">
+          <img src="assets/img/car_hero.jpg" alt="The RoboRacer car on the Red Bull Ring" />
+          <span class="callout" style="left:6%;bottom:9%">Red Bull Ring · 1:10 · orbit camera</span>
+        </div>
+      </figure>
+      <ul class="points">
+        <li><span class="num">01</span><h4>Real physics</h4><p>MuJoCo / MJX at 500 Hz with steering, suspension and the surface's grip under each wheel. Laps, checkpoints and rewards built in.</p></li>
+        <li><span class="num">02</span><h4>Real sensors</h4><p>A 1080-beam 2-D lidar and the ZED depth stream, recorded every frame and drawn in the viewer.</p></li>
+        <li><span class="num">03</span><h4>Real places</h4><p>Three circuits at 1:10 with aerial photos, plus anything you scan: meshes, coloured scans and Gaussian splats.</p></li>
+        <li><span class="num">04</span><h4>Everything is one command</h4><p>Teleop, live play, races, replays, map import and training each start from a single line below.</p></li>
+      </ul>
+    </div>
+    <div class="setup">
+      <div>
+        <h4>1 · Install</h4>
+        <p>Python 3.13 and <code>uv</code>. CPU is enough; a GPU is only for GPU training and MJX-Warp vision.</p>
+        <div class="cmd"><code>uv sync --locked --extra dev --extra viewer --extra training</code><button>copy</button></div>
+        <p><code>--extra cuda</code> GPU · <code>--extra splat</code> USD splats</p>
+      </div>
+      <div>
+        <h4>2 · Point at the tracks</h4>
+        <p>Tell the sim where the bundled maps live, once per shell.</p>
+        <div class="cmd"><code>export ROBORACER_SIM_TRACK_DIR=$PWD/assets/tracks</code><button>copy</button></div>
+        <p>Your own maps go to <code>~/.local/share/roboracer_sim</code>.</p>
+      </div>
+      <div>
+        <h4>3 · Drive</h4>
+        <p>The first launch compiles the physics (30–40 s) and caches it; later ones start in about 15 s.</p>
+        <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway</code><button>copy</button></div>
+        <p>Live page <code>:8766</code> · replay viewer <code>:8765</code></p>
+      </div>
+    </div>
+    <div class="quick">
+      <h3>Quick start: one line per task</h3>
+      <div class="scroll-x">
+      <table class="spec">
+        <thead><tr><th>I want to…</th><th>Command</th></tr></thead>
+        <tbody>
+          <tr><td>Drive a car myself</td><td><code>uv run roboracer-teleop --track bristol_motor_speedway</code></td></tr>
+          <tr><td>Watch pure pursuit live</td><td><code>uv run python examples/run_pure_pursuit.py --track red_bull_ring --live</code></td></tr>
+          <tr><td>Race 4 cars</td><td><code>uv run python examples/race.py --track red_bull_ring --agents 4</code></td></tr>
+          <tr><td>Race against the cars</td><td><code>uv run python examples/race.py --track red_bull_ring --agent keyboard --agent pure_pursuit --agent pure_pursuit:speed=3</code></td></tr>
+          <tr><td>Record a run</td><td><code>uv run python examples/run_pure_pursuit.py --track spa_francorchamps --duration-seconds 60</code></td></tr>
+          <tr><td>Watch saved runs</td><td><code>uv run roboracer-viewer --root artifacts/rollouts</code></td></tr>
+          <tr><td>Import my own map</td><td><code>uv run roboracer-add-map ~/scans/mesh.obj --name my_map</code></td></tr>
+          <tr><td>Turn on the lidar</td><td>add <code>--lidar</code> to any live command</td></tr>
+          <tr><td>Train a policy</td><td><code>uv run python -m roboracer_sim.training.ppo --track flat_debug --num-envs 4 --rollout-steps 32 --updates 2</code></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDEX -->
+<section class="band" id="modules">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Features</span><h2>Everything in the simulator</h2></div>
+      <p class="sub">Each section shows what a feature does, the one line to try it, and pictures from real sessions. Click any picture to enlarge it.</p>
+    </div>
+    <div class="mods">
+      <a href="#maps" data-n="01"><span class="num">01</span><b>Maps</b><span class="d">Circuits, test tracks, scans and splats</span><span class="go">Open →</span></a>
+      <a href="#edit" data-n="02"><span class="num">02</span><b>Map editing</b><span class="d">Racing lines, friction, erase, props</span><span class="go">Open →</span></a>
+      <a href="#live" data-n="03"><span class="num">03</span><b>Live sessions</b><span class="d">Teleop, live play, speed and recording</span><span class="go">Open →</span></a>
+      <a href="#race" data-n="04"><span class="num">04</span><b>Multi-car races</b><span class="d">Mix controllers on one grid</span><span class="go">Open →</span></a>
+      <a href="#sensors" data-n="05"><span class="num">05</span><b>Sensors</b><span class="d">2-D lidar and depth camera</span><span class="go">Open →</span></a>
+      <a href="#viewer" data-n="06"><span class="num">06</span><b>Viewer</b><span class="d">Replays, cameras, overlays, telemetry</span><span class="go">Open →</span></a>
+      <a href="#api" data-n="07"><span class="num">07</span><b>Physics &amp; API</b><span class="d">The JAX environment in Python</span><span class="go">Open →</span></a>
+      <a href="#training" data-n="08"><span class="num">08</span><b>Training &amp; tests</b><span class="d">PPO, SAC, vision, CI, Docker</span><span class="go">Open →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- 01 MAPS -->
+<section class="band alt" id="maps">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">01 · Maps</span><h2>Real circuits, test tracks and your own scans</h2></div>
+      <p class="sub">Every map works as <code>--track NAME</code> in every mode: teleop, live play, races, replays and training.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">1.1</span><h3>Real circuits at 1:10</h3>
+        <p>Red Bull Ring, Spa-Francorchamps and Bristol Motor Speedway, with real elevation and banking and the aerial photo draped on the terrain.</p>
+        <div class="cmd"><code>uv run roboracer-teleop --track spa_francorchamps</code><button>copy</button></div>
+        <ul class="more"><li><b>red_bull_ring</b> · <b>spa_francorchamps</b> · <b>bristol_motor_speedway</b></li></ul>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot"><img src="assets/img/map_redbull.jpg" alt="Red Bull Ring" /></div><figcaption><b>RED BULL RING</b>Aerial-photo terrain</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/map_spa.jpg" alt="Spa-Francorchamps" /></div><figcaption><b>SPA</b>Real elevation</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/map_bristol.jpg" alt="Bristol Motor Speedway" /></div><figcaption><b>BRISTOL</b>Banked short oval</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/map_redbull_top.jpg" alt="Red Bull Ring top-down" /></div><figcaption><b>TOP-DOWN</b>Pit straight, Red Bull Ring</figcaption></figure>
+      </div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">1.2</span><h3>Built-in test tracks</h3>
+        <p>Small procedural tracks for quick tests and training: flat, repaired terrain, rolling 3-D off-road and two rock gardens.</p>
+        <div class="cmd"><code>uv run python examples/run_pure_pursuit.py --track offroad_3d --live</code><button>copy</button></div>
+        <ul class="more"><li><b>flat_debug</b> · <b>repaired_terrain</b> · <b>offroad_3d</b> · <b>rock_garden</b> · <b>rock_garden_v2</b></li></ul>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot"><img src="assets/img/map_offroad.jpg" alt="offroad_3d" /></div><figcaption><b>OFFROAD_3D</b>Rolling 3-D terrain</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/map_rock.jpg" alt="rock_garden_v2" /></div><figcaption><b>ROCK_GARDEN_V2</b>Rock obstacles</figcaption></figure>
+      </div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">1.3</span><h3>Import your own scans</h3>
+        <p>Turn an <code>.obj</code> scan, or several files in one frame, into a drivable map. Walls become obstacles, hallways get a route down the middle, and scan drift is levelled out of indoor floors. Or click <b>+ Add Custom Map</b> in the viewer.</p>
+        <div class="cmd"><code>uv run roboracer-add-map ~/scans/mesh.obj --name my_map</code><button>copy</button></div>
+        <div class="cmd"><code>uv run roboracer-add-map floor.obj walls.obj --name office</code><span class="note">several files</span><button>copy</button></div>
+        <ul class="more">
+          <li><code>--up</code> y | z · <code>--units</code> m | cm | mm · <code>--route</code> path-colour | drivable | corridor · <code>--no-level-floor</code></li>
+          <li>Saved under <code>~/.local/share/roboracer_sim/tracks</code>; then <code>--track my_map</code> works everywhere.</li>
+        </ul>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot"><img src="assets/img/map_pumptrack.jpg" alt="Scanned pump track" /></div><figcaption><b>SCAN</b>Outdoor pump track from a phone scan, car on the line</figcaption></figure>
+        <figure><div class="shot ui"><img src="assets/img/add_map.jpg" alt="Add Custom Map dialog" /></div><figcaption><b>+ ADD CUSTOM MAP</b>Import from the viewer</figcaption></figure>
+      </div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">1.4</span><h3>Gaussian splats</h3>
+        <p>Import USD Gaussian splats directly, or colour a mesh with a <code>.ply</code> splat. The viewer draws the photoreal splats from the car's own camera; the physics drives on the mesh.</p>
+        <div class="cmd"><code>uv run roboracer-add-map ~/scans/hallway --name hallway</code><span class="note">USD splats</span><button>copy</button></div>
+        <div class="cmd"><code>uv run roboracer-add-map floor.obj walls.obj hallway.ply --name office</code><button>copy</button></div>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot"><img src="assets/img/map_hallway.jpg" alt="Hallway splats from the driver view" /></div><figcaption><b>INDOOR</b>Hallway splats, driver view</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/map_hallway_driver.jpg" alt="Outdoor splats from the driver view" /></div><figcaption><b>OUTDOOR</b>Pump-track splats, driver view</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 EDIT -->
+<section class="band" id="edit">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">02 · Map editing</span><h2>Edit the world it drives in</h2></div>
+      <p class="sub">Open <b>Edit Map</b> in the viewer on localhost. Edits are saved per map and used everywhere: teleop, races and training.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">2.1</span><h3>Trajectory editor</h3>
+        <p>Double-click the reference line to edit its waypoints: drag points, choose how many, or draw a new line, then <b>Save path</b> as a raceline or centre line. Pure pursuit follows it by name.</p>
+        <div class="cmd"><code>uv run python examples/run_pure_pursuit.py --track red_bull_ring --path my_line --live</code><button>copy</button></div>
+        <ul class="more"><li>In races: <code>--agent pure_pursuit:path=my_line</code></li><li><b>Record waypoints</b> in a live session saves the line you drive, with speeds.</li></ul>
+      </div>
+      <div class="media"><figure><div class="shot ui"><img src="assets/img/path_editor.jpg" alt="Path editor" /></div><figcaption><b>PATH EDITOR</b>Waypoints over the Red Bull Ring pit straight</figcaption></figure></div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">2.2</span><h3>Friction zones</h3>
+        <p>Drag a rectangle and type its grip μ, from 0.05 (ice) through 1.0 (normal track) to 3.0. Zones are tinted blue → green → orange by grip, and each wheel feels the zone it is on.</p>
+        <div class="cmd"><code>python -m roboracer_sim.tracks.friction_zones MAP x0,y0,x1,y1,mu</code><button>copy</button></div>
+      </div>
+      <div class="media"><figure><div class="shot ui"><img src="assets/img/friction.jpg" alt="Friction zones on the pump track" /></div><figcaption><b>FRICTION</b>μ 0.05 · 0.25 · 1.1 · 3.0 on the pump track</figcaption></figure></div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">2.3</span><h3>Erase bumps</h3>
+        <p>Brush away debris, poles or scan noise from a scanned map: set the brush radius, mark, undo, then <b>Apply</b> to flatten them into the floor around them.</p>
+        <div class="cmd"><code>python -m roboracer_sim.tracks.terrain_edit MAP x,y,r</code><button>copy</button></div>
+      </div>
+      <div class="media"><figure><div class="shot ui"><img src="assets/img/erase.jpg" alt="Erase bumps on the scanned pump track" /></div><figcaption><b>ERASE</b>Four brush marks on the scanned pump track, ready to apply</figcaption></figure></div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">2.4</span><h3>Custom assets</h3>
+        <p>20 trackside props for any map, built-in ones too: trees, RoboRacer flags and banners, a timing tower, a five-light start gantry, tyre stacks, barriers, a cone and stairs. Click a card, then click the map to place it. Props are solid in the physics and seen by the lidar.</p>
+        <ul class="more"><li><kbd>Q</kbd>/<kbd>E</kbd> turn · <kbd>Del</kbd> remove · drag to move</li><li>In teleop, <b>Make solid now</b> rebuilds the running sim with them.</li></ul>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot ui"><img src="assets/img/assets_tab.jpg" alt="Custom assets editor on Bristol" /></div><figcaption><b>EDITOR</b>Start gantry and cones on Bristol</figcaption></figure>
+        <figure><div class="shot contain"><img src="assets/img/assets_catalog.jpg" alt="All 20 props" /></div><figcaption><b>CATALOG</b>All 20 props</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LIVE -->
+<section class="band dark" id="live">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">03 · Live sessions</span><h2>Drive it, or watch it drive</h2></div>
+      <p class="sub">Teleop, live play and races share one page. Click the 3-D view for the keys, double-click a car to place it (drag to aim), <kbd>R</kbd> restarts.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">3.1</span><h3>Teleop <span class="tag">GIF</span></h3>
+        <p><kbd>W</kbd>/<kbd>S</kbd> throttle and brake or reverse, <kbd>A</kbd>/<kbd>D</kbd> steer, <kbd>Space</kbd> brake. The <b>Top speed</b> and <b>Steering sensitivity</b> boxes, or <kbd>−</kbd>/<kbd>+</kbd> and <kbd>[</kbd>/<kbd>]</kbd>, tune the car while you drive.</p>
+        <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway</code><button>copy</button></div>
+        <ul class="more"><li>Top speed in 0.5 m/s steps up to 10 m/s; sensitivity 0.25×–2×.</li><li>A steering assist stops a held key from rolling the car (<code>--no-steering-assist</code>).</li><li><code>--max-speed</code> · <code>--no-depth</code> · <code>--port</code> · <code>--no-browser</code></li></ul>
+      </div>
+      <div class="media"><figure><div class="shot"><img src="assets/img/teleop.webp" alt="Teleop on Bristol, through the start gantry" /></div><figcaption><b>TELEOP</b>Through the start gantry on Bristol; tune boxes in the bottom bar</figcaption></figure></div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">3.2</span><h3>Live play, speed and real-time factor</h3>
+        <p>Watch a controller drive live. The bottom bar has <b>Pause</b>, <b>Speed</b> from 0.25× to 8× or ∞ max, and the real-time factor actually reached, shown red while it is below the speed you asked for.</p>
+        <div class="cmd"><code>uv run python examples/run_pure_pursuit.py --track red_bull_ring --live --rate 2</code><button>copy</button></div>
+        <ul class="more"><li><code>--rate max</code> runs as fast as the machine allows · <code>--device cpu|gpu</code></li><li>Control at 50 Hz on 2 ms physics steps.</li></ul>
+      </div>
+      <div class="media"><figure><div class="shot"><img src="assets/img/liveplay.jpg" alt="Live play on the Red Bull Ring" /></div><figcaption><b>LIVE PLAY</b>Speed 2×, running 1.52× real time</figcaption></figure></div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">3.3</span><h3>Recording</h3>
+        <p><b>● Record drive</b> saves what you watch as a replay; <b>Record waypoints</b> saves the line you drive, with speeds, as a path pure pursuit can follow. Runs are named by kind, map and time, such as <code>teleop-bristol_motor_speedway-20261209-160756</code>.</p>
+        <div class="cmd"><code>uv run python examples/run_pure_pursuit.py --track red_bull_ring --live --record</code><button>copy</button></div>
+      </div>
+      <div class="media"><figure><div class="shot"><img src="assets/img/recording.jpg" alt="Record drive and Record waypoints buttons" /></div><figcaption><b>LIVE CONTROLS</b>● Record drive and Record waypoints (top bar), keys and tuning (bottom)</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 RACE -->
+<section class="band" id="race">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">04 · Multi-car races</span><h2>Wheel to wheel, on one grid</h2></div>
+      <p class="sub">Multi-agent racing: each car keeps its own laps and penalties and starts on a staggered grid, and cars can bump each other.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">4.1</span><h3>Start a race</h3>
+        <p>Mix controllers per car with <code>--agent</code>, or use <code>--agents N</code> for N pure-pursuit cars. Click a car's chip to follow it.</p>
+        <div class="cmd"><code>uv run python examples/race.py --track red_bull_ring --agents 4</code><button>copy</button></div>
+        <div class="cmd"><code>uv run python examples/race.py --track red_bull_ring --agent keyboard --agent pure_pursuit:speed=4,lane=0.3</code><button>copy</button></div>
+        <table class="spec">
+          <thead><tr><th>--agent</th><th>Drives with</th></tr></thead>
+          <tbody>
+            <tr><td><code>pure_pursuit[:path=,speed=,lane=]</code></td><td>pure pursuit; <code>lane</code> offsets its line</td></tr>
+            <tr><td><code>ppo:checkpoint=DIR</code></td><td>a trained PPO policy</td></tr>
+            <tr><td><code>keyboard[:speed=5]</code></td><td>you</td></tr>
+            <tr><td><code>python:file.py:function</code></td><td>your own policy</td></tr>
+            <tr><td><code>idle</code></td><td>a parked car</td></tr>
+          </tbody>
+        </table>
+        <ul class="more"><li><code>--record-only</code> saves a replay without the viewer · <code>--contact-ends-run</code></li></ul>
+      </div>
+      <div class="media">
+        <figure><div class="shot"><img src="assets/img/hero_race.webp" alt="Four cars racing on the Red Bull Ring" /></div><figcaption><b>RACE</b>Four pure-pursuit cars on the Red Bull Ring, following car 4; chips show each car's lap and speed</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/race_top.jpg" alt="Four cars from above" /></div><figcaption><b>FROM ABOVE</b>Four cars off the staggered grid</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SENSORS -->
+<section class="band dark" id="sensors">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">05 · Sensors</span><h2>What the car sees</h2></div>
+      <p class="sub">Optional, recorded every frame and drawn in the viewer. Controllers get the exact pose from the physics; there is no localization.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">5.1</span><h3>2-D lidar</h3>
+        <p>The F1TENTH gym scan model: 1080 beams over 269°, 30 m range, 1 cm noise. Beams stop on the wall's face, and other cars and props are hit as their real 3-D shape.</p>
+        <div class="cmd"><code>uv run roboracer-teleop --track hallwaytest --lidar</code><button>copy</button></div>
+        <ul class="more"><li><code>--lidar-preset sick_tim5xx</code> · <code>--lidar-beams</code> · <code>--lidar-range</code> · <code>--lidar-noise</code></li><li>Python: <code>info.lidar_scan</code>, or <code>LidarConfig(in_observation=True)</code>.</li><li>Viewer: <b>Overlays → LiDAR scan</b> plus a top-down panel.</li></ul>
+      </div>
+      <div class="media g2">
+        <figure class="wide"><div class="shot"><img src="assets/img/lidar_scene.jpg" alt="Lidar returns in the hallway" /></div><figcaption><b>POINT CLOUD</b>Returns on the walls</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/lidar_overlay.jpg" alt="Lidar from above" /></div><figcaption><b>FROM ABOVE</b>The scan at a corner</figcaption></figure>
+        <figure><div class="shot contain" style="background:#0e0f1a"><img src="assets/img/lidar_panel.jpg" alt="Lidar panel" /></div><figcaption><b>PANEL</b>Top-down scan, nearest hit</figcaption></figure>
+      </div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">5.2</span><h3>Depth camera stream</h3>
+        <p>A 128×72 depth image (0.1–10 m) from the car's ZED camera, rendered by MuJoCo from its depth buffer. It sees the physics world (ground, walls, other cars), not the photo or splats. <code>--no-depth</code> turns it off.</p>
+        <div class="cmd"><code>uv run python examples/run_pure_pursuit.py --track hallwaytest --live</code><button>copy</button></div>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot contain" style="background:#0e0f1a"><img src="assets/img/depth_panel.jpg" alt="Depth panel" /></div><figcaption><b>DEPTH</b>Live 128×72 depth with its colour bar</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/driver_view.jpg" alt="Driver view in the hallway" /></div><figcaption><b>CAMERA VIEW</b>Where the ZED camera looks</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 VIEWER -->
+<section class="band" id="viewer">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">06 · Viewer</span><h2>Every run, replayed in 3-D</h2></div>
+      <p class="sub">Replays and live sessions in the browser, with telemetry and charts synced to the timeline.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">6.1</span><h3>Replays and playback</h3>
+        <p>Pick a map and a run, then play, seek, step, loop and change speed (0.25–4×). <b>Download run</b> zips a run; <b>Export Map</b> saves a map bundle.</p>
+        <div class="cmd"><code>uv run roboracer-viewer --root artifacts/rollouts</code><span class="note">:8765</span><button>copy</button></div>
+        <div class="cmd"><code>uv run roboracer-viewer prune --root artifacts/rollouts --yes</code><span class="note">keep newest</span><button>copy</button></div>
+        <ul class="more"><li>Speed, progress, laps, lateral and heading error, steer, slip and reward at the playhead; speed, elevation and error charts below. Collision, rollover and off-road light up.</li></ul>
+      </div>
+      <div class="media"><figure><div class="shot tall ui"><img src="assets/img/viewer_full.jpg" alt="The viewer" /></div><figcaption><b>VIEWER</b>Scene, playback bar and telemetry panel on Spa</figcaption></figure></div>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">6.2</span><h3>Cameras and overlays</h3>
+        <p>Chase (drag to orbit, scroll to zoom), Driver view, Orbit and Top-down. Overlays: reference line, followed path, checkpoints, surface types, sensor frustum and lidar. <b>Photorealistic terrain</b> switches the aerial photo or splats on and off.</p>
+      </div>
+      <div class="media g2">
+        <figure><div class="shot"><img src="assets/img/cam_chase.jpg" alt="Chase camera" /></div><figcaption><b>CHASE</b>Spa</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/cam_driver.jpg" alt="Driver camera" /></div><figcaption><b>DRIVER</b>Pump track splats</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/cam_orbit.jpg" alt="Orbit camera" /></div><figcaption><b>ORBIT</b>Spa</figcaption></figure>
+        <figure><div class="shot"><img src="assets/img/cam_surface.jpg" alt="Surface overlay" /></div><figcaption><b>SURFACE</b>Terrain types on rock_garden_v2</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 API -->
+<section class="band alt" id="api">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">07 · Physics &amp; API</span><h2>The same car, in Python</h2></div>
+      <p class="sub">Everything above runs on a JAX environment you can call, batch and train on directly.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">7.1</span><h3>The environment</h3>
+        <ul class="more">
+          <li><b>Actions</b>: <code>[steering, target speed]</code> in [−1, 1], or physical units with <code>ActionConfig(mode="physical")</code>.</li>
+          <li><b>Episodes</b> end on collision, rollover or sustained off-track driving; <code>AutoResetWrapper</code> restarts them.</li>
+          <li><b>Images</b>: <code>ObservationConfig(mode="rgb" | "depth" | "rgbd")</code> on NVIDIA (MJX-Warp).</li>
+          <li><b>Several cars</b>: <code>MultiCarWorld(envs)</code> with <code>reset</code>, <code>step</code> and <code>place</code>.</li>
+        </ul>
+      </div>
+      <div class="media">
+<pre class="code"><span class="k">import</span> jax, jax.numpy <span class="k">as</span> jnp
+<span class="k">from</span> roboracer_sim <span class="k">import</span> EnvConfig, TrackConfig, make
+
+env = make(EnvConfig(track=TrackConfig(track=<span class="s">"red_bull_ring"</span>)))
+obs, state = env.reset(jax.random.key(<span class="s">0</span>))
+obs, state, reward, done, info = env.step(jax.random.key(<span class="s">1</span>), state, jnp.array([<span class="s">0.0</span>, <span class="s">0.5</span>]))
+<span class="c"># batched: jax.jit(jax.vmap(env.reset)), jax.jit(jax.vmap(env.step))</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 TRAINING -->
+<section class="band dark" id="training">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">08 · Training &amp; tests</span><h2>Train it, race it, test it</h2></div>
+      <p class="sub">Runnable examples on batched MJX worlds. Evaluation runs are saved as replays, and a trained checkpoint ships in <code>examples/pretrained/</code>.</p>
+    </div>
+    <div class="feat">
+      <div>
+        <span class="num">8.1</span><h3>Training</h3>
+        <div class="cmd"><code>uv run python -m roboracer_sim.training.ppo --track flat_debug --num-envs 4 --rollout-steps 32 --updates 2</code><span class="note">PPO</span><button>copy</button></div>
+        <div class="cmd"><code>uv run python -m roboracer_sim.training.sac --track flat_debug --num-envs 4 --steps 512</code><span class="note">SAC</span><button>copy</button></div>
+        <div class="cmd"><code>uv run python -m roboracer_sim.training.vision --track repaired_terrain --mode rgbd --batch-size 4</code><span class="note">vision</span><button>copy</button></div>
+        <div class="cmd"><code>uv run python examples/race.py --track repaired_terrain --agent ppo:checkpoint=examples/pretrained/ppo_repaired_terrain_v1_1_1_laptime_seed7</code><span class="note">race it</span><button>copy</button></div>
+      </div>
+      <div>
+        <span class="num">8.2</span><h3>Tests &amp; containers</h3>
+        <div class="cmd"><code>uv run pytest -m "not gpu and not slow"</code><button>copy</button></div>
+        <div class="cmd"><code>uv run ruff check .</code><button>copy</button></div>
+        <div class="cmd"><code>cd src/roboracer_sim/replay/frontend &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm test</code><button>copy</button></div>
+        <div class="cmd"><code>docker build -t roboracer-sim . &amp;&amp; docker run --rm -p 8000:8000 -v "$PWD/artifacts/rollouts:/data/rollouts:ro" roboracer-sim</code><button>copy</button></div>
+        <p style="font-size:14px">More in <code>docs/architecture.md</code>, <code>docs/tracks.md</code>, <code>docs/replay.md</code> and <code>docs/training.md</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/wordmark.svg" alt="RoboRacer" />
+    <span>RoboRacer Sim · 3-D racing simulator for 1/10-scale cars · pictures captured from real sessions in this repository</span>
+  </div>
+</footer>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged picture"><div><img alt="" /><p></p></div></div>
+<script>
+document.querySelectorAll(".cmd button").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const text = button.parentElement.querySelector("code").textContent;
+    try { await navigator.clipboard.writeText(text); button.textContent = "copied"; }
+    catch { button.textContent = "select"; }
+    setTimeout(() => (button.textContent = "copy"), 1400);
+  });
+});
+const box = document.querySelector(".lightbox");
+document.querySelectorAll(".shot img").forEach((img) => {
+  img.addEventListener("click", () => {
+    box.querySelector("img").src = img.src;
+    box.querySelector("p").textContent = img.closest("figure")?.querySelector("figcaption")?.textContent ?? img.alt;
+    box.classList.add("open");
+  });
+});
+box.addEventListener("click", () => box.classList.remove("open"));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") box.classList.remove("open"); });
+const links = [...document.querySelectorAll(".nav nav a")];
+const seen = new IntersectionObserver((entries) => {
+  for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+}, { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section.band[id]").forEach((s) => seen.observe(s));
+</script>
+</body>
+</html>
