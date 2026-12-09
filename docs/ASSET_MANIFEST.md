@@ -691,3 +691,42 @@ Added at Cedric's request with the paper, featured on `/research`. Cut with `scr
 | RT-24 | `public/media/research/research-clement-2026-roboracer-fig-1600.webp` | raster WebP | 1600x1000 | 42,204 B | the Isaac Sim panel of figure 1: the RoboRacer car rebuilt as a USD asset, on a track walled with orange ducting (Clement et al., 2026) | figure 1, panel "Policy Training: Isaac Sim and Isaac Lab", arXiv HTML: https://arxiv.org/html/2608.23040v2/figures/vehicle_on_roboracer_gp_track_a.png (native 1600x1200) | http://creativecommons.org/licenses/by/4.0/ (CC BY 4.0, stated on the arXiv abstract page) | `figure` and `row_thumbnail_large` (the phone plate on /research) | checked 2026-12-07: cut to 16:10 at native width (rows 12% to 95%), no scaling; chosen over the whole figure 1 (a 2.2:1 diagram, labels unreadable at row size) and the photo of the physical cars (logos blurred by the authors); kept |
 | RT-25 | `public/media/research/research-clement-2026-roboracer-1200.webp` | raster WebP | 1200x750 | 27,740 B | the same figure at 1200x750 | downscaled from `research-clement-2026-roboracer-fig-1600.webp` (Pillow Lanczos, WebP q82 m6) | http://creativecommons.org/licenses/by/4.0/ (CC BY 4.0) | `thumbnail` (the /research featured card) |  |
 | RT-26 | `public/media/research/research-clement-2026-roboracer-row-320.webp` | raster WebP | 320x200 | 4,786 B | the same figure at 320x200 | downscaled from `research-clement-2026-roboracer-fig-1600.webp` (Pillow Lanczos, WebP q82 m6) | http://creativecommons.org/licenses/by/4.0/ (CC BY 4.0) | `row_thumbnail`, /research year list |  |
+
+
+## RoboRacer Sim docs page at /sim/ (content/sim-docs, 2026-12-09)
+
+Source: the simulator's own docs site (`docs/site/` of the RoboRacer Sim repository), supplied as `docs.zip` by the team; the page says its pictures were captured from real sessions in that repository. Served as a static page at `public/sim/` (roboracer.ai/sim/). The two GIFs were over the 1.5 MB rule (hero_race.gif 6,687,241 B; teleop.gif 2,655,048 B) and were re-encoded as animated WebP at native size, every frame and the same timing; nothing was upscaled. Fonts (`public/sim/assets/fonts/`) are the site's own three families. Total images: 31 files, 3,881,913 B.
+
+| id | file | type | WxH | size | what it shows | provenance | license/permission | use | notes |
+|---|---|---|---|---|---|---|---|---|---|
+| SIM-01 | `public/sim/assets/img/add_map.jpg` | jpg | 1100x740 | 55,735 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-02 | `public/sim/assets/img/assets_catalog.jpg` | jpg | 1200x720 | 35,694 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-03 | `public/sim/assets/img/assets_tab.jpg` | jpg | 1250x770 | 160,548 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-04 | `public/sim/assets/img/cam_chase.jpg` | jpg | 1250x710 | 54,116 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-05 | `public/sim/assets/img/cam_driver.jpg` | jpg | 1250x710 | 94,637 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-06 | `public/sim/assets/img/cam_orbit.jpg` | jpg | 1250x710 | 90,752 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-07 | `public/sim/assets/img/cam_surface.jpg` | jpg | 1250x710 | 48,549 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-08 | `public/sim/assets/img/car_hero.jpg` | jpg | 1200x900 | 93,254 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-09 | `public/sim/assets/img/depth_panel.jpg` | jpg | 350x265 | 12,249 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-10 | `public/sim/assets/img/driver_view.jpg` | jpg | 1250x710 | 47,570 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-11 | `public/sim/assets/img/erase.jpg` | jpg | 1600x950 | 157,560 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-12 | `public/sim/assets/img/friction.jpg` | jpg | 1060x734 | 93,365 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-13 | `public/sim/assets/img/hero_race.webp` | webp | 820x462 | 937,246 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ | re-encoded from GIF |
+| SIM-14 | `public/sim/assets/img/lidar_overlay.jpg` | jpg | 1250x710 | 82,042 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-15 | `public/sim/assets/img/lidar_panel.jpg` | jpg | 350x310 | 13,459 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-16 | `public/sim/assets/img/lidar_scene.jpg` | jpg | 1250x710 | 65,730 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-17 | `public/sim/assets/img/liveplay.jpg` | jpg | 1250x874 | 95,142 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-18 | `public/sim/assets/img/map_bristol.jpg` | jpg | 1250x710 | 79,623 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-19 | `public/sim/assets/img/map_hallway.jpg` | jpg | 1250x710 | 47,570 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-20 | `public/sim/assets/img/map_hallway_driver.jpg` | jpg | 1250x710 | 94,637 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-21 | `public/sim/assets/img/map_offroad.jpg` | jpg | 1250x710 | 61,437 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-22 | `public/sim/assets/img/map_pumptrack.jpg` | jpg | 1600x900 | 132,601 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-23 | `public/sim/assets/img/map_redbull.jpg` | jpg | 1250x710 | 126,141 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-24 | `public/sim/assets/img/map_redbull_top.jpg` | jpg | 1250x710 | 136,778 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-25 | `public/sim/assets/img/map_rock.jpg` | jpg | 1250x710 | 78,814 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-26 | `public/sim/assets/img/map_spa.jpg` | jpg | 1250x710 | 74,036 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-27 | `public/sim/assets/img/path_editor.jpg` | jpg | 1250x750 | 159,669 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-28 | `public/sim/assets/img/race_top.jpg` | jpg | 1250x695 | 99,009 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-29 | `public/sim/assets/img/recording.jpg` | jpg | 1600x940 | 215,073 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-30 | `public/sim/assets/img/teleop.webp` | webp | 720x452 | 312,112 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ | re-encoded from GIF |
+| SIM-31 | `public/sim/assets/img/viewer_full.jpg` | jpg | 1400x822 | 126,765 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
