@@ -93,11 +93,11 @@ section.band.dark { background: var(--ink-900); color: rgba(255,255,255,.72); bo
 .dark .feat .num { color: rgba(255,255,255,.45); }
 .feat h3 { font: 600 clamp(24px, 2.2vw, 30px)/1.15 var(--display); letter-spacing: -.02em; color: var(--strong); margin: 10px 0 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .feat p { margin: 0 0 14px; }
-.feat ul.more { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; }
-.feat ul.more li { padding: 8px 0 8px 18px; border-top: 1px solid var(--line); position: relative; }
-.dark .feat ul.more li { border-top-color: var(--line-dark); }
-.feat ul.more li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; background: var(--violet); }
-.dark .feat ul.more li::before { background: var(--cyan); }
+.feat ul.more, .quick ul.more { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14.5px; }
+.feat ul.more li, .quick ul.more li { padding: 8px 0 8px 18px; border-top: 1px solid var(--line); position: relative; }
+.dark .feat ul.more li, .dark .quick ul.more li { border-top-color: var(--line-dark); }
+.feat ul.more li::before, .quick ul.more li::before { content: ""; position: absolute; left: 2px; top: 17px; width: 6px; height: 6px; background: var(--violet); }
+.dark .feat ul.more li::before, .dark .quick ul.more li::before { background: var(--cyan); }
 .tag { font: 600 10px/1 var(--mono); letter-spacing: .12em; padding: 5px 7px; border-radius: 4px; background: var(--grad); color: #fff; }
 @media (max-width: 960px) { .feat, .feat.flip { grid-template-columns: 1fr; } .feat.flip > .media { order: 0; } }
 
@@ -250,16 +250,17 @@ footer img { height: 20px; filter: invert(1); }
     </div>
     <div class="setup">
       <div>
-        <h4>1 · Install</h4>
-        <p>Python 3.13 and <code>uv</code>. CPU is enough; a GPU is only for GPU training and MJX-Warp vision.</p>
-        <div class="cmd"><code>uv sync --locked --extra dev --extra viewer --extra training</code><button>copy</button></div>
-        <p><code>--extra cuda</code> GPU · <code>--extra splat</code> USD splats</p>
+        <h4>1 · Install uv (once)</h4>
+        <p>macOS and Linux:</p>
+        <div class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button>copy</button></div>
+        <p>Windows PowerShell:</p>
+        <div class="cmd"><code>irm https://astral.sh/uv/install.ps1 | iex</code><button>copy</button></div>
       </div>
       <div>
-        <h4>2 · Point at the tracks</h4>
-        <p>Tell the sim where the bundled maps live, once per shell.</p>
-        <div class="cmd"><code>export ROBORACER_SIM_TRACK_DIR=$PWD/assets/tracks</code><button>copy</button></div>
-        <p>Your own maps go to <code>~/.local/share/roboracer_sim</code>.</p>
+        <h4>2 · Clone and install</h4>
+        <p>Python 3.13 is fetched automatically. CPU is enough; a GPU is only for GPU training and MJX-Warp vision.</p>
+        <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git &amp;&amp; cd roboracer_sim &amp;&amp; uv sync</code><button>copy</button></div>
+        <p>Run every command from inside the <code>roboracer_sim</code> folder. No extra flags or environment variables.</p>
       </div>
       <div>
         <h4>3 · Drive</h4>
@@ -286,6 +287,13 @@ footer img { height: 20px; filter: invert(1); }
         </tbody>
       </table>
       </div>
+      <h3 style="margin-top:40px">On a new machine</h3>
+      <ul class="more" style="max-width:860px">
+        <li><b>In the repo, works right away:</b> <code>bristol_motor_speedway</code>, <code>red_bull_ring</code>, <code>spa_francorchamps</code> and the test tracks.</li>
+        <li><b>Not in the repo:</b> maps you imported, racing lines you saved and props you placed (cones, the gantry) stay on the computer that made them, in <code>~/.local/share/roboracer_sim/</code> (<code>tracks</code>, <code>paths</code>, <code>props</code>). A fresh Bristol has no cones.</li>
+        <li><b>To bring them over:</b> re-import the scan with <code>uv run roboracer-add-map</code>, or use <b>Export Map</b> in the viewer and <b>+ Add Custom Map</b> on the other machine, or copy the <code>~/.local/share/roboracer_sim/</code> folder.</li>
+        <li><b>Already have a checkout?</b> Switch it to v0.1: <code>git fetch origin --prune &amp;&amp; git checkout -b v0.1 origin/v0.1 &amp;&amp; uv sync</code></li>
+      </ul>
     </div>
   </div>
 </section>
