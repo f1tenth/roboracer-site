@@ -253,12 +253,15 @@ footer img { height: 20px; }
         <p>macOS and Linux:</p>
         <div class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button>copy</button></div>
         <p>Windows PowerShell:</p>
-        <div class="cmd"><code>irm https://astral.sh/uv/install.ps1 | iex</code><button>copy</button></div>
+        <div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button>copy</button></div>
       </div>
       <div>
         <h4>2 · Clone and install</h4>
         <p>Python 3.13 is fetched automatically. CPU is enough; a GPU is only for GPU training and MJX-Warp vision.</p>
+        <p>macOS and Linux:</p>
         <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git &amp;&amp; cd roboracer_sim &amp;&amp; uv sync</code><button>copy</button></div>
+        <p>Windows PowerShell:</p>
+        <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git; cd roboracer_sim; uv sync</code><button>copy</button></div>
         <p>Run every command from inside the <code>roboracer_sim</code> folder. No extra flags or environment variables.</p>
       </div>
       <div>
@@ -291,7 +294,8 @@ footer img { height: 20px; }
         <li><b>In the repo, works right away:</b> <code>bristol_motor_speedway</code>, <code>red_bull_ring</code>, <code>spa_francorchamps</code> and the test tracks.</li>
         <li><b>Not in the repo:</b> maps you imported, racing lines you saved and props you placed (cones, the gantry) stay on the computer that made them, in <code>~/.local/share/roboracer_sim/</code> (<code>tracks</code>, <code>paths</code>, <code>props</code>). A fresh Bristol has no cones.</li>
         <li><b>To bring them over:</b> re-import the scan with <code>uv run roboracer-add-map</code>, or use <b>Export Map</b> in the viewer and <b>+ Add Custom Map</b> on the other machine, or copy the <code>~/.local/share/roboracer_sim/</code> folder.</li>
-        <li><b>Already have a checkout?</b> Switch it to v0.1: <code>git fetch origin --prune &amp;&amp; git checkout -b v0.1 origin/v0.1 &amp;&amp; uv sync</code></li>
+        <li><b>Already on v0.1?</b> Update it from inside the folder: <code>git pull</code>, then <code>uv sync</code>.</li>
+        <li><b>Older checkout?</b> Switch it to v0.1: <code>git fetch origin --prune &amp;&amp; git checkout -b v0.1 origin/v0.1 &amp;&amp; uv sync</code> (in Windows PowerShell, use <code>;</code> instead of <code>&amp;&amp;</code>).</li>
       </ul>
     </div>
   </div>
