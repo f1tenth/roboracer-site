@@ -67,7 +67,7 @@ kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05e
 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p.lead { max-width: 640px; margin: 0 auto; font-size: clamp(16px, 1.4vw, 19px); color: rgba(255,255,255,.78); }
 .hero .ctas { display: flex; gap: 12px; justify-content: center; margin-top: 34px; flex-wrap: wrap; }
-.stats { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 72px; border-top: 1px solid rgba(255,255,255,.14); text-align: left; }
+.stats { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 72px; border-top: 1px solid rgba(255,255,255,.14); text-align: left; }
 .stats div { padding: 18px 16px 0 0; }
 .stats b { display: block; font: 600 clamp(22px, 2.2vw, 30px)/1.1 var(--display); color: #fff; letter-spacing: -.02em; }
 .stats span { font: 500 11px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.55); }
@@ -189,7 +189,7 @@ pre.code .k { color: #c792ea; } pre.code .s { color: #7fdbca; } pre.code .c { co
 /* footer */
 footer { background: var(--ink-950); color: rgba(255,255,255,.55); padding: 56px 0; font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; align-items: center; }
-footer img { height: 20px; filter: invert(1); }
+footer img { height: 20px; }
 
 /* lightbox */
 .lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(5,5,10,.9); display: none; place-items: center; padding: 24px; cursor: zoom-out; }
@@ -217,11 +217,10 @@ footer img { height: 20px; filter: invert(1); }
     <p class="lead">A MuJoCo-based racing sim for the 1/10-scale RoboRacer car. Drive it, race a full grid of cars, import your own scans and splats, edit the map, and train policies on accurate physics, all visualized live in the browser.</p>
     <div class="ctas"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="#modules">Explore features ↓</a></div>
     <div class="stats">
-      <div><b>8 + yours</b><span>Maps</span></div>
+      <div><b>8+</b><span>Maps</span></div>
       <div><b>500 Hz</b><span>MuJoCo / MJX physics</span></div>
       <div><b>50 Hz</b><span>Control, up to 10 m/s</span></div>
       <div><b>3</b><span>Live modes</span></div>
-      <div><b>1080</b><span>Lidar beams</span></div>
       <div><b>20</b><span>Trackside props</span></div>
     </div>
   </div>
@@ -231,7 +230,7 @@ footer img { height: 20px; filter: invert(1); }
 <section class="band dark" id="start">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">00 · Start here</span><h2>Real car.<br />Real physics.</h2></div>
+      <div><span class="eyebrow">00 · Start here</span><h2>Test in the sim,<br />race on the track.</h2></div>
       <p class="sub">The simulated car is the RoboRacer car: a 1/10 4WD chassis with the Jetson, ZED X camera, VESC and rear wing, on steering, suspension and per-wheel tyre friction.</p>
     </div>
     <div class="intro-grid">
@@ -597,32 +596,19 @@ obs, state, reward, done, info = env.step(jax.random.key(<span class="s">1</span
 <section class="band dark" id="training">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">08 · Training &amp; tests</span><h2>Train it, race it, test it</h2></div>
-      <p class="sub">Runnable examples on batched MJX worlds. Evaluation runs are saved as replays, and a trained checkpoint ships in <code>examples/pretrained/</code>.</p>
+      <div><span class="eyebrow">08 · Training</span><h2>Train it, then race it</h2></div>
+      <p class="sub">Train a driving policy with reinforcement learning on batched MJX worlds, or race the trained checkpoint that ships in <code>examples/pretrained/</code>. Evaluation runs are saved as replays.</p>
     </div>
-    <div class="feat">
-      <div>
-        <span class="num">8.1</span><h3>Training</h3>
-        <div class="cmd"><code>uv run python -m roboracer_sim.training.ppo --track flat_debug --num-envs 4 --rollout-steps 32 --updates 2</code><span class="note">PPO</span><button>copy</button></div>
-        <div class="cmd"><code>uv run python -m roboracer_sim.training.sac --track flat_debug --num-envs 4 --steps 512</code><span class="note">SAC</span><button>copy</button></div>
-        <div class="cmd"><code>uv run python -m roboracer_sim.training.vision --track repaired_terrain --mode rgbd --batch-size 4</code><span class="note">vision</span><button>copy</button></div>
-        <div class="cmd"><code>uv run python examples/race.py --track repaired_terrain --agent ppo:checkpoint=examples/pretrained/ppo_repaired_terrain_v1_1_1_laptime_seed7</code><span class="note">race it</span><button>copy</button></div>
-      </div>
-      <div>
-        <span class="num">8.2</span><h3>Tests &amp; containers</h3>
-        <div class="cmd"><code>uv run pytest -m "not gpu and not slow"</code><button>copy</button></div>
-        <div class="cmd"><code>uv run ruff check .</code><button>copy</button></div>
-        <div class="cmd"><code>cd src/roboracer_sim/replay/frontend &amp;&amp; npm ci &amp;&amp; npm run build &amp;&amp; npm test</code><button>copy</button></div>
-        <div class="cmd"><code>docker build -t roboracer-sim . &amp;&amp; docker run --rm -p 8000:8000 -v "$PWD/artifacts/rollouts:/data/rollouts:ro" roboracer-sim</code><button>copy</button></div>
-        <p style="font-size:14px">More in <code>docs/architecture.md</code>, <code>docs/tracks.md</code>, <code>docs/replay.md</code> and <code>docs/training.md</code>.</p>
-      </div>
+    <div style="max-width: 980px">
+      <div class="cmd"><code>uv run python -m roboracer_sim.training.ppo --track flat_debug --num-envs 4 --rollout-steps 32 --updates 2</code><span class="note">train</span><button>copy</button></div>
+      <div class="cmd"><code>uv run python examples/race.py --track repaired_terrain --agent ppo:checkpoint=examples/pretrained/ppo_repaired_terrain_v1_1_1_laptime_seed7</code><span class="note">race it</span><button>copy</button></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <img src="assets/wordmark.svg" alt="RoboRacer" />
+    <img src="/logos/logo-white-gradient.svg" alt="RoboRacer" />
     <span>RoboRacer Sim · 3-D racing simulator for 1/10-scale cars · pictures captured from real sessions in this repository</span>
   </div>
 </footer>
