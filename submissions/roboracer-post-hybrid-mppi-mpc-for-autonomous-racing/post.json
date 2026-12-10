@@ -1,0 +1,150 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-10T05:14:43.450Z",
+  "post": {
+    "slug": "hybrid-mppi-mpc-for-autonomous-racing",
+    "label": "Guest post",
+    "title": "Hybrid MPPI & MPC for Autonomous Racing",
+    "date": "2026-12-10",
+    "date_display": "Dec 10, 2026",
+    "author": {
+      "name": "Mira Sivaprasad",
+      "url": "https://github.com/shipp02/hybrid-mppi",
+      "role": "Student in ESE 6150 RoboRacer",
+      "affiliation": "University of Pennsylvania"
+    },
+    "cover": {
+      "src": "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-cover.jpg",
+      "width": 1600,
+      "height": 1201,
+      "alt": "Mira Sivaprasad, Aashay Shah and Shuyu Zhang (left to right) at the RoboRacer Finals with their car. This picture was taken after team 10 won 3rd place in the Grand Finals!",
+      "caption": "Team 10 at RoboRacer Finals!"
+    },
+    "body": "posts/hybrid-mppi-mpc-for-autonomous-racing.md",
+    "facts": [
+      {
+        "label": "Project Code",
+        "value": "github.com/RoboRacer-Class/ese-6150-final-project-group-10/tree/main",
+        "href": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-10/tree/main"
+      },
+      {
+        "label": "Race Code",
+        "value": "github.com/RoboRacer-Class/ese-6150-final-race-group-10",
+        "href": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-10"
+      }
+    ],
+    "credit": null,
+    "media": {
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-1.jpg": {
+        "kind": "image",
+        "width": 1024,
+        "height": 712,
+        "wrap": "right",
+        "span": 0.48
+      },
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-2.jpg": {
+        "kind": "image",
+        "width": 1280,
+        "height": 815,
+        "wrap": "right",
+        "span": 0.45
+      },
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-3.jpg": {
+        "kind": "image",
+        "width": 946,
+        "height": 1196
+      },
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-4.jpg": {
+        "kind": "image",
+        "width": 1170,
+        "height": 969,
+        "wrap": "left",
+        "span": 0.25
+      },
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-5.jpg": {
+        "kind": "image",
+        "width": 882,
+        "height": 970,
+        "wrap": "right",
+        "span": 0.25
+      },
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-6.jpg": {
+        "kind": "image",
+        "width": 556,
+        "height": 444,
+        "wrap": "right",
+        "span": 0.28
+      },
+      "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-7.jpg": {
+        "kind": "image",
+        "width": 1074,
+        "height": 1196,
+        "wrap": "left",
+        "span": 0.25
+      }
+    }
+  },
+  "excerpt": "Autonomous racing requires real-time trajectory planning, accurate vehicle control, obstacle avoidance, and efficient utilization of computational resources. Model Predictive Path Integral (MPPI)...",
+  "files": [
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-cover.jpg",
+      "bytes": 885930,
+      "width": 1600,
+      "height": 1201,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-1.jpg",
+      "bytes": 115223,
+      "width": 1024,
+      "height": 712,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-2.jpg",
+      "bytes": 133768,
+      "width": 1280,
+      "height": 815,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-3.jpg",
+      "bytes": 228864,
+      "width": 946,
+      "height": 1196,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-4.jpg",
+      "bytes": 129142,
+      "width": 1170,
+      "height": 969,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-5.jpg",
+      "bytes": 131838,
+      "width": 882,
+      "height": 970,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-6.jpg",
+      "bytes": 64996,
+      "width": 556,
+      "height": 444,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-hybrid-mppi-mpc-for-autonomous-racing-7.jpg",
+      "bytes": 245975,
+      "width": 1074,
+      "height": 1196,
+      "type": "image/jpeg"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-10T05:14:43.450Z"
+  }
+}
