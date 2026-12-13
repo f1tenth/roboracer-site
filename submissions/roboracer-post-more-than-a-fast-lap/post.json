@@ -1,0 +1,115 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-13T23:26:25.497Z",
+  "post": {
+    "slug": "more-than-a-fast-lap",
+    "label": "Guest post",
+    "title": "More Than a Fast Lap",
+    "date": "2026-12-13",
+    "date_display": "Dec 13, 2026",
+    "author": {
+      "name": "Lintao Feng",
+      "url": null,
+      "role": "Master student, hardware and software",
+      "affiliation": "University of Pennsylvania"
+    },
+    "cover": {
+      "src": "/media/news/news-more-than-a-fast-lap-cover.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Team member, from left to right",
+      "caption": "Team 3: Robert Jahnke, Lintao Feng, Samuel Chua, Gayatri Kumar"
+    },
+    "body": "posts/more-than-a-fast-lap.md",
+    "credit": null,
+    "media": {
+      "youtube:qhOsf79bTq8": {
+        "kind": "youtube",
+        "video_id": "qhOsf79bTq8",
+        "url": "https://www.youtube.com/watch?v=qhOsf79bTq8",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/qhOsf79bTq8/maxresdefault.jpg"
+      },
+      "youtube:zqlLZOiyptI": {
+        "kind": "youtube",
+        "video_id": "zqlLZOiyptI",
+        "url": "https://www.youtube.com/watch?v=zqlLZOiyptI",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/zqlLZOiyptI/maxresdefault.jpg"
+      },
+      "/media/news/news-more-than-a-fast-lap-1.webp": {
+        "kind": "image",
+        "width": 430,
+        "height": 368,
+        "wrap": "left",
+        "span": 0.42,
+        "zoom": true
+      },
+      "/media/news/news-more-than-a-fast-lap-2.webp": {
+        "kind": "image",
+        "width": 432,
+        "height": 410,
+        "wrap": "left",
+        "span": 0.42
+      },
+      "/media/news/news-more-than-a-fast-lap-3.webp": {
+        "kind": "image",
+        "width": 524,
+        "height": 430,
+        "wrap": "left",
+        "span": 0.42
+      },
+      "/media/news/news-more-than-a-fast-lap-4.webp": {
+        "kind": "image",
+        "width": 486,
+        "height": 358,
+        "wrap": "left",
+        "span": 0.42
+      }
+    }
+  },
+  "excerpt": "Our goal was to build a car that could drive quickly, handle obstacles, and stay consistent over multiple laps. Across Race 2 and Race 3, we learned that lap time depended on more than the...",
+  "files": [
+    {
+      "name": "news-more-than-a-fast-lap-cover.webp",
+      "bytes": 110494,
+      "width": 1600,
+      "height": 1200,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-more-than-a-fast-lap-1.webp",
+      "bytes": 7872,
+      "width": 430,
+      "height": 368,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-more-than-a-fast-lap-2.webp",
+      "bytes": 13658,
+      "width": 432,
+      "height": 410,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-more-than-a-fast-lap-3.webp",
+      "bytes": 14710,
+      "width": 524,
+      "height": 430,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-more-than-a-fast-lap-4.webp",
+      "bytes": 10312,
+      "width": 486,
+      "height": 358,
+      "type": "image/webp"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-13T23:26:25.497Z"
+  }
+}
