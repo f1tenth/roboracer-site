@@ -444,7 +444,7 @@ footer img { height: 20px; }
         <p><kbd>W</kbd>/<kbd>S</kbd> throttle and brake or reverse, <kbd>A</kbd>/<kbd>D</kbd> steer, <kbd>Space</kbd> brake. The <b>Top speed</b> and <b>Steering sensitivity</b> boxes, or <kbd>−</kbd>/<kbd>+</kbd> and <kbd>[</kbd>/<kbd>]</kbd>, tune the car while you drive.</p>
         <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway</code><button>copy</button></div>
         <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway --no-steering-assist</code><span class="note">assist off</span><button>copy</button></div>
-        <ul class="more"><li>Top speed in 0.5 m/s steps up to 10 m/s; sensitivity 0.25×–2×.</li><li>Steering assist limits the wheel angle at speed so cornering stays under 8 m/s² (about 2.3° of the 24° servo range at 8 m/s), which is why the wheel looks frozen. Turn it off to slide the car on purpose.</li><li><code>--max-speed</code> · <code>--no-depth</code> · <code>--port</code> · <code>--no-browser</code></li></ul>
+        <ul class="more"><li>Top speed in 0.5 m/s steps up to 10 m/s; sensitivity 0.25×–2×.</li><li>Steering assist limits the wheel angle at speed to keep cornering within the car's grip. The second command turns it off.</li><li><code>--max-speed</code> · <code>--no-depth</code> · <code>--port</code> · <code>--no-browser</code></li></ul>
       </div>
       <div class="media"><figure><div class="shot"><img src="assets/img/teleop.webp" alt="Teleop on Bristol, through the start gantry" /></div><figcaption><b>TELEOP</b>Through the start gantry on Bristol; tune boxes in the bottom bar</figcaption></figure></div>
     </div>
