@@ -1,124 +1,21 @@
-import { useId, useState, type FormEvent } from "react";
-import Button from "../ui/Button";
+import { Link } from "react-router-dom";
 import type { Going3DFile } from "../../lib/data";
 
 type Race = Going3DFile["race"];
-type Status = "idle" | "sending" | "done" | "error";
 
-/** FormSubmit's AJAX address: https://formsubmit.co/ajax/<the inbox that receives sign-ups>. */
-const FORMSUBMIT = "https://formsubmit.co/ajax/";
-/** How long the form waits for FormSubmit's reply before taking the sign-up as sent. */
-const SETTLE_MS = 5000;
+const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-ink";
 
-/** "Leave your email and you'll hear the moment they open."
- * With notify.endpoint set the form signs the visitor up by itself and says so on the page:
- *   - a FormSubmit address (https://formsubmit.co/ajax/<inbox>): each sign-up is emailed to that
- *     inbox. FormSubmit can take a minute to answer, so the form waits only SETTLE_MS for the
- *     reply: a quick refusal shows the error line, a slow answer is taken as sent (the request
- *     keeps going in the background) and the visitor never sits on "Sending".
- *   - any other address (the Apps Script web app in docs/3d-notify-setup.md): the reply is opaque,
- *     so a request that goes out is taken as sent.
- * With it empty, the button falls back to opening the visitor's email app with a message to the
- * team, and the note under the field says that. */
-export function NotifyForm({ notify }: { notify: NonNullable<Race["notify"]> }) {
-  const id = useId();
-  const [email, setEmail] = useState("");
-  const [trap, setTrap] = useState(""); // a field people never see: bots fill it
-  const [status, setStatus] = useState<Status>("idle");
-  const endpoint = notify.endpoint;
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!endpoint) {
-      const body = `${notify.body}\n\nMy email: ${email}`;
-      window.location.href = `mailto:${notify.to}?subject=${encodeURIComponent(notify.subject)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-    if (status === "sending") return;
-    setStatus("sending");
-    try {
-      if (endpoint.startsWith(FORMSUBMIT)) {
-        // A plain form body and only the Accept header, so the browser sends no CORS pre-check
-        // (FormSubmit can leave that unanswered). keepalive: the request outlives the wait.
-        const body = new URLSearchParams({
-          email,
-          _subject: "New ICRA 2027 sign-up",
-          _template: "table",
-          _captcha: "false",
-          _honey: trap,
-          page: window.location.href,
-        });
-        const reply = fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true }).then(
-          async (res) => {
-            const j = (await res.json().catch(() => ({}))) as { success?: boolean | string };
-            return res.ok && String(j.success) === "true" ? "sent" : "refused";
-          },
-        );
-        reply.catch(() => {}); // a late failure, after the wait, is not an unhandled rejection
-        const slow = new Promise<"sent">((resolve) => window.setTimeout(() => resolve("sent"), SETTLE_MS));
-        if ((await Promise.race([reply, slow])) === "refused") throw new Error("not accepted");
-      } else {
-        // A Google Apps Script web app answers without CORS headers, so the reply is opaque:
-        // a request that goes out is taken as sent (no-cors, plain-text body).
-        await fetch(endpoint, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ email, website: trap, page: window.location.href }),
-        });
-      }
-      setStatus("done");
-      setEmail("");
-    } catch {
-      setStatus("error");
-    }
-  };
-
+/** One link out: a router Link inside the SPA, an anchor for the static simulator page,
+ * an in-page hash or an outside address. */
+function Out({ href, className, children }: { href: string; className?: string; children: React.ReactNode }) {
+  if (href.startsWith("/") && !href.startsWith("/sim")) return <Link to={href} className={className}>{children}</Link>;
+  const outside = /^https?:/.test(href);
   return (
-    <form onSubmit={submit} className="max-w-[34rem]">
-      <label htmlFor={id} className="sr-only">
-        {notify.label}
-      </label>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <input
-          id={id}
-          type="email"
-          required
-          autoComplete="email"
-          value={email}
-          onChange={(e) => {
-            setEmail(e.target.value);
-            if (status !== "sending") setStatus("idle");
-          }}
-          placeholder={notify.placeholder}
-          className="min-h-12 w-full min-w-0 flex-1 rounded-btn border border-text-on-ink/20 bg-ink-800/70 px-4 text-body text-text-on-ink placeholder:text-text-on-ink-muted focus-visible:border-rr-violet focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-ink"
-        />
-        <input
-          type="text"
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          value={trap}
-          onChange={(e) => setTrap(e.target.value)}
-          className="absolute -left-[9999px] h-0 w-0 opacity-0"
-        />
-        <Button type="submit" on="ink" className="min-h-12" disabled={status === "sending"}>
-          {status === "sending" ? "Sending…" : notify.button}
-        </Button>
-      </div>
-      <p role="status" aria-live="polite" className="mt-3 text-small text-text-on-ink-muted">
-        {status === "done" ? (
-          <span className="text-rr-cyan">{notify.success}</span>
-        ) : status === "error" ? (
-          <span className="text-text-on-ink">{notify.error}</span>
-        ) : endpoint ? (
-          notify.note_auto
-        ) : (
-          notify.note
-        )}
-      </p>
-    </form>
+    <a href={href} className={className} {...(outside ? EXTERNAL : {})}>
+      {children}
+    </a>
   );
 }
 
@@ -167,21 +64,57 @@ export function RoadCard({ road }: { road: NonNullable<Race["road"]> }) {
   );
 }
 
-/** A call to start training now: a plain link to the simulator page, which is a static page
- * outside the router, so an ordinary anchor. */
-export function TrainCard({ train }: { train: NonNullable<Race["train"]> }) {
+/** "New for 3D racing": the three pieces of the platform as a panel on the ink, each with its link. */
+export function PlatformPanel({ panel }: { panel: NonNullable<Race["platform"]> }) {
   return (
-    <a
-      href={train.href}
-      className="group flex items-center justify-between gap-4 rounded-card border border-text-on-ink/10 bg-linear-to-br from-rr-cyan/15 via-ink-900/80 to-rr-magenta/25 p-6 backdrop-blur-sm transition-colors duration-[var(--duration-fast)] hover:border-text-on-ink/30 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-ink"
+    <section
+      aria-label={panel.title}
+      className="rounded-card border border-text-on-ink/10 bg-linear-to-br from-rr-cyan/10 via-ink-900 to-rr-magenta/15 p-6 md:p-8"
     >
-      <span>
-        <span className="block font-display text-lead font-semibold text-text-on-ink">{train.title}</span>
-        <span className="mt-1 block max-w-[28ch] text-small text-text-on-ink-muted">{train.body}</span>
-      </span>
-      <span aria-hidden="true" className="text-lead text-text-on-ink transition-transform duration-[var(--duration-fast)] group-hover:translate-x-1 motion-reduce:transition-none">
-        →
-      </span>
-    </a>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-display text-display-s font-semibold text-text-on-ink">{panel.title}</h3>
+        <span className="rounded-pill bg-text-on-ink/10 px-3 py-1 font-mono text-small text-rr-cyan">{panel.tag}</span>
+      </div>
+      <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        {panel.items.map((it) => (
+          <li key={it.title} className="flex flex-col rounded-card border border-text-on-ink/10 bg-ink-900/80 p-5">
+            <h4 className="font-display text-lead font-semibold text-text-on-ink">{it.title}</h4>
+            <p className="mt-2 text-small text-text-on-ink-muted">{it.body}</p>
+            <Out
+              href={it.link.href}
+              className={`mt-auto pt-4 text-small font-semibold text-text-on-ink underline-offset-4 hover:underline ${FOCUS}`}
+            >
+              {it.link.label} <span aria-hidden="true">→</span>
+            </Out>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The band that leads to the questions: a line, a button to them and a quiet link to Slack. */
+export function FaqBand({ band, slack }: { band: NonNullable<Race["faq_band"]>; slack: NonNullable<Race["faq_cta"]> }) {
+  return (
+    <section
+      aria-label={band.title}
+      className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-card border border-text-on-ink/10 bg-text-on-ink/[0.04] p-6 md:p-8"
+    >
+      <div>
+        <h3 className="font-display text-lead font-semibold text-text-on-ink">{band.title}</h3>
+        <p className="mt-1 text-body text-text-on-ink-muted">{band.body}</p>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a
+          href={band.href}
+          className={`inline-flex min-h-12 items-center rounded-pill border border-text-on-ink/40 px-6 font-semibold text-text-on-ink transition-colors duration-[var(--duration-fast)] hover:border-text-on-ink ${FOCUS}`}
+        >
+          {band.button} <span aria-hidden="true" className="ml-2">→</span>
+        </a>
+        <a href={slack.href} {...EXTERNAL} className={`text-body text-text-on-ink-muted hover:text-text-on-ink ${FOCUS}`}>
+          {slack.label} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
   );
 }

@@ -7,7 +7,7 @@ import Turntable from "../components/going3d/Turntable";
 import LoopTile from "../components/going3d/LoopTile";
 import FaqList from "../components/learn/FaqList";
 import LearnLink from "../components/learn/LearnLink";
-import { NotifyForm, RoadCard, TrainCard } from "../components/going3d/RaceExtras";
+import { FaqBand, PlatformPanel, RoadCard } from "../components/going3d/RaceExtras";
 import { useScrollToHash } from "../hooks/useScrollToHash";
 import { useLenis } from "../lib/motion";
 import { loadGoing3D, type Going3DFile } from "../lib/data";
@@ -139,18 +139,16 @@ export default function Going3D() {
         />
       </section>
 
-      {/* 03: what comes next, a first glimpse of each. */}
+      {/* 03: everything you need to race, three cards. */}
       <Section width="page" aria-labelledby="g3d-next">
-        <SectionHeader index={next.index} id="g3d-next" title={next.title} subtitle={next.subtitle} lead={next.lead} />
-        {/* Three across from lg. On tablets each item is a row (picture, then its
-            text beside it), so the one-line bodies keep their one line. */}
-        <ol className="grid gap-x-8 gap-y-12 lg:grid-cols-3">
+        <SectionHeader index={next.index} id="g3d-next" title={next.title} lead={next.lead} />
+        <ol className="grid gap-6 lg:grid-cols-3">
           {next.items.map((item, i) => (
             <li
               key={item.id}
-              className="border-t border-ink-950/10 pt-5 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:items-center md:max-lg:gap-8"
+              className="flex flex-col overflow-hidden rounded-card border border-ink-950/10 bg-white"
             >
-              <div className="relative overflow-hidden rounded-media bg-paper-100">
+              <div className="relative bg-ink-950">
                 {item.video ? (
                   <LoopTile poster={item.image} video={item.video} />
                 ) : (
@@ -164,14 +162,27 @@ export default function Going3D() {
                     className="block h-auto w-full"
                   />
                 )}
-                <span className="absolute left-3 top-3 rounded-pill bg-ink-950/75 px-3 py-1 font-mono text-small text-text-on-ink">
+                <span className="absolute left-3 top-3 flex items-center gap-2 rounded-pill bg-ink-950/80 px-3 py-1 font-mono text-small text-text-on-ink">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-rr-cyan" />
                   {next.tag}
                 </span>
               </div>
-              <div className="mt-5 md:max-lg:mt-0">
+              <div className="flex flex-1 flex-col p-6 md:p-7">
                 <p className="font-mono text-small text-text-muted">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-1 font-display text-lead font-semibold text-text-strong">{item.title}</h3>
-                <p className="mt-2 max-w-[36ch] text-body text-text-body">{item.body}</p>
+                <h3 className="mt-2 font-display text-display-s font-semibold text-text-strong">
+                  {item.title} <span className="text-rr-violet">{item.accent}</span>
+                </h3>
+                <p className="mt-3 text-body text-text-body">{item.body}</p>
+                {item.bullets.length > 0 && (
+                  <ul className="mt-5 space-y-2">
+                    {item.bullets.map((b) => (
+                      <li key={b} className="flex items-start gap-3 text-body font-semibold text-text-strong">
+                        <span aria-hidden="true" className="mt-[0.6em] h-2 w-2 shrink-0 rounded-[2px] bg-rr-violet" />
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </li>
           ))}
@@ -181,79 +192,59 @@ export default function Going3D() {
       {/* 04: the first 3D race. */}
       <Section variant="ink" width="page" aria-labelledby="g3d-race">
         <div className="mx-auto max-w-[1200px]">
-        {/* Desktop: the words on the left, the track mark large on the right
-            across both their rows. Narrower: the mark between them, full width. */}
-        <div className="grid items-center gap-x-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-          <div>
-            <p className="mb-4 flex items-center gap-2 font-mono text-small text-text-on-ink-muted">
-              <span aria-hidden="true" className="h-1 w-1 bg-text-on-ink" />
-              <span>{race.index}</span>
-              <span aria-hidden="true">/</span>
-              <span>{race.eyebrow}</span>
-            </p>
-            <p className="font-display text-display-xl font-semibold text-text-on-ink">
-              {race.event}
-            </p>
-            <p className="mt-3 font-mono text-lead text-text-on-ink-muted">{race.place}</p>
-          </div>
-          {/* The finished 3D track again, as a still: where the shift ends up. From lg the
-              road to the race and the call to train sit over its right-hand side; below,
-              they follow it. */}
-          <div className="relative mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:min-h-[34rem]">
-            <div className="lg:absolute lg:left-0 lg:top-1/2 lg:w-[82%] lg:-translate-y-1/2">
-              <TerrainScene variant="inline" className="w-full max-w-[40rem] lg:max-w-none" />
-            </div>
-            {(race.road || race.train) && (
-              <div className="relative mt-6 grid gap-4 sm:grid-cols-2 lg:ml-auto lg:mt-0 lg:flex lg:w-[min(21rem,46%)] lg:flex-col">
-                {race.road && <RoadCard road={race.road} />}
-                {race.train && <TrainCard train={race.train} />}
-              </div>
-            )}
-          </div>
-          <div className="mt-10 lg:col-start-1 lg:row-start-2">
-            <h2 id="g3d-race" className="font-display text-display-m font-semibold text-text-on-ink">
-              {race.title}
-            </h2>
-            <p className="mt-4 max-w-[52ch] text-lead text-text-on-ink-muted">{race.tagline ?? race.lead}</p>
-            {race.notify && (
-              <div className="mt-8">
-                <NotifyForm notify={race.notify} />
-              </div>
-            )}
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-body">
-              <LearnLink href={race.cta.href} on="ink">
-                {race.cta.label}
-              </LearnLink>
-              <LearnLink href={race.event_link.href} on="ink">
-                {race.event_link.label}
-              </LearnLink>
-            </div>
-          </div>
-        </div>
-        {/* The questions teams ask about the race, as part of it: a ruled
-            list on the ink (no panels on ink), each answer opening in place.
-            Add one in going3d.json race.faq. */}
-        {race.faq && race.faq.length > 0 && (
-          <div className="mt-16 lg:mt-24">
-            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-              <h3 id="g3d-faq" className="font-display text-display-s font-semibold text-text-on-ink">
-                {race.faq_heading}
-              </h3>
-              {race.faq_cta && (
-                <LearnLink href={race.faq_cta.href} on="ink" className="text-body">
-                  {race.faq_cta.label}
+          <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+            <div>
+              <p className="mb-4 flex items-center gap-2 font-mono text-small uppercase tracking-[0.08em] text-text-on-ink-muted">
+                <span aria-hidden="true" className="h-1 w-1 bg-text-on-ink" />
+                <span>{race.index}</span>
+                <span aria-hidden="true">/</span>
+                <span>{race.eyebrow}</span>
+              </p>
+              <h2 id="g3d-race" className="font-display text-display-xl font-semibold text-text-on-ink">
+                {race.event}
+              </h2>
+              <p className="mt-4 font-display text-lead font-semibold text-text-on-ink">
+                {race.place}
+                {race.dates && <span> · {race.dates}</span>}
+              </p>
+              <p className="mt-5 max-w-[48ch] text-lead text-text-on-ink-muted">{race.tagline ?? race.lead}</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <Button href={race.cta.href} on="ink" {...EXTERNAL}>
+                  {race.cta.label} <span aria-hidden="true">↗</span>
+                </Button>
+                <LearnLink href={race.event_link.href} on="ink">
+                  {race.event_link.label}
                 </LearnLink>
-              )}
+              </div>
             </div>
-            {/* Two columns from lg: the questions split down the middle. */}
-            <div className="grid gap-x-14 lg:grid-cols-2">
-              <FaqList items={race.faq.slice(0, Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
-              {race.faq.length > 1 && (
-                <FaqList items={race.faq.slice(Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
-              )}
-            </div>
+            {race.road && <RoadCard road={race.road} />}
           </div>
-        )}
+
+          {race.platform && (
+            <div className="mt-12 lg:mt-16">
+              <PlatformPanel panel={race.platform} />
+            </div>
+          )}
+
+          {race.faq_band && race.faq_cta && (
+            <div className="mt-8">
+              <FaqBand band={race.faq_band} slack={race.faq_cta} />
+            </div>
+          )}
+
+          {/* The questions teams ask about the race: a ruled list on the ink, each
+              answer opening in place. Add one in going3d.json race.faq. */}
+          {race.faq && race.faq.length > 0 && (
+            <div id="g3d-faq" className="mt-16 scroll-mt-[calc(var(--spacing-nav)+1rem)] lg:mt-24">
+              <h3 className="mb-6 font-display text-display-s font-semibold text-text-on-ink">{race.faq_heading}</h3>
+              <div className="grid gap-x-14 lg:grid-cols-2">
+                <FaqList items={race.faq.slice(0, Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
+                {race.faq.length > 1 && (
+                  <FaqList items={race.faq.slice(Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </Section>
     </>

@@ -1247,8 +1247,11 @@ export type Going3DFile = {
     tag: string;
     items: {
       id: string;
+      /** The name's first words ("The Reference"); accent is the last word, set in violet. */
       title: string;
+      accent: string;
       body: string;
+      bullets: string[];
       image: Going3DImage & { alt: string };
       /** A muted loop in place of the still (the still is its poster and first frame). */
       video?: { webm: string; mp4: string };
@@ -1267,29 +1270,16 @@ export type Going3DFile = {
     /** Questions under the race, in page order (none: no block). */
     faq_heading?: string;
     faq?: Faq[];
-    /** The line under the heading, ahead of the email field. */
+    /** The dates line under the place. */
+    dates?: string;
+    /** The line under the heading. */
     tagline?: string;
-    /** "Leave your email": a mailto to the team (no mailing-list service). */
-    notify?: {
-      label: string;
-      placeholder: string;
-      button: string;
-      /** Under the field when there is no endpoint (the button opens the email app). */
-      note: string;
-      to: string;
-      subject: string;
-      body: string;
-      /** The web app that files a sign-up (docs/3d-notify-setup.md). Empty: the email-app fallback. */
-      endpoint?: string;
-      /** Under the field when the form signs people up itself. */
-      note_auto?: string;
-      success?: string;
-      error?: string;
-    };
     /** The steps to the race; done ones carry the dot. */
     road?: { title: string; steps: { label: string; note: string; done: boolean }[] };
-    /** A call to start training in the simulator. */
-    train?: { title: string; body: string; href: string };
+    /** The "New for 3D racing" panel: one link out per piece of the platform. */
+    platform?: { title: string; tag: string; items: { title: string; body: string; link: Going3DLink }[] };
+    /** The band that leads to the questions. */
+    faq_band?: { title: string; body: string; button: string; href: string };
     /** The link at the right of the questions' heading. */
     faq_cta?: Going3DLink;
   };
