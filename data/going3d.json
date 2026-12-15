@@ -115,7 +115,9 @@
           "alt": "The RoboRacer car in the simulator on a dark asphalt track with red and white kerbs, a red rear wing and the roboracer logo"
         },
         "accent": "Simulator",
-        "bullets": []
+        "bullets": [
+          "Off-road 3D tracks with a live depth camera"
+        ]
       },
       {
         "id": "stack",
@@ -248,9 +250,7 @@
     },
     "faq_band": {
       "title": "Questions about the format and rules?",
-      "body": "Track, cars, qualifying and racing: the FAQ has the answers.",
-      "button": "Read the FAQ",
-      "href": "#g3d-faq"
+      "body": "Track, cars, qualifying and racing: ask the community on Slack."
     }
   }
 }
