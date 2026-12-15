@@ -146,20 +146,29 @@ export default function Going3D() {
           {next.items.map((item, i) => (
             <li
               key={item.id}
-              className="flex flex-col overflow-hidden rounded-card border border-ink-950/10 bg-white"
+              className="group flex flex-col overflow-hidden rounded-card border border-ink-950/10 bg-white transition duration-[var(--duration-fast)] ease-out hover:-translate-y-1.5 hover:shadow-[0_18px_40px_-18px_rgb(0_0_0/0.35)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
             >
-              <div className="relative bg-ink-950">
-                {item.video ? (
-                  <LoopTile poster={item.image} video={item.video} />
-                ) : (
-                  <img
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    width={item.image.width}
-                    height={item.image.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="block h-auto w-full"
+              <div className="relative overflow-hidden bg-ink-950">
+                <div className="transition-transform duration-[var(--duration-base)] ease-out group-hover:scale-[1.05] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+                  {item.video ? (
+                    <LoopTile poster={item.image} video={item.video} />
+                  ) : (
+                    <img
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      width={item.image.width}
+                      height={item.image.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-auto w-full"
+                    />
+                  )}
+                </div>
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    aria-label={`${item.link.label}: ${item.title} ${item.accent}`}
+                    className="absolute inset-0 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-rr-violet"
                   />
                 )}
                 <span className="absolute left-3 top-3 flex items-center gap-2 rounded-pill bg-ink-950/80 px-3 py-1 font-mono text-small text-text-on-ink">
@@ -182,14 +191,6 @@ export default function Going3D() {
                       </li>
                     ))}
                   </ul>
-                )}
-                {item.link && (
-                  <a
-                    href={item.link.href}
-                    className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-rr-violet underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rr-violet"
-                  >
-                    {item.link.label} <span aria-hidden="true">→</span>
-                  </a>
                 )}
               </div>
             </li>
