@@ -104,6 +104,10 @@
         "id": "simulator",
         "title": "The Reference",
         "body": "Train and test before you touch the car. A 3D simulator of the 1/10-scale RoboRacer, with hilly off-road terrain and the same sensors as the real car.",
+        "link": {
+          "label": "Open the simulator",
+          "href": "/sim/"
+        },
         "image": {
           "src": "/media/going3d/soon-simulator.webp",
           "width": 512,
