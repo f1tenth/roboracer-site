@@ -1270,7 +1270,22 @@ export type Going3DFile = {
     /** The line under the heading, ahead of the email field. */
     tagline?: string;
     /** "Leave your email": a mailto to the team (no mailing-list service). */
-    notify?: { label: string; placeholder: string; button: string; note: string; to: string; subject: string; body: string };
+    notify?: {
+      label: string;
+      placeholder: string;
+      button: string;
+      /** Under the field when there is no endpoint (the button opens the email app). */
+      note: string;
+      to: string;
+      subject: string;
+      body: string;
+      /** The web app that files a sign-up (docs/3d-notify-setup.md). Empty: the email-app fallback. */
+      endpoint?: string;
+      /** Under the field when the form signs people up itself. */
+      note_auto?: string;
+      success?: string;
+      error?: string;
+    };
     /** The steps to the race; done ones carry the dot. */
     road?: { title: string; steps: { label: string; note: string; done: boolean }[] };
     /** A call to start training in the simulator. */
