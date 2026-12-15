@@ -76,9 +76,9 @@ type TurntableProps = {
  * gets here. An <img> of the first frame sits under the canvas, so the stage
  * is never empty.
  *
- * desktop: pinned for one scroll (sticky over 190svh, so 90svh of travel): all
- *   four callouts come in together at the start and the car completes its turn
- *   well before the pin lets go.
+ * desktop: pinned (sticky over 140svh). One scroll sets the whole turn off: as the
+ *   section arrives, the four callouts come in together and the car turns once,
+ *   by itself (2.4 s), from one quarter to the other; scrolling back up reverses it.
  * compact (phones, short windows): not pinned; the car turns as it scrolls
  *   past, callouts listed under it.
  * reduced motion: the face-on still, callouts listed, nothing preloaded.
@@ -172,14 +172,13 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
         if (!motion) return;
         if (wide) {
           const tl = gsap.timeline({
-            scrollTrigger: { trigger: wrap, start: "top top", end: "bottom bottom", scrub: 0.6 },
+            scrollTrigger: { trigger: wrap, start: "top 35%", toggleActions: "play none none reverse" },
           });
-          // The turn takes the first 85% of the pin; the rest holds the last frame.
-          tl.fromTo(state, { f: 0 }, { ...turn, duration: 0.85 }, 0);
-          tl.to({}, { duration: 0.15 }, 0.85);
-          // The four points arrive together, in the first tenth.
+          // The whole turn in one go, easing in and out.
+          tl.fromTo(state, { f: 0 }, { ...turn, ease: "power1.inOut", duration: 2.4 }, 0);
+          // The four points arrive together, at the start of the turn.
           gsap.utils.toArray<HTMLElement>("[data-callout]", wrap).forEach((c, i) => {
-            tl.fromTo(c, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.1, ease: "none" }, 0.02 + i * 0.01);
+            tl.fromTo(c, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.1 + i * 0.05);
           });
         } else {
           gsap.fromTo(state, { f: 0 }, {
@@ -208,7 +207,7 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
   );
 
   return (
-    <div ref={wrapRef} className={pinned ? "relative h-[190svh]" : "relative"}>
+    <div ref={wrapRef} className={pinned ? "relative h-[140svh]" : "relative"}>
       <div
         className={
           pinned

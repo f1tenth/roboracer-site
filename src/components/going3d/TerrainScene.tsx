@@ -21,6 +21,9 @@ const ROLLER = 0.45;      // tallest roller at full height
 const BANK_MAX = 0.5;     // ~29 degrees through the middle of the turn
 const NEAR = 0.2;         // near clipping plane, metres in front of the camera
 
+/** Progress the chapter opens at: the camera is already above the track and the cars are in. */
+const OPEN = 0.22;
+
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 /** The cars fade in just after the camera has lifted off the floor, while
@@ -964,7 +967,7 @@ export default function TerrainScene({ variant, header, label, className = "" }:
   const canvasRef = useRef<HTMLCanvasElement>(null);
   /** The track, under the cars' canvas (the pinned scene only). */
   const underRef = useRef<HTMLCanvasElement>(null);
-  const progressRef = useRef(1);
+  const progressRef = useRef(variant === "inline" ? 1 : OPEN);
   const beforeRef = useRef<HTMLSpanElement>(null);
   const afterRef = useRef<HTMLSpanElement>(null);
   const noteBeforeRef = useRef<HTMLSpanElement>(null);
@@ -1077,8 +1080,10 @@ export default function TerrainScene({ variant, header, label, className = "" }:
           renderRef.current(1);
           return;
         }
-        const state = { p: 0 };
-        renderRef.current(0);
+        // The chapter opens already on the flat track with the cars running (the camera is
+        // up off the floor); scrolling then does the shift to 3D.
+        const state = { p: OPEN };
+        renderRef.current(OPEN);
         const trigger = wide
           ? { trigger: wrap, start: "top top", end: "bottom bottom", scrub: 0.6 }
           : { trigger: stage, start: "top 85%", end: "bottom 35%", scrub: 0.6 };
@@ -1103,7 +1108,7 @@ export default function TerrainScene({ variant, header, label, className = "" }:
   }
 
   return (
-    <div ref={wrapRef} className={`relative ${pinned ? "h-[240vh]" : ""} ${className}`}>
+    <div ref={wrapRef} className={`relative ${pinned ? "h-[175vh]" : ""} ${className}`}>
       <div
         ref={stageRef}
         className={`${pinned ? "sticky top-0 h-[100svh]" : "h-[85svh] min-h-[32rem]"} relative w-full overflow-hidden`}
