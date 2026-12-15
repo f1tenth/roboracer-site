@@ -180,7 +180,7 @@
       "to": "contact@roboracer.ai",
       "subject": "ICRA 2027: tell me when the rules and registration open",
       "body": "Please email me when the ICRA 2027 RoboRacer rules and registration open.",
-      "endpoint": "",
+      "endpoint": "https://formsubmit.co/ajax/contact@roboracer.ai",
       "note_auto": "Only used to tell you when the ICRA 2027 rules and registration open.",
       "success": "Thanks. We'll email you the moment the rules and registration open.",
       "error": "That didn't go through. Try again, or write to contact@roboracer.ai."
