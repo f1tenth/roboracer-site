@@ -95,49 +95,33 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
   const angleRef = useRef<HTMLSpanElement>(null);
   /** Decoded frames by index; null until that frame is ready to draw. */
   const readyRef = useRef<(HTMLImageElement | null)[]>([]);
-  /** The turn the scroll or the clock asks for, as a fractional frame, and a key for what is drawn. */
+  /** The frame the scroll position asks for, and the frame on the canvas. */
   const targetRef = useRef(0);
-  const drawnRef = useRef("");
+  const drawnRef = useRef(-1);
 
-  /** Draw the target: the frame below it, with the frame above cross-faded in by the fraction, so a
-   * turn of 2-degree steps moves smoothly instead of ticking. A frame that is not ready is replaced
-   * by the nearest one that is; the canvas is never blanked. */
+  /** Draw the target frame, or the nearest ready one; never blank the canvas. */
   const drawRef = useRef(() => {});
   drawRef.current = () => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
     const ready = readyRef.current;
-    const nearest = (t: number) => {
-      for (let d = 0; d < frames.count; d++) {
-        if (ready[t - d]) return t - d;
-        if (ready[t + d]) return t + d;
-      }
-      return -1;
-    };
     const t = targetRef.current;
-    const lo = Math.floor(t);
-    const a = t - lo;
-    const iLo = nearest(lo);
-    const iHi = a > 0.02 ? nearest(Math.min(frames.count - 1, lo + 1)) : -1;
-    if (iLo < 0) return;
-    const key = `${iLo}|${iHi}|${Math.round(a * 40)}`;
-    if (key === drawnRef.current) return;
-    ctx.globalAlpha = 1;
-    ctx.drawImage(ready[iLo] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
-    if (iHi >= 0 && iHi !== iLo) {
-      ctx.globalAlpha = a;
-      ctx.drawImage(ready[iHi] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
-      ctx.globalAlpha = 1;
+    let best = -1;
+    for (let d = 0; d < frames.count && best < 0; d++) {
+      if (ready[t - d]) best = t - d;
+      else if (ready[t + d]) best = t + d;
     }
-    drawnRef.current = key;
+    if (best < 0 || best === drawnRef.current) return;
+    ctx.drawImage(ready[best] as HTMLImageElement, 0, 0, canvas.width, canvas.height);
+    drawnRef.current = best;
   };
 
   // Preload every frame with the page, coarse to fine, PARALLEL at a time.
   useEffect(() => {
     if (reduced) return;
     readyRef.current = new Array(frames.count).fill(null);
-    drawnRef.current = "";
+    drawnRef.current = -1;
     const order = coarseToFine(frames.count, 0);
     let next = 0;
     let cancelled = false;
@@ -174,11 +158,11 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
       if (!wrap || !stage) return;
       const state = { f: 0 };
       const show = () => {
-        const f = Math.min(frames.count - 1, Math.max(0, state.f));
-        if (f === targetRef.current && drawnRef.current !== "") return;
-        targetRef.current = f;
+        const i = Math.min(frames.count - 1, Math.max(0, Math.round(state.f)));
+        if (i === targetRef.current && drawnRef.current === i) return;
+        targetRef.current = i;
         drawRef.current();
-        if (angleRef.current) angleRef.current.textContent = angleLabel(frames, Math.round(f));
+        if (angleRef.current) angleRef.current.textContent = angleLabel(frames, i);
       };
       const turn = { f: frames.count - 1, ease: "none", onUpdate: show };
 
