@@ -42,27 +42,46 @@ export function NotifyForm({ notify }: { notify: NonNullable<Race["notify"]> }) 
   );
 }
 
-/** The four steps to the race. Done steps carry the cyan dot; the rest are open rings. */
+/** The steps to the race on a vertical bar: an outlined track runs through the circles, filled
+ * cyan as far as the step we have reached, and that step's circle is the solid one with a halo.
+ * Later steps are open rings. */
 export function RoadCard({ road }: { road: NonNullable<Race["road"]> }) {
+  const here = road.steps.reduce((n, s, i) => (s.done ? i : n), -1);
   return (
     <section aria-label={road.title} className="rounded-card border border-text-on-ink/10 bg-ink-900/80 p-6 backdrop-blur-sm">
       <h3 className="font-mono text-small uppercase tracking-[0.12em] text-text-on-ink-muted">{road.title}</h3>
-      <ol className="mt-4">
-        {road.steps.map((s, i) => (
-          <li key={s.label} className={`flex items-start gap-4 py-3.5 ${i > 0 ? "border-t border-text-on-ink/10" : ""}`}>
-            <span
-              aria-hidden="true"
-              className={`mt-1 h-5 w-5 shrink-0 rounded-full ${s.done ? "bg-rr-cyan" : "border-2 border-text-on-ink/30"}`}
-            />
-            <div className="min-w-0">
-              <p className="font-display text-lead font-semibold text-text-on-ink">
-                {s.label}
-                <span className="sr-only">{s.done ? " (done)" : " (upcoming)"}</span>
-              </p>
-              <p className={`mt-0.5 text-small ${s.done ? "text-rr-cyan" : "text-text-on-ink-muted"}`}>{s.note}</p>
-            </div>
-          </li>
-        ))}
+      <ol className="mt-5">
+        {road.steps.map((s, i) => {
+          const last = i === road.steps.length - 1;
+          const reached = i < here; // the bar below this step is filled when the next step is done too
+          return (
+            <li key={s.label} className="relative flex items-start gap-5 pb-7 last:pb-0">
+              {!last && (
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-[8px] top-3 h-full w-[6px] rounded-full border ${
+                    reached ? "border-rr-cyan bg-rr-cyan" : "border-text-on-ink/25"
+                  }`}
+                />
+              )}
+              <span
+                aria-hidden="true"
+                className={`relative z-10 mt-0.5 h-[22px] w-[22px] shrink-0 rounded-full ${
+                  s.done
+                    ? `bg-rr-cyan ${i === here ? "ring-4 ring-rr-cyan/25" : ""}`
+                    : "border-2 border-text-on-ink/30 bg-ink-900"
+                }`}
+              />
+              <div className="min-w-0">
+                <p className="font-display text-lead font-semibold text-text-on-ink">
+                  {s.label}
+                  <span className="sr-only">{i === here ? " (we are here)" : s.done ? " (done)" : " (upcoming)"}</span>
+                </p>
+                <p className={`mt-0.5 text-small ${s.done ? "text-rr-cyan" : "text-text-on-ink-muted"}`}>{s.note}</p>
+              </div>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

@@ -13,8 +13,6 @@ type FaqListProps = {
   /** The ground the ruled list sits on: "ink" for /3d's race section. Cards
    * are paper only (no bordered panels on ink). */
   on?: "paper" | "ink";
-  /** The first question starts open (the ruled list only). */
-  openFirst?: boolean;
 };
 
 /** The answer, then its link if it has one, read as the answer's last
@@ -41,7 +39,7 @@ function Answer({ f, email, on }: { f: Faq; email: string; on: "paper" | "ink" }
  * a screen reader announces it expanded or collapsed. `note` fields are
  * questions for Cedric and never render.
  */
-export default function FaqList({ items, email, cards = false, on = "paper", openFirst = false }: FaqListProps) {
+export default function FaqList({ items, email, cards = false, on = "paper" }: FaqListProps) {
   if (cards) {
     return (
       <div className="flex flex-col gap-3">
@@ -68,8 +66,8 @@ export default function FaqList({ items, email, cards = false, on = "paper", ope
   const rule = ink ? "border-text-on-ink/15" : "border-ink-950/10";
   return (
     <div className={`border-t ${rule}`}>
-      {items.map((f, i) => (
-        <details key={f.id} open={openFirst && i === 0 ? true : undefined} className={`group border-b ${rule}`}>
+      {items.map((f) => (
+        <details key={f.id} className={`group border-b ${rule}`}>
           <summary className={`${ink ? FOLD_SUMMARY_INK : FOLD_SUMMARY} justify-between`}>
             <span className="max-w-[60ch] font-display text-lead font-semibold">{f.q}</span>
             <FoldChevron />

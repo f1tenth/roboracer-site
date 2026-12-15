@@ -247,7 +247,7 @@ export default function Going3D() {
             </div>
             {/* Two columns from lg: the questions split down the middle. */}
             <div className="grid gap-x-14 lg:grid-cols-2">
-              <FaqList items={race.faq.slice(0, Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" openFirst />
+              <FaqList items={race.faq.slice(0, Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
               {race.faq.length > 1 && (
                 <FaqList items={race.faq.slice(Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
               )}
