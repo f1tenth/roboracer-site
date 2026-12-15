@@ -78,7 +78,7 @@ type TurntableProps = {
  *
  * desktop: pinned (sticky over 140svh). One scroll sets the whole turn off: as the
  *   section arrives, the four callouts come in together and the car turns once,
- *   by itself (2.4 s), from one quarter to the other; scrolling back up reverses it.
+ *   by itself (1.8 s, at an even pace so every frame is held the same time), from one quarter to the other; scrolling back up reverses it.
  * compact (phones, short windows): not pinned; the car turns as it scrolls
  *   past, callouts listed under it.
  * reduced motion: the face-on still, callouts listed, nothing preloaded.
@@ -174,8 +174,8 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
           const tl = gsap.timeline({
             scrollTrigger: { trigger: wrap, start: "top 35%", toggleActions: "play none none reverse" },
           });
-          // The whole turn in one go, easing in and out.
-          tl.fromTo(state, { f: 0 }, { ...turn, ease: "power1.inOut", duration: 2.4 }, 0);
+          // The whole turn in one go, at an even pace: each of the 51 sharp frames is shown for the same ~35 ms.
+          tl.fromTo(state, { f: 0 }, { ...turn, ease: "none", duration: 1.8 }, 0);
           // The four points arrive together, at the start of the turn.
           gsap.utils.toArray<HTMLElement>("[data-callout]", wrap).forEach((c, i) => {
             tl.fromTo(c, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power1.out" }, 0.1 + i * 0.05);
