@@ -316,7 +316,7 @@ footer img { height: 20px; }
       <a href="#sensors" data-n="05"><span class="num">05</span><b>Sensors</b><span class="d">2-D lidar and depth camera</span><span class="go">Open →</span></a>
       <a href="#viewer" data-n="06"><span class="num">06</span><b>Viewer</b><span class="d">Replays, cameras, overlays, telemetry</span><span class="go">Open →</span></a>
       <a href="#api" data-n="07"><span class="num">07</span><b>Physics &amp; API</b><span class="d">The JAX environment in Python</span><span class="go">Open →</span></a>
-      <a href="#training" data-n="08"><span class="num">08</span><b>Training &amp; tests</b><span class="d">PPO, SAC, vision, CI, Docker</span><span class="go">Open →</span></a>
+      <a href="#training" data-n="08"><span class="num">08</span><b>Training</b><span class="d">Train a policy, race a pretrained one</span><span class="go">Open →</span></a>
     </div>
   </div>
 </section>
@@ -405,7 +405,7 @@ footer img { height: 20px; }
       <div>
         <span class="num">2.2</span><h3>Friction zones</h3>
         <p>Drag a rectangle and type its grip μ, from 0.05 (ice) through 1.0 (normal track) to 3.0. Zones are tinted blue → green → orange by grip, and each wheel feels the zone it is on.</p>
-        <div class="cmd"><code>python -m roboracer_sim.tracks.friction_zones MAP x0,y0,x1,y1,mu</code><button>copy</button></div>
+        <div class="cmd"><code>uv run python -m roboracer_sim.tracks.friction_zones MAP x0,y0,x1,y1,mu</code><button>copy</button></div>
       </div>
       <div class="media"><figure><div class="shot ui"><img src="assets/img/friction.jpg" alt="Friction zones on the pump track" /></div><figcaption><b>FRICTION</b>μ 0.05 · 0.25 · 1.1 · 3.0 on the pump track</figcaption></figure></div>
     </div>
@@ -413,7 +413,7 @@ footer img { height: 20px; }
       <div>
         <span class="num">2.3</span><h3>Erase bumps</h3>
         <p>Brush away debris, poles or scan noise from a scanned map: set the brush radius, mark, undo, then <b>Apply</b> to flatten them into the floor around them.</p>
-        <div class="cmd"><code>python -m roboracer_sim.tracks.terrain_edit MAP x,y,r</code><button>copy</button></div>
+        <div class="cmd"><code>uv run python -m roboracer_sim.tracks.terrain_edit MAP x,y,r</code><button>copy</button></div>
       </div>
       <div class="media"><figure><div class="shot ui"><img src="assets/img/erase.jpg" alt="Erase bumps on the scanned pump track" /></div><figcaption><b>ERASE</b>Four brush marks on the scanned pump track, ready to apply</figcaption></figure></div>
     </div>
@@ -443,7 +443,8 @@ footer img { height: 20px; }
         <span class="num">3.1</span><h3>Teleop <span class="tag">GIF</span></h3>
         <p><kbd>W</kbd>/<kbd>S</kbd> throttle and brake or reverse, <kbd>A</kbd>/<kbd>D</kbd> steer, <kbd>Space</kbd> brake. The <b>Top speed</b> and <b>Steering sensitivity</b> boxes, or <kbd>−</kbd>/<kbd>+</kbd> and <kbd>[</kbd>/<kbd>]</kbd>, tune the car while you drive.</p>
         <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway</code><button>copy</button></div>
-        <ul class="more"><li>Top speed in 0.5 m/s steps up to 10 m/s; sensitivity 0.25×–2×.</li><li>A steering assist stops a held key from rolling the car (<code>--no-steering-assist</code>).</li><li><code>--max-speed</code> · <code>--no-depth</code> · <code>--port</code> · <code>--no-browser</code></li></ul>
+        <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway --no-steering-assist</code><span class="note">assist off</span><button>copy</button></div>
+        <ul class="more"><li>Top speed in 0.5 m/s steps up to 10 m/s; sensitivity 0.25×–2×.</li><li>Steering assist limits the wheel angle at speed to keep cornering within the car's grip. The second command turns it off.</li><li><code>--max-speed</code> · <code>--no-depth</code> · <code>--port</code> · <code>--no-browser</code></li></ul>
       </div>
       <div class="media"><figure><div class="shot"><img src="assets/img/teleop.webp" alt="Teleop on Bristol, through the start gantry" /></div><figcaption><b>TELEOP</b>Through the start gantry on Bristol; tune boxes in the bottom bar</figcaption></figure></div>
     </div>
