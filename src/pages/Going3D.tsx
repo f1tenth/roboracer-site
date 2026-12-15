@@ -6,6 +6,8 @@ import TerrainScene from "../components/going3d/TerrainScene";
 import Turntable from "../components/going3d/Turntable";
 import LoopTile from "../components/going3d/LoopTile";
 import FaqList from "../components/learn/FaqList";
+import LearnLink from "../components/learn/LearnLink";
+import { NotifyForm, RoadCard, TrainCard } from "../components/going3d/RaceExtras";
 import { useScrollToHash } from "../hooks/useScrollToHash";
 import { useLenis } from "../lib/motion";
 import { loadGoing3D, type Going3DFile } from "../lib/data";
@@ -178,6 +180,7 @@ export default function Going3D() {
 
       {/* 04: the first 3D race. */}
       <Section variant="ink" width="page" aria-labelledby="g3d-race">
+        <div className="mx-auto max-w-[1200px]">
         {/* Desktop: the words on the left, the track mark large on the right
             across both their rows. Narrower: the mark between them, full width. */}
         <div className="grid items-center gap-x-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -193,23 +196,37 @@ export default function Going3D() {
             </p>
             <p className="mt-3 font-mono text-lead text-text-on-ink-muted">{race.place}</p>
           </div>
-          {/* The finished 3D track again, as a still: where the shift ends up. */}
-          <TerrainScene
-            variant="inline"
-            className="mt-8 w-full max-w-[40rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:max-w-none"
-          />
+          {/* The finished 3D track again, as a still: where the shift ends up. From lg the
+              road to the race and the call to train sit over its right-hand side; below,
+              they follow it. */}
+          <div className="relative mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:min-h-[34rem]">
+            <div className="lg:absolute lg:left-0 lg:top-1/2 lg:w-[82%] lg:-translate-y-1/2">
+              <TerrainScene variant="inline" className="w-full max-w-[40rem] lg:max-w-none" />
+            </div>
+            {(race.road || race.train) && (
+              <div className="relative mt-6 grid gap-4 sm:grid-cols-2 lg:ml-auto lg:mt-0 lg:flex lg:w-[min(21rem,46%)] lg:flex-col">
+                {race.road && <RoadCard road={race.road} />}
+                {race.train && <TrainCard train={race.train} />}
+              </div>
+            )}
+          </div>
           <div className="mt-10 lg:col-start-1 lg:row-start-2">
             <h2 id="g3d-race" className="font-display text-display-m font-semibold text-text-on-ink">
               {race.title}
             </h2>
-            <p className="mt-4 max-w-[52ch] text-lead text-text-on-ink-muted">{race.lead}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Button href={race.cta.href} on="ink" {...EXTERNAL}>
+            <p className="mt-4 max-w-[52ch] text-lead text-text-on-ink-muted">{race.tagline ?? race.lead}</p>
+            {race.notify && (
+              <div className="mt-8">
+                <NotifyForm notify={race.notify} />
+              </div>
+            )}
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-body">
+              <LearnLink href={race.cta.href} on="ink">
                 {race.cta.label}
-              </Button>
-              <Button href={race.event_link.href} variant="ghost" on="ink" {...EXTERNAL}>
+              </LearnLink>
+              <LearnLink href={race.event_link.href} on="ink">
                 {race.event_link.label}
-              </Button>
+              </LearnLink>
             </div>
           </div>
         </div>
@@ -217,16 +234,27 @@ export default function Going3D() {
             list on the ink (no panels on ink), each answer opening in place.
             Add one in going3d.json race.faq. */}
         {race.faq && race.faq.length > 0 && (
-          <div className="mt-16 max-w-[60rem] lg:mt-24">
-            <h3
-              id="g3d-faq"
-              className="mb-6 font-display text-display-s font-semibold text-text-on-ink"
-            >
-              {race.faq_heading}
-            </h3>
-            <FaqList items={race.faq} email={CONTACT} on="ink" />
+          <div className="mt-16 lg:mt-24">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+              <h3 id="g3d-faq" className="font-display text-display-s font-semibold text-text-on-ink">
+                {race.faq_heading}
+              </h3>
+              {race.faq_cta && (
+                <LearnLink href={race.faq_cta.href} on="ink" className="text-body">
+                  {race.faq_cta.label}
+                </LearnLink>
+              )}
+            </div>
+            {/* Two columns from lg: the questions split down the middle. */}
+            <div className="grid gap-x-14 lg:grid-cols-2">
+              <FaqList items={race.faq.slice(0, Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" openFirst />
+              {race.faq.length > 1 && (
+                <FaqList items={race.faq.slice(Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
+              )}
+            </div>
           </div>
         )}
+        </div>
       </Section>
     </>
   );

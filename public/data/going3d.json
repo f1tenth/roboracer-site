@@ -154,7 +154,7 @@
       "label": "See it on the ICRA 2027 site",
       "href": "https://2027.ieee-icra.org/program/competitions/#RoboRacerAutonomous"
     },
-    "faq_heading": "Questions about the 3D tracks",
+    "faq_heading": "Questions about 3D racing",
     "faq": [
       {
         "id": "icra-2027-2d-track",
@@ -170,6 +170,50 @@
         "q": "Will the other competitions switch to 3D non-planar tracks, or only ICRA?",
         "a": "Only ICRA 2027 for now. Future seasons will bring more and more 3D races, and 2D races will continue alongside them."
       }
-    ]
+    ],
+    "tagline": "Off the flat floor and onto terrain that rises and falls. Dates, rules and registration are on the way. Leave your email and you'll hear the moment they open.",
+    "notify": {
+      "label": "Your email",
+      "placeholder": "you@university.edu",
+      "button": "Notify me",
+      "note": "Opens your email app with a message to the RoboRacer team.",
+      "to": "contact@roboracer.ai",
+      "subject": "ICRA 2027: tell me when the rules and registration open",
+      "body": "Please email me when the ICRA 2027 RoboRacer rules and registration open."
+    },
+    "road": {
+      "title": "Road to Seoul",
+      "steps": [
+        {
+          "label": "Announced",
+          "note": "ICRA 2027 · Seoul, Korea",
+          "done": true
+        },
+        {
+          "label": "Rules published",
+          "note": "To be announced",
+          "done": false
+        },
+        {
+          "label": "Registration opens",
+          "note": "To be announced",
+          "done": false
+        },
+        {
+          "label": "Race day",
+          "note": "ICRA 2027 · dates to be announced",
+          "done": false
+        }
+      ]
+    },
+    "train": {
+      "title": "Train for 3D now",
+      "body": "Off-road tracks and a depth camera are live in the simulator.",
+      "href": "/sim/"
+    },
+    "faq_cta": {
+      "label": "Ask on Slack",
+      "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw"
+    }
   }
 }

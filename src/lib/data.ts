@@ -1267,6 +1267,16 @@ export type Going3DFile = {
     /** Questions under the race, in page order (none: no block). */
     faq_heading?: string;
     faq?: Faq[];
+    /** The line under the heading, ahead of the email field. */
+    tagline?: string;
+    /** "Leave your email": a mailto to the team (no mailing-list service). */
+    notify?: { label: string; placeholder: string; button: string; note: string; to: string; subject: string; body: string };
+    /** The steps to the race; done ones carry the dot. */
+    road?: { title: string; steps: { label: string; note: string; done: boolean }[] };
+    /** A call to start training in the simulator. */
+    train?: { title: string; body: string; href: string };
+    /** The link at the right of the questions' heading. */
+    faq_cta?: Going3DLink;
   };
 };
 export const loadGoing3D = () => loadJson<Going3DFile>("going3d.json");
