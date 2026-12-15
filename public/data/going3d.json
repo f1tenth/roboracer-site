@@ -106,9 +106,9 @@
         "body": "Train and test before you touch the car. A 3D simulator of the 1/10-scale RoboRacer, with hilly off-road terrain and the same sensors as the real car.",
         "image": {
           "src": "/media/going3d/soon-simulator.webp",
-          "width": 960,
-          "height": 540,
-          "alt": "A simulated RoboRacer car on a wavy asphalt track over grassy hills, trees behind"
+          "width": 512,
+          "height": 288,
+          "alt": "The RoboRacer car in the simulator on a dark asphalt track with red and white kerbs, a red rear wing and the roboracer logo"
         },
         "accent": "Simulator",
         "bullets": []
