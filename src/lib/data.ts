@@ -1281,7 +1281,7 @@ export type Going3DFile = {
     /** The "New for 3D racing" panel: one link out per piece of the platform. */
     platform?: { title: string; tag: string; items: { title: string; body: string; link: Going3DLink }[] };
     /** The band that leads to the questions. */
-    faq_band?: { title: string; body: string; button: string; href: string };
+    faq_band?: { title: string; body: string };
     /** The link at the right of the questions' heading. */
     faq_cta?: Going3DLink;
   };

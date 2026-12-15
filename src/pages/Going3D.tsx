@@ -5,7 +5,6 @@ import Button from "../components/ui/Button";
 import TerrainScene from "../components/going3d/TerrainScene";
 import Turntable from "../components/going3d/Turntable";
 import LoopTile from "../components/going3d/LoopTile";
-import FaqList from "../components/learn/FaqList";
 import LearnLink from "../components/learn/LearnLink";
 import { FaqBand, PlatformPanel, RoadCard } from "../components/going3d/RaceExtras";
 import { useScrollToHash } from "../hooks/useScrollToHash";
@@ -13,7 +12,6 @@ import { useLenis } from "../lib/motion";
 import { loadGoing3D, type Going3DFile } from "../lib/data";
 
 const EXTERNAL = { target: "_blank", rel: "noopener noreferrer" } as const;
-const CONTACT = "contact@roboracer.ai";
 
 /**
  * /3d: "RoboRacer is going 3D", the first teaser. One idea per screen, on
@@ -23,8 +21,8 @@ const CONTACT = "contact@roboracer.ai";
  *            into 3D as the camera rises, then bumps growing out of it (TerrainScene)
  *   02       the car turns once as it scrolls (Turntable), four keywords
  *   03       what comes next: a first glimpse of the simulator, stack and car (paper)
- *   04       the first 3D race: ICRA 2027, Seoul, then the questions about the
- *            3D tracks (race.faq, Rahul Mangharam via Cedric, 2026-12-07)
+ *   04       the first 3D race: ICRA 2027, Seoul, the road there and the platform
+ *            to train on
  * Copy and media paths: public/data/going3d.json. Motion is scroll-scrubbed
  * and explains the two ideas (flat to 3D, a first look at the car); under
  * reduced motion both render as their end state.
@@ -238,20 +236,6 @@ export default function Going3D() {
           {race.faq_band && race.faq_cta && (
             <div className="mt-8">
               <FaqBand band={race.faq_band} slack={race.faq_cta} />
-            </div>
-          )}
-
-          {/* The questions teams ask about the race: a ruled list on the ink, each
-              answer opening in place. Add one in going3d.json race.faq. */}
-          {race.faq && race.faq.length > 0 && (
-            <div id="g3d-faq" className="mt-16 scroll-mt-[calc(var(--spacing-nav)+1rem)] lg:mt-24">
-              <h3 className="mb-6 font-display text-display-s font-semibold text-text-on-ink">{race.faq_heading}</h3>
-              <div className="grid gap-x-14 lg:grid-cols-2">
-                <FaqList items={race.faq.slice(0, Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
-                {race.faq.length > 1 && (
-                  <FaqList items={race.faq.slice(Math.ceil(race.faq.length / 2))} email={CONTACT} on="ink" />
-                )}
-              </div>
             </div>
           )}
         </div>

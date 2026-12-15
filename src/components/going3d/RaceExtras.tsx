@@ -64,25 +64,38 @@ export function RoadCard({ road }: { road: NonNullable<Race["road"]> }) {
   );
 }
 
-/** "New for 3D racing": the three pieces of the platform as a panel on the ink, each with its link. */
+/** One accent per card, all from the brand family: cyan, violet (lifted to read on ink), magenta. */
+const ACCENTS = [
+  "var(--color-rr-cyan)",
+  "color-mix(in oklab, var(--color-rr-violet) 55%, white)",
+  "var(--color-rr-magenta-bright)",
+];
+
+/** "New for 3D racing": the three pieces of the platform as a panel on the ink, each card with its own accent
+ * (a lit top edge, a tinted wash, a coloured link), so the three read as three. */
 export function PlatformPanel({ panel }: { panel: NonNullable<Race["platform"]> }) {
   return (
     <section
       aria-label={panel.title}
-      className="rounded-card border border-text-on-ink/10 bg-linear-to-br from-rr-cyan/10 via-ink-900 to-rr-magenta/15 p-6 md:p-8"
+      className="rounded-card border border-text-on-ink/10 bg-text-on-ink/[0.03] p-6 md:p-8"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-display text-display-s font-semibold text-text-on-ink">{panel.title}</h3>
         <span className="rounded-pill bg-text-on-ink/10 px-3 py-1 font-mono text-small text-rr-cyan">{panel.tag}</span>
       </div>
       <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {panel.items.map((it) => (
-          <li key={it.title} className="flex flex-col rounded-card border border-text-on-ink/10 bg-ink-900/80 p-5">
+        {panel.items.map((it, i) => (
+          <li
+            key={it.title}
+            style={{ "--acc": ACCENTS[i % ACCENTS.length] } as React.CSSProperties}
+            className="relative flex flex-col overflow-hidden rounded-card border border-text-on-ink/10 bg-[linear-gradient(160deg,color-mix(in_oklab,var(--acc)_20%,transparent)_0%,color-mix(in_oklab,var(--acc)_4%,transparent)_55%,transparent_100%)] bg-ink-900 p-6 transition-colors duration-[var(--duration-fast)] hover:border-[color-mix(in_oklab,var(--acc)_60%,transparent)]"
+          >
+            <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[var(--acc)]" />
             <h4 className="font-display text-lead font-semibold text-text-on-ink">{it.title}</h4>
-            <p className="mt-2 text-small text-text-on-ink-muted">{it.body}</p>
+            <p className="mt-3 text-body text-text-on-ink-muted">{it.body}</p>
             <Out
               href={it.link.href}
-              className={`mt-auto pt-4 text-small font-semibold text-text-on-ink underline-offset-4 hover:underline ${FOCUS}`}
+              className={`mt-auto pt-5 text-body font-semibold text-[var(--acc)] underline-offset-4 hover:underline ${FOCUS}`}
             >
               {it.link.label} <span aria-hidden="true">→</span>
             </Out>
@@ -93,7 +106,7 @@ export function PlatformPanel({ panel }: { panel: NonNullable<Race["platform"]> 
   );
 }
 
-/** The band that leads to the questions: a line, a button to them and a quiet link to Slack. */
+/** The band under the platform panel: a line and one button, to the community on Slack. */
 export function FaqBand({ band, slack }: { band: NonNullable<Race["faq_band"]>; slack: NonNullable<Race["faq_cta"]> }) {
   return (
     <section
@@ -104,17 +117,13 @@ export function FaqBand({ band, slack }: { band: NonNullable<Race["faq_band"]>; 
         <h3 className="font-display text-lead font-semibold text-text-on-ink">{band.title}</h3>
         <p className="mt-1 text-body text-text-on-ink-muted">{band.body}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a
-          href={band.href}
-          className={`inline-flex min-h-12 items-center rounded-pill border border-text-on-ink/40 px-6 font-semibold text-text-on-ink transition-colors duration-[var(--duration-fast)] hover:border-text-on-ink ${FOCUS}`}
-        >
-          {band.button} <span aria-hidden="true" className="ml-2">→</span>
-        </a>
-        <a href={slack.href} {...EXTERNAL} className={`text-body text-text-on-ink-muted hover:text-text-on-ink ${FOCUS}`}>
-          {slack.label} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <a
+        href={slack.href}
+        {...EXTERNAL}
+        className={`inline-flex min-h-12 items-center rounded-pill border border-text-on-ink/40 px-6 font-semibold text-text-on-ink transition-colors duration-[var(--duration-fast)] hover:border-text-on-ink ${FOCUS}`}
+      >
+        {slack.label} <span aria-hidden="true" className="ml-2">↗</span>
+      </a>
     </section>
   );
 }
