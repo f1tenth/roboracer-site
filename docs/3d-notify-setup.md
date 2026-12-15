@@ -1,5 +1,25 @@
 # /3d "Notify me": automatic sign-ups
 
+## Current setup: FormSubmit (no sheet, no script)
+
+`race.notify.endpoint` in `public/data/going3d.json` is `https://formsubmit.co/ajax/contact@roboracer.ai`.
+Each sign-up on `/3d` is emailed to contact@roboracer.ai by FormSubmit (a third-party form service).
+
+**One-time activation:** the first sign-up ever sent makes FormSubmit email an activation link to
+contact@roboracer.ai. Submit your own address once on the live page, open that email, click the link.
+Until then the form shows "That didn't go through" (nothing is lost; the address that triggered the
+activation is not delivered, so enter it again after activating). Sign-ups then arrive as emails with a
+subject "New ICRA 2027 sign-up". There is no list kept anywhere except that inbox: to announce, search
+the inbox and export the addresses.
+
+Trade-offs: visitors' addresses pass through FormSubmit (a company outside the project); there is no
+spreadsheet. To change either, use the Apps Script setup below and point `notify.endpoint` at its URL
+(the form handles both), or empty `endpoint` to go back to the email-app fallback.
+
+---
+
+## Alternative: Google Sheet + Apps Script
+
 The form on `/3d` (ICRA 2027 section) can sign people up by itself. The site is static, so it needs one
 small web app to receive the email address. This uses a Google Sheet and a Google Apps Script web app
 (free, no server). Until `notify.endpoint` is set in `public/data/going3d.json`, the button falls back to

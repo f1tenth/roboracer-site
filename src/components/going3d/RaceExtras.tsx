@@ -5,11 +5,17 @@ import type { Going3DFile } from "../../lib/data";
 type Race = Going3DFile["race"];
 type Status = "idle" | "sending" | "done" | "error";
 
+/** FormSubmit's AJAX address: https://formsubmit.co/ajax/<the inbox that receives sign-ups>. */
+const FORMSUBMIT = "https://formsubmit.co/ajax/";
+
 /** "Leave your email and you'll hear the moment they open."
- * With notify.endpoint set (a small web app that files the address in a spreadsheet, see
- * docs/3d-notify-setup.md) the form signs the visitor up by itself and says so on the page.
- * With it empty, the button falls back to opening the visitor's email app with a message to
- * the team, and the note under the field says that. */
+ * With notify.endpoint set the form signs the visitor up by itself and says so on the page:
+ *   - a FormSubmit address (https://formsubmit.co/ajax/<inbox>): each sign-up is emailed to that
+ *     inbox. The reply is readable, so a refusal shows the error line.
+ *   - any other address (the Apps Script web app in docs/3d-notify-setup.md): the reply is opaque,
+ *     so a request that goes out is taken as sent.
+ * With it empty, the button falls back to opening the visitor's email app with a message to the
+ * team, and the note under the field says that. */
 export function NotifyForm({ notify }: { notify: NonNullable<Race["notify"]> }) {
   const id = useId();
   const [email, setEmail] = useState("");
@@ -27,14 +33,31 @@ export function NotifyForm({ notify }: { notify: NonNullable<Race["notify"]> }) 
     if (status === "sending") return;
     setStatus("sending");
     try {
-      // A Google Apps Script web app answers without CORS headers, so the reply is opaque:
-      // a request that goes out is taken as sent (no-cors, plain-text body).
-      await fetch(endpoint, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ email, website: trap, page: window.location.href }),
-      });
+      if (endpoint.startsWith(FORMSUBMIT)) {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            email,
+            _subject: "New ICRA 2027 sign-up",
+            _template: "table",
+            _captcha: "false",
+            _honey: trap,
+            page: window.location.href,
+          }),
+        });
+        const reply = (await res.json().catch(() => ({}))) as { success?: boolean | string };
+        if (!res.ok || String(reply.success) !== "true") throw new Error("not accepted");
+      } else {
+        // A Google Apps Script web app answers without CORS headers, so the reply is opaque:
+        // a request that goes out is taken as sent (no-cors, plain-text body).
+        await fetch(endpoint, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ email, website: trap, page: window.location.href }),
+        });
+      }
       setStatus("done");
       setEmail("");
     } catch {
