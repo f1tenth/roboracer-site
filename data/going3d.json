@@ -95,26 +95,28 @@
   },
   "next": {
     "index": "03",
-    "title": "Coming next",
-    "subtitle": "A first glimpse of each.",
-    "lead": "More details soon.",
-    "tag": "Soon",
+    "title": "Everything you need to race in 3D",
+    "subtitle": "",
+    "lead": "The reference platform for the first 3D race at ICRA 2027: the simulator to train in, the software stack to start from, and the car to race. All three are available today.",
+    "tag": "Available now",
     "items": [
       {
         "id": "simulator",
-        "title": "The simulator",
-        "body": "Test your code on hilly terrain.",
+        "title": "The Reference",
+        "body": "Train and test before you touch the car. A 3D simulator of the 1/10-scale RoboRacer, with hilly off-road terrain and the same sensors as the real car.",
         "image": {
           "src": "/media/going3d/soon-simulator.webp",
           "width": 960,
           "height": 540,
           "alt": "A simulated RoboRacer car on a wavy asphalt track over grassy hills, trees behind"
-        }
+        },
+        "accent": "Simulator",
+        "bullets": []
       },
       {
         "id": "stack",
-        "title": "The stack",
-        "body": "New software for a 3D world.",
+        "title": "The Reference",
+        "body": "Software built for a 3D world. It takes the car from camera images to steering on terrain that rises and falls.",
         "image": {
           "src": "/media/going3d/soon-stack.webp",
           "width": 960,
@@ -124,18 +126,26 @@
         "video": {
           "webm": "/media/going3d/soon-stack.webm",
           "mp4": "/media/going3d/soon-stack.mp4"
-        }
+        },
+        "accent": "Stack",
+        "bullets": [
+          "Vision-based perception with a stereo depth camera"
+        ]
       },
       {
         "id": "car",
-        "title": "The car",
-        "body": "The full specs of the retrofit.",
+        "title": "The Reference",
+        "body": "The same 1/10-scale chassis, retrofitted for 3D. The 2D LiDAR is swapped for a stereo depth camera, with an IMU on board.",
         "image": {
           "src": "/media/going3d/soon-car.webp",
           "width": 960,
           "height": 540,
           "alt": "The RoboRacer off-road car from the front 3/4 on a red hump, its stereo camera and antennas on top, campus buildings behind"
-        }
+        },
+        "accent": "Car",
+        "bullets": [
+          "Same chassis as RoboRacer 2D racing"
+        ]
       }
     ]
   },
@@ -171,20 +181,7 @@
         "a": "Only ICRA 2027 for now. Future seasons will bring more and more 3D races, and 2D races will continue alongside them."
       }
     ],
-    "tagline": "Off the flat floor and onto terrain that rises and falls. Dates, rules and registration are on the way. Leave your email and you'll hear the moment they open.",
-    "notify": {
-      "label": "Your email",
-      "placeholder": "you@university.edu",
-      "button": "Notify me",
-      "note": "Opens your email app with a message to the RoboRacer team.",
-      "to": "contact@roboracer.ai",
-      "subject": "ICRA 2027: tell me when the rules and registration open",
-      "body": "Please email me when the ICRA 2027 RoboRacer rules and registration open.",
-      "endpoint": "https://formsubmit.co/ajax/contact@roboracer.ai",
-      "note_auto": "Only used to tell you when the ICRA 2027 rules and registration open.",
-      "success": "Thanks. We'll email you the moment the rules and registration open.",
-      "error": "That didn't go through. Try again, or write to contact@roboracer.ai."
-    },
+    "tagline": "Off the flat floor and onto terrain that rises and falls. Rules and registration are on the way, and the RoboRacer community hears it first on Slack.",
     "road": {
       "title": "Road to Seoul",
       "steps": [
@@ -194,30 +191,62 @@
           "done": true
         },
         {
-          "label": "Rules published",
-          "note": "To be announced",
-          "done": false
+          "label": "Reference platform released",
+          "note": "Simulator, stack and car",
+          "done": true
         },
         {
-          "label": "Registration opens",
+          "label": "Rules and registration",
           "note": "To be announced",
           "done": false
         },
         {
           "label": "Race day",
-          "note": "ICRA 2027 · dates to be announced",
+          "note": "ICRA 2027 · May 24–28, 2027",
           "done": false
         }
       ]
     },
-    "train": {
-      "title": "Train for 3D now",
-      "body": "Off-road tracks and a depth camera are live in the simulator.",
-      "href": "/sim/"
-    },
     "faq_cta": {
       "label": "Ask on Slack",
       "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw"
+    },
+    "dates": "May 24–28, 2027 · Coex",
+    "platform": {
+      "title": "New for 3D racing",
+      "tag": "Available now",
+      "items": [
+        {
+          "title": "The Reference Simulator",
+          "body": "Train on off-road 3D tracks with a live depth camera, before you touch the car.",
+          "link": {
+            "label": "Open the simulator",
+            "href": "/sim/"
+          }
+        },
+        {
+          "title": "The Reference Stack",
+          "body": "Perception, camera + IMU positioning and planning over 3D terrain.",
+          "link": {
+            "label": "View the stack",
+            "href": "#g3d-next"
+          }
+        },
+        {
+          "title": "The Reference Car",
+          "body": "The same 1/10 chassis with a stereo depth camera and IMU. Parts list and build guide.",
+          "link": {
+            "label": "Build the car",
+            "href": "/build"
+          }
+        }
+      ]
+    },
+    "faq_band": {
+      "title": "Questions about the format and rules?",
+      "body": "Track, cars, qualifying and racing: the FAQ has the answers.",
+      "button": "Read the FAQ",
+      "href": "#g3d-faq"
     }
   }
 }
