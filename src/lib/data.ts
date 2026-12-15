@@ -1252,6 +1252,8 @@ export type Going3DFile = {
       accent: string;
       body: string;
       bullets: string[];
+      /** A link out at the foot of the card. */
+      link?: Going3DLink;
       image: Going3DImage & { alt: string };
       /** A muted loop in place of the still (the still is its poster and first frame). */
       video?: { webm: string; mp4: string };

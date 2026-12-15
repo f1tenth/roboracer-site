@@ -20,12 +20,6 @@ function pickSet(f: Frames): FrameSet {
   return sets.find((s) => s.width >= need * 0.9) ?? sets[sets.length - 1];
 }
 
-/** The camera angle of frame i relative to the face-on view, e.g. "−50°", "0°", "+24°". */
-function angleLabel(f: Frames, i: number): string {
-  const a = f.angle_start + i * f.degrees_per_frame;
-  return `${a > 0 ? "+" : a < 0 ? "−" : ""}${Math.abs(a)}°`;
-}
-
 /** Load order: a coarse pass over the whole turn first (every 8th frame), then
  * finer passes, so a nearby frame is ready wherever the reader scrolls to. */
 function coarseToFine(count: number, first: number): number[] {
@@ -92,7 +86,6 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const angleRef = useRef<HTMLSpanElement>(null);
   /** Decoded frames by index; null until that frame is ready to draw. */
   const readyRef = useRef<(HTMLImageElement | null)[]>([]);
   /** The frame the scroll position asks for, and the frame on the canvas. */
@@ -162,7 +155,6 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
         if (i === targetRef.current && drawnRef.current === i) return;
         targetRef.current = i;
         drawRef.current();
-        if (angleRef.current) angleRef.current.textContent = angleLabel(frames, i);
       };
       const turn = { f: frames.count - 1, ease: "none", onUpdate: show };
 
@@ -249,10 +241,7 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
           </div>
         </div>
         {!reduced && (
-          <p className="mx-auto mt-2 flex w-full max-w-page items-baseline justify-between px-6 font-mono text-small text-text-on-ink-muted">
-            <span ref={angleRef} aria-hidden="true">
-              {angleLabel(frames, 0)}
-            </span>
+          <p className="mx-auto mt-2 flex w-full max-w-page items-baseline justify-end px-6 font-mono text-small text-text-on-ink-muted">
             <span>{hint}</span>
           </p>
         )}

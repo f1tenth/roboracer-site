@@ -183,6 +183,14 @@ export default function Going3D() {
                     ))}
                   </ul>
                 )}
+                {item.link && (
+                  <a
+                    href={item.link.href}
+                    className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-rr-violet underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rr-violet"
+                  >
+                    {item.link.label} <span aria-hidden="true">→</span>
+                  </a>
+                )}
               </div>
             </li>
           ))}
