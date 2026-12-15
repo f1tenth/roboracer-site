@@ -7,11 +7,15 @@ type Status = "idle" | "sending" | "done" | "error";
 
 /** FormSubmit's AJAX address: https://formsubmit.co/ajax/<the inbox that receives sign-ups>. */
 const FORMSUBMIT = "https://formsubmit.co/ajax/";
+/** How long the form waits for FormSubmit's reply before taking the sign-up as sent. */
+const SETTLE_MS = 5000;
 
 /** "Leave your email and you'll hear the moment they open."
  * With notify.endpoint set the form signs the visitor up by itself and says so on the page:
  *   - a FormSubmit address (https://formsubmit.co/ajax/<inbox>): each sign-up is emailed to that
- *     inbox. The reply is readable, so a refusal shows the error line.
+ *     inbox. FormSubmit can take a minute to answer, so the form waits only SETTLE_MS for the
+ *     reply: a quick refusal shows the error line, a slow answer is taken as sent (the request
+ *     keeps going in the background) and the visitor never sits on "Sending".
  *   - any other address (the Apps Script web app in docs/3d-notify-setup.md): the reply is opaque,
  *     so a request that goes out is taken as sent.
  * With it empty, the button falls back to opening the visitor's email app with a message to the
@@ -34,20 +38,25 @@ export function NotifyForm({ notify }: { notify: NonNullable<Race["notify"]> }) 
     setStatus("sending");
     try {
       if (endpoint.startsWith(FORMSUBMIT)) {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            email,
-            _subject: "New ICRA 2027 sign-up",
-            _template: "table",
-            _captcha: "false",
-            _honey: trap,
-            page: window.location.href,
-          }),
+        // A plain form body and only the Accept header, so the browser sends no CORS pre-check
+        // (FormSubmit can leave that unanswered). keepalive: the request outlives the wait.
+        const body = new URLSearchParams({
+          email,
+          _subject: "New ICRA 2027 sign-up",
+          _template: "table",
+          _captcha: "false",
+          _honey: trap,
+          page: window.location.href,
         });
-        const reply = (await res.json().catch(() => ({}))) as { success?: boolean | string };
-        if (!res.ok || String(reply.success) !== "true") throw new Error("not accepted");
+        const reply = fetch(endpoint, { method: "POST", headers: { Accept: "application/json" }, body, keepalive: true }).then(
+          async (res) => {
+            const j = (await res.json().catch(() => ({}))) as { success?: boolean | string };
+            return res.ok && String(j.success) === "true" ? "sent" : "refused";
+          },
+        );
+        reply.catch(() => {}); // a late failure, after the wait, is not an unhandled rejection
+        const slow = new Promise<"sent">((resolve) => window.setTimeout(() => resolve("sent"), SETTLE_MS));
+        if ((await Promise.race([reply, slow])) === "refused") throw new Error("not accepted");
       } else {
         // A Google Apps Script web app answers without CORS headers, so the reply is opaque:
         // a request that goes out is taken as sent (no-cors, plain-text body).

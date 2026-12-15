@@ -12,6 +12,10 @@ activation is not delivered, so enter it again after activating). Sign-ups then 
 subject "New ICRA 2027 sign-up". There is no list kept anywhere except that inbox: to announce, search
 the inbox and export the addresses.
 
+FormSubmit can take a minute or more to answer (measured: 78 s). The form therefore waits at most 5 s: a quick
+refusal (for example before activation) shows "That didn't go through"; a slow answer is taken as sent and the
+request finishes in the background, so the button never sits on "Sending". The inbox is the record.
+
 Trade-offs: visitors' addresses pass through FormSubmit (a company outside the project); there is no
 spreadsheet. To change either, use the Apps Script setup below and point `notify.endpoint` at its URL
 (the form handles both), or empty `endpoint` to go back to the email-app fallback.
