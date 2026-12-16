@@ -49,7 +49,6 @@ kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05e
 .btn.primary:hover { background: var(--deep); }
 .btn.ghost { background: transparent; border-color: rgba(255,255,255,.28); color: #fff; }
 .btn.ghost:hover { border-color: #fff; }
-@media (max-width: 1020px) { .nav nav { display: none; } .nav .btn { margin-left: auto; } }
 
 /* hero */
 .hero { position: relative; overflow: hidden; background: var(--ink-950); color: #fff; min-height: min(88vh, 860px); display: flex; align-items: center; }
@@ -234,6 +233,22 @@ footer img { height: 20px; }
 .eyebrow::before { background: var(--track) !important; width: 22px !important; height: 3px !important; border-radius: 3px; }
 .setup > div::before, .mods a::before { background: var(--track); }
 .nav nav a.on { box-shadow: none; background: var(--track) left bottom / 100% 2px no-repeat; }
+/* the sections, under one Features menu */
+.drop { position: relative; }
+.drop summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 4px; font-size: 14px; color: var(--body); user-select: none; }
+.drop summary::-webkit-details-marker { display: none; }
+.drop summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s ease; }
+.drop[open] summary::after { transform: translateY(1px) rotate(225deg); }
+.drop summary:hover, .drop summary.on, .drop[open] summary { color: var(--strong); }
+.drop .menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 200px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 40px -20px rgba(11,12,20,.3); display: grid; }
+.nav nav .drop .menu a { padding: 9px 12px; border-radius: 7px; }
+.nav nav .drop .menu a:hover, .nav nav .drop .menu a.on { background: var(--paper-2); }
+/* back to the top */
+.to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--violet); color: #fff; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 8px 22px -10px rgba(11,12,20,.6); transition: opacity .2s ease, visibility .2s ease, background-color .2s ease; }
+.to-top:hover { background: var(--deep); }
+.to-top:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.to-top.away { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .to-top, .drop summary::after { transition: none; } }
 </style>
 </head>
 <body>
@@ -241,7 +256,19 @@ footer img { height: 20px; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/wordmark.svg" alt="RoboRacer" /><span>Sim docs</span></a>
     <nav aria-label="Sections">
-      <a href="#start">Start</a><a href="#maps">Maps</a><a href="#edit">Map editing</a><a href="#live">Live</a><a href="#race">Races</a><a href="#sensors">Sensors</a><a href="#viewer">Viewer</a><a href="#api">API</a><a href="#training">Training</a>
+      <details class="drop">
+        <summary>Features</summary>
+        <div class="menu">
+          <a href="#maps">Maps</a>
+          <a href="#edit">Map editing</a>
+          <a href="#live">Live</a>
+          <a href="#race">Races</a>
+          <a href="#sensors">Sensors</a>
+          <a href="#viewer">Viewer</a>
+          <a href="#api">API</a>
+          <a href="#training">Training</a>
+        </div>
+      </details>
     </nav>
     <a class="btn primary" href="#start">Get started</a>
   </div>
@@ -657,6 +684,8 @@ obs, state, reward, done, info = env.step(jax.random.key(<span class="s">1</span
   </div>
 </section>
 
+<a class="to-top" href="#top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
 <footer>
   <div class="wrap">
     <img src="/logos/logo-white-gradient.svg" alt="RoboRacer" />
@@ -684,9 +713,21 @@ document.querySelectorAll(".shot img").forEach((img) => {
 });
 box.addEventListener("click", () => box.classList.remove("open"));
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") box.classList.remove("open"); });
+// The Features menu closes on a choice, a click elsewhere, or Escape.
+const drop = document.querySelector(".drop");
+document.addEventListener("click", (e) => { if (!drop.contains(e.target) || e.target.closest("a")) drop.open = false; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && drop.open) { drop.open = false; drop.querySelector("summary").focus(); } });
+// The back-to-top arrow shows once the page has moved.
+const toTop = document.querySelector(".to-top");
+const showTop = () => toTop.classList.toggle("away", window.scrollY < 500);
+window.addEventListener("scroll", showTop, { passive: true });
+showTop();
 const links = [...document.querySelectorAll(".nav nav a")];
 const seen = new IntersectionObserver((entries) => {
-  for (const e of entries) if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+  for (const e of entries) if (e.isIntersecting) {
+    links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    drop.querySelector("summary").classList.toggle("on", links.some((a) => a.classList.contains("on")));
+  }
 }, { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("section.band[id]").forEach((s) => seen.observe(s));
 </script>
