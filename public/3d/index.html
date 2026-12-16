@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RoboRacer is going 3D</title>
+<link rel="icon" type="image/svg+xml" href="/logo-square.svg">
+<meta name="claude:search" content="A scroll-driven 3D landing page prototype for RoboRacer's first 3D autonomous race. As the visitor scrolls, a small autonomous race car drives along a colourful 3D track that starts flat and climbs into hills, and the track fills with colour behind it. Text chapters explain the new car, the race kit and the ICRA 2027 race. Similar to a scrollytelling product page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500&family=Noto+Sans+KR:wght@900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f5fb;--ink:#0e0f1a;--body:#3b3f55;--muted:#6a6f86;--line:#e2e0ec;--accent:#7c3aed;--grad:linear-gradient(100deg,#00C2CB 0%,#6E5BFF 55%,#F000F4 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--body);font:500 17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1.02}
+a{color:inherit}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:4px;font:700 15px Manrope,sans-serif;text-decoration:none}
+.btn.p{background:var(--accent);color:#fff}.btn.g{border:1.5px solid var(--ink);color:var(--ink);background:rgba(255,255,255,.6)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #00C2CB;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{transform:translateZ(0);will-change:transform;position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0}
+nav{transform:translateZ(0);will-change:transform;contain:layout paint;position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px;padding:0 clamp(16px,4vw,56px);background:rgba(246,245,251,.97);border-bottom:1px solid rgba(226,224,236,.8)}
+nav svg{width:150px;height:auto;display:block}
+nav .links{display:flex;align-items:center;gap:24px;font:600 14px Manrope,sans-serif;color:var(--ink)}
+nav .links a:not(.btn){text-decoration:none}
+nav .btn{min-height:40px;font-size:14px;padding:0 16px}
+@media(max-width:860px){nav .links a:not(.btn){display:none}}
+@media(max-width:760px){#hud{top:128px!important}}
+#load{position:fixed;inset:0;z-index:4;display:grid;place-items:center;font:600 15px Manrope,sans-serif;color:var(--muted);pointer-events:none;transition:opacity .6s}
+#load.done{opacity:0}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="load">Loading the track…</div>
+<style>
+.sub{transform:translateZ(0);will-change:transform;contain:layout paint;position:fixed;top:68px;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;height:48px;padding:0 clamp(16px,4vw,56px);background:rgba(246,245,251,.97);border-bottom:1px solid rgba(226,224,236,.8)}
+.sub .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.sub .tabs::-webkit-scrollbar{display:none}
+.sub .tabs a{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:4px;font:700 14px Manrope,sans-serif;color:var(--muted);text-decoration:none}
+.sub .tabs a.on{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(14,15,26,.08)}
+.sub .chip{flex:none;font:700 14px 'Space Grotesk',sans-serif;color:var(--ink);text-decoration:none}
+.sub .chip b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@media(max-width:760px){.sub .chip{display:none}}
+html{scroll-padding-top:124px}
+.quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:26px}
+.quick span{font:700 14px Manrope,sans-serif;color:var(--accent);margin-right:4px}
+.quick a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:4px;background:#fff;border:1px solid var(--line);font:700 15px Manrope,sans-serif;color:var(--ink);text-decoration:none}
+.quick a:hover{border-color:var(--accent)}
+.hint a{color:var(--accent);font-weight:700;text-decoration:none}
+</style>
+<div class="sub" role="navigation" aria-label="On this page">
+  <div class="tabs">
+    <a href="#top" data-s="top">Overview</a><a href="#car" data-s="car">The new car</a><a href="#kit" data-s="kit">Race kit</a><a href="#road" data-s="road">Road to Seoul</a><a href="#faq" data-s="faq">FAQ</a>
+  </div>
+  <a class="chip" href="#icra"><b>ICRA 2027</b> · Seoul · May 24–28</a>
+</div>
+<nav>
+  <a href="https://roboracer.ai/" aria-label="RoboRacer home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151 26" width="150" height="26" role="img" aria-label="RoboRacer" fill="none"><path d="M34.9272 0.00153762H31.2692V25.0617H34.9272V22.6154C36.6309 24.1361 38.8743 25.0617 41.3291 25.0617C44.8279 25.0617 47.8955 23.1997 49.5984 20.4196C48.8196 19.3556 48.0915 18.2393 47.3673 17.1291L47.179 16.84C46.5293 19.4578 44.1598 21.4022 41.3291 21.4022C38.0232 21.4022 35.3439 18.7075 35.3439 15.3901C35.3439 12.0726 38.0232 9.39334 41.3291 9.39334H41.3498V9.38334C44.7188 9.37643 46.8553 12.6523 49.0572 16.0282C51.9563 20.4719 54.9463 25.0548 61.149 25.0548V25.0579H61.1698C66.4869 25.0579 70.8145 20.7264 70.8145 15.3939C70.8145 10.0614 66.4869 5.72457 61.1698 5.72457C57.4057 5.72457 54.1375 7.87955 52.536 11.0178C52.9666 11.6498 53.3871 12.2956 53.8092 12.9429C54.2536 13.6233 54.701 14.3099 55.1577 14.9657C55.3783 11.8489 57.9823 9.38411 61.1698 9.38411C64.3573 9.38411 67.155 12.0788 67.155 15.3962C67.155 18.7136 64.4757 21.3914 61.1698 21.3914H61.149V21.3945C56.9152 21.3945 54.4804 17.6611 52.1193 14.0423C49.367 9.82234 46.6946 5.72688 41.3483 5.73687V5.72688H41.3275C38.8727 5.72688 36.6293 6.65099 34.9256 8.16862V0L34.9272 0.00153762Z" fill="url(#g)"/><path fill-rule="evenodd" clip-rule="evenodd" d="M113.305 25.6798C115.627 25.6798 117.954 24.8457 119.622 23.3734L117.404 20.4565C116.42 21.3845 114.87 22.0218 113.289 22.0218C110.102 22.0218 107.262 19.4825 107.262 15.9544C107.262 12.4555 110.086 9.88692 113.289 9.88692C114.854 9.88692 116.388 10.4935 117.341 11.4046L119.393 8.3516C117.74 6.99849 115.523 6.22738 113.289 6.22738C108.081 6.22738 103.604 10.4189 103.604 15.9544C103.604 21.5052 108.096 25.6814 113.304 25.6814L113.306 25.6798H113.305ZM3.658 22.9721V25.0633H0V14.9864H0.00999455C0.226799 9.85002 4.46603 5.72919 9.64474 5.72919C10.851 5.72919 12.0073 5.94984 13.0721 6.355C12.7715 6.60102 12.484 6.86088 12.208 7.13458C11.5191 7.82189 10.9148 8.59532 10.4136 9.43563C10.1621 9.40334 9.9046 9.38642 9.64474 9.38642C6.33885 9.38642 3.65954 12.0811 3.65954 15.3985V22.9713H3.658V22.9721ZM20.4727 25.0633C25.7898 25.0633 30.1159 20.7318 30.1159 15.3993C30.1159 10.0668 25.7882 5.72996 20.4727 5.72996C15.1571 5.72996 10.788 10.073 10.788 15.3993C10.788 20.7256 15.131 25.0633 20.4727 25.0633ZM20.4727 21.3945C17.1407 21.3945 14.4452 18.7152 14.4452 15.3993C14.4452 12.0826 17.1399 9.38719 20.4727 9.38719C23.8055 9.38719 26.4579 12.0819 26.4579 15.3993C26.4579 18.7167 23.7786 21.3945 20.4727 21.3945ZM141.584 22.9721V25.0633H137.926V14.9864H137.936C138.152 9.85002 142.392 5.72919 147.57 5.72919C148.777 5.72919 149.933 5.94984 150.998 6.355C150.697 6.60102 150.41 6.86088 150.134 7.13458C149.445 7.82189 148.84 8.59532 148.339 9.43563C148.088 9.40334 147.83 9.38642 147.57 9.38642C144.264 9.38642 141.585 12.0811 141.585 15.3985V22.9713H141.584V22.9721ZM75.8901 22.9721V25.0633H72.2321V14.9864H72.2421C72.4589 9.85002 76.6982 5.72919 81.8769 5.72919C83.0831 5.72919 84.2394 5.94984 85.3042 6.355C85.0036 6.60102 84.7161 6.86088 84.4401 7.13458C83.7512 7.82189 83.147 8.59532 82.6457 9.43563C82.3943 9.40334 82.1367 9.38642 81.8769 9.38642C78.571 9.38642 75.8917 12.0811 75.8917 15.3985V22.9713H75.8901V22.9721ZM102.332 14.9864H102.322C102.105 9.85002 97.8659 5.72919 92.6871 5.72919C87.5084 5.72919 83.0024 10.0722 83.0024 15.3985C83.0024 20.731 87.3454 25.0625 92.6871 25.0625C94.9459 25.0625 97.0271 24.2798 98.6723 22.9713V25.0625H102.33V14.9857H102.332V14.9864ZM92.6887 21.3953C89.3567 21.3953 86.6612 18.716 86.6612 15.4001C86.6612 12.0842 89.3559 9.38796 92.6887 9.38796C96.0215 9.38796 98.6739 12.0826 98.6739 15.4001C98.6739 18.7175 95.9946 21.3953 92.6887 21.3953ZM136.514 15.2286C136.514 10.5696 133.203 6.28965 127.968 6.28965C122.733 6.28965 118.759 10.389 118.759 15.9705C118.759 21.5521 122.858 25.6245 128.03 25.6245C130.337 25.6245 133.233 24.775 135.223 22.5985L132.752 20.1467C131.296 21.5206 129.502 22.0488 128.109 22.0488C125.362 22.0488 123.103 20.1782 122.481 17.442H136.09V17.4267L136.147 17.442C136.375 16.8047 136.515 16.1097 136.515 15.2294L136.513 15.2279L136.514 15.2286ZM127.985 9.85386C130.871 9.85386 132.581 11.932 132.95 14.559H122.436C122.979 11.7659 125.213 9.85386 127.986 9.85386H127.985Z" fill="#0b0c13"/><defs><linearGradient id="g" x1="33.8023" y1="22.6248" x2="67.0782" y2="1.49995" gradientUnits="userSpaceOnUse"><stop stop-color="#00D1DA"/><stop offset="1" stop-color="#FC00FF"/></linearGradient></defs></svg></a>
+  <div class="links">
+    <a href="https://roboracer.ai/about">About</a><a href="https://roboracer.ai/build">Build</a><a href="https://roboracer.ai/learn">Learn</a><a href="https://roboracer.ai/race">Race</a><a href="https://roboracer.ai/rules">Rules</a><a href="https://roboracer.ai/research">Research</a><a href="https://roboracer.ai/news">News</a><a href="https://autodrive-ecosystem.github.io/">Simulator</a>
+    <a class="btn p" href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Join the Slack</a>
+  </div>
+</nav>
+
+<style>
+main{position:relative;z-index:2}
+.ch{min-height:85vh;display:flex;align-items:center;padding:40px clamp(16px,5vw,72px)}
+.ch:first-child{min-height:100vh;align-items:flex-start;padding-top:calc(116px + 7vh)}
+.ch:last-child{min-height:110vh}
+.panel{max-width:470px;padding:30px 32px;border-radius:6px;background:rgba(250,249,253,.95);box-shadow:0 20px 50px rgba(40,30,90,.08)}
+.panel h2{font-size:clamp(34px,4.4vw,52px)}
+.panel p{margin:14px 0 0}
+.kicker{display:block;margin-bottom:12px;font:700 14px Manrope,sans-serif;color:var(--accent)}
+.hero h1{font-size:clamp(52px,7.4vw,104px);line-height:.94;letter-spacing:-.05em}
+.hero .panel{max-width:640px;background:transparent;box-shadow:none;padding:0}
+.facts{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:22px;font:700 clamp(18px,2vw,24px) 'Space Grotesk',sans-serif;color:var(--ink)}
+.facts span+span::before{content:"·";margin:0 12px;color:var(--muted)}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:600 14px Manrope,sans-serif;color:var(--muted)}
+.hint i{width:22px;height:34px;border:2px solid var(--muted);border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--muted);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.list{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.list b{font:700 19px 'Space Grotesk',sans-serif;color:var(--ink)}
+.list span{font-size:15px;color:var(--muted);text-align:right}
+.list a{font:700 15px Manrope,sans-serif;color:var(--accent);text-decoration:none;white-space:nowrap}
+.seoul h2{font-size:clamp(56px,7vw,96px);letter-spacing:-.05em}
+.seoul .kr{display:block;font:900 clamp(60px,8vw,112px)/1 'Noto Sans KR',sans-serif;letter-spacing:-.04em;margin-top:6px}
+.right{justify-content:flex-end}
+@media(max-width:760px){.ch{align-items:flex-end;padding-bottom:10vh}.right{justify-content:flex-start}.panel{padding:22px}}
+</style>
+<main id="story">
+  <section class="ch hero" data-k="0" id="top">
+    <div class="panel">
+      <span class="kicker">The first 3D autonomous race</span>
+      <h1>RoboRacer is going <span class="grad">3D</span></h1>
+      <div class="facts"><span>ICRA 2027</span><span>Seoul</span><span>May 24–28, 2027</span></div>
+      <div class="btns"><a class="btn p" href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Join the Slack</a><a class="btn g" href="#kit">Get the race kit</a></div>
+      <div class="quick" aria-label="Available now">
+        <span>Available now</span>
+        <a href="https://roboracer.ai/sim/">Simulator →</a><a href="https://roboracer.ai/3d#g3d-next">Stack →</a><a href="https://roboracer.ai/build">Car →</a>
+      </div>
+      <div class="hint"><i></i>Scroll to drive the track, or <a href="#kit">skip to the race kit ↓</a></div>
+    </div>
+  </section>
+
+  <section class="ch" data-k="1">
+    <div class="panel">
+      <span class="kicker">Since 2016</span>
+      <h2>Every track was flat.</h2>
+      <p>For ten seasons, RoboRacer cars raced on flat floors. One plane, one height, z = 0 on every lap.</p>
+    </div>
+  </section>
+
+  <section class="ch" data-k="2">
+    <div class="panel">
+      <span class="kicker">The next tracks</span>
+      <h2>Now it <span class="grad">rises.</span></h2>
+      <p>Climbs, drops and banked turns. Off-road terrain where the car has to see and plan in three dimensions, not just steer on a floor.</p>
+    </div>
+  </section>
+
+  <section class="ch" data-k="3" id="car">
+    <div class="panel">
+      <span class="kicker">A first look</span>
+      <h2>The same car, with new eyes</h2>
+      <p>The same 1/10-scale chassis. The 2D LiDAR is swapped for a stereo depth camera: a small change to the hardware, a big one for the software.</p>
+      <ul class="list">
+        <li><b>Vision-based</b><span>Stereo depth camera</span></li>
+        <li><b>3D positioning</b><span>Camera + IMU</span></li>
+        <li><b>3D planning</b><span>Paths over terrain</span></li>
+        <li><b>1/10 scale</b><span>Same chassis as before</span></li>
+      </ul>
+    </div>
+  </section>
+
+
+  <section class="ch seoul" data-k="5" id="icra">
+    <div class="panel">
+      <span class="kicker">The first 3D race</span>
+      <h2>ICRA <span class="grad">2027</span></h2>
+      <span class="kr grad">서울</span>
+      <div class="facts"><span>May 24–28, 2027</span><span>Coex, Seoul</span></div>
+      <p>Rules and registration are on the way. The RoboRacer community hears it first on Slack.</p>
+      <div class="btns"><a class="btn p" href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Join the Slack ↗</a><a class="btn g" href="https://2027.ieee-icra.org/program/competitions/#RoboRacerAutonomous">ICRA 2027 site ↗</a></div>
+    </div>
+  </section>
+</main>
+
+<style>
+.after{position:relative;z-index:2;background:var(--bg);padding:120px clamp(16px,5vw,72px)}
+.after+.after{padding-top:0}
+.after h2{font-size:clamp(34px,4.4vw,52px);max-width:820px}
+.after .lead{margin:18px 0 0;max-width:640px;font-size:19px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:52px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card figure{position:relative;margin:0;aspect-ratio:16/10;background:#14152b}
+.card img,.card video{width:100%;height:100%;object-fit:cover;display:block}
+.vbtn{position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 14px;border:0;border-radius:4px;background:rgba(14,15,26,.8);color:#fff;font:700 13px Manrope,sans-serif;cursor:pointer}
+.vbtn:focus-visible{outline:3px solid #00C2CB;outline-offset:2px}
+.card figure span{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border-radius:4px;background:rgba(14,15,26,.8);color:#fff;font:700 13px Manrope,sans-serif}
+.card figure span::before{content:"";width:7px;height:7px;border-radius:50%;background:#00D1DA}
+.card .b{flex:1;display:flex;flex-direction:column;gap:12px;padding:26px 26px 28px}
+.card h3{font-size:clamp(24px,2.2vw,30px)}
+.card h3 em{font-style:normal}
+.card p{margin:0;font-size:16px}
+.card ul{margin:4px 0 0;padding:0;list-style:none}
+.card li{position:relative;padding-left:22px;font:700 15px/1.45 Manrope,sans-serif;color:var(--ink)}
+.card li::before{content:"";position:absolute;left:0;top:6px;width:9px;height:9px;border-radius:2px;background:var(--grad)}
+.card a{margin-top:auto;padding-top:8px;font:700 15px Manrope,sans-serif;color:var(--accent);text-decoration:none}
+.road{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:0 0 30px 44px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;border:2px solid #c9ccd8;background:#fff}
+.steps li::after{content:"";position:absolute;left:10px;top:27px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps li.done::before{background:#00C2CB;border-color:#00C2CB}
+.steps li.done::after{background:#00C2CB}
+.steps li.now::before{border:6px solid var(--accent)}
+.steps b{display:block;font:700 21px 'Space Grotesk',sans-serif;color:var(--ink)}
+.steps span{font-size:15px;color:var(--muted)}
+.steps li.now span{color:var(--accent);font-weight:700}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;margin-top:110px;padding-top:56px;border-top:1px solid var(--line)}
+.faq h2{font-size:clamp(30px,3.4vw,42px)}
+.faq .more{margin:18px 0 0;font-size:16px;color:var(--muted)}
+.faq a{color:var(--accent);font-weight:700;text-decoration:none}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:44px;padding:20px 0;cursor:pointer;list-style:none;font:700 20px/1.3 'Space Grotesk',sans-serif;color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#fff;border:1px solid var(--line);font:500 22px/1 Manrope,sans-serif;color:var(--accent);transition:transform .2s}
+.qa details[open] summary::after{transform:rotate(45deg)}
+.qa summary:focus-visible{outline:3px solid #00C2CB;outline-offset:3px}
+.qa p{margin:-6px 0 22px;max-width:640px;font-size:16px}
+@media(max-width:900px){.cards,.road,.faq{grid-template-columns:1fr}.faq{gap:24px}}
+</style>
+<section class="after" id="kit">
+  <span class="kicker">Available now</span>
+  <h2>Everything you need to race in 3D</h2>
+  <p class="lead">The reference platform for the first 3D race at ICRA 2027: the simulator to train in, the software stack to start from, and the car to race. All three are available today.</p>
+  <div class="cards">
+    <article class="card"><figure><img src="img/sim.jpg" alt="The new RoboRacer car in the RoboRacer simulator" loading="lazy"><span>Available now</span></figure>
+      <div class="b"><h3>The Reference <em class="grad">Simulator</em></h3><p>Train before you touch the car. A 3D simulator of the 1/10-scale RoboRacer, with hilly terrain and the same sensors as the car.</p><ul><li>Off-road 3D tracks with a live depth camera</li></ul><a href="https://roboracer.ai/sim/">Open the simulator →</a></div></article>
+    <article class="card" id="g3d-next" style="scroll-margin-top:130px"><figure><video id="stackv" src="img/stack.mp4" poster="img/stack-poster.jpg" muted loop playsinline preload="metadata" aria-label="The reference stack mapping a track in 3D and planning the racing line"></video><span>Available now</span><button class="vbtn" id="stackb" type="button" aria-pressed="false">Pause</button></figure>
+      <div class="b"><h3>The Reference <em class="grad">Stack</em></h3><p>Software built for a 3D world. It takes the car from camera images to steering on terrain that rises and falls.</p><ul><li>Vision-based perception with a stereo depth camera</li></ul><a href="https://roboracer.ai/3d#g3d-next">View the stack →</a></div></article>
+    <article class="card"><figure><img src="img/car.jpg" alt="The new RoboRacer car with its stereo depth camera, on a red ramp" loading="lazy"><span>Available now</span></figure>
+      <div class="b"><h3>The Reference <em class="grad">Car</em></h3><p>The same 1/10-scale chassis, retrofitted for 3D. The 2D LiDAR is swapped for a stereo depth camera, with an IMU on board.</p><ul><li>Same chassis as RoboRacer 2D racing</li></ul><a href="https://roboracer.ai/build">Build the car →</a></div></article>
+  </div>
+</section>
+<section class="after" id="road">
+  <div class="road">
+    <div>
+      <span class="kicker">Road to Seoul</span>
+      <h2>From today to race day</h2>
+      <p class="lead">Off the flat floor and onto terrain that rises and falls. Rules and registration are on the way, and the RoboRacer community hears it first on Slack.</p>
+      <div class="btns"><a class="btn p" href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Join the Slack ↗</a><a class="btn g" href="https://2027.ieee-icra.org/program/competitions/#RoboRacerAutonomous">See it on the ICRA 2027 site ↗</a></div>
+    </div>
+    <ol class="steps">
+      <li class="done"><b>Announced</b><span>ICRA 2027 · Seoul, Korea</span></li>
+      <li class="now"><b>Reference platform released</b><span>Simulator, stack and car · we are here</span></li>
+      <li><b>Rules and registration</b><span>To be announced</span></li>
+      <li><b>Race day</b><span>ICRA 2027 · May 24–28, 2027</span></li>
+    </ol>
+  </div>
+  <div class="faq" id="faq">
+    <div><span class="kicker">FAQ</span><h2>Questions about the format and rules</h2><p class="more">Something else? <a href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Ask the community on Slack ↗</a></p></div>
+    <div class="qa"><details><summary>What is the first 3D race?</summary><p>The 32nd RoboRacer Autonomous Racing Competition, held at ICRA 2027 at Coex in Seoul, Korea, May 24–28, 2027. For the first time the cars race on a non-planar, off-road track that climbs, drops and banks.</p></details><details><summary>What is the format?</summary><p>A qualifying time trial first, then head-to-head racing with several cars on the track at once.</p></details><details><summary>What car do I need?</summary><p>The Reference Car: the same 1/10-scale chassis as RoboRacer 2D racing, with the 2D LiDAR swapped for a stereo depth camera and an IMU. The parts list and build guide are on the <a href="https://roboracer.ai/build">Build page</a>.</p></details><details><summary>Can I use reinforcement learning?</summary><p>Yes. Classical control and reinforcement learning are both welcome.</p></details><details><summary>Can I start without a car?</summary><p>Yes. The Reference Simulator has the same sensors as the car and hilly off-road tracks, so you can train and test before you build. <a href="https://roboracer.ai/sim/">Open the simulator</a>.</p></details><details><summary>Where are the rules, and how do I register?</summary><p>Rules and registration are on the way. The RoboRacer community hears it first on <a href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Slack</a>.</p></details><details><summary>Is 2D racing going away?</summary><p>No. RoboRacer 2D racing continues; the 3D race is added alongside it.</p></details></div>
+  </div>
+</section>
+
+<style>
+#hud{transform:translateZ(0);will-change:transform,opacity;transition:opacity .3s;position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);z-index:3;display:flex;gap:22px;align-items:flex-end;padding:14px 18px;border-radius:6px;background:rgba(250,249,253,.95);font:500 13px Manrope,sans-serif;color:var(--muted)}
+#hud.off{opacity:0;pointer-events:none}
+#hud b{display:block;font:700 24px 'Space Grotesk',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#hud .bar{width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+#hud .bar i{display:block;height:100%;width:0;background:var(--grad)}
+@media(max-width:760px){#hud{top:80px;bottom:auto;right:12px;gap:14px;padding:10px 12px}#hud b{font-size:18px}#hud .bar{width:70px}}
+footer{position:relative;z-index:2;background:#0a0a12;color:#a8acc4;font-size:16px}
+footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:40px;padding:72px clamp(16px,5vw,72px) 64px;border-top:1px solid #1c1d2b}
+footer .brand p{margin:16px 0 0;color:#c9cce0}
+footer h4{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:500 15px 'JetBrains Mono',ui-monospace,monospace;color:#c9cce0}
+footer h4::before{content:"";width:5px;height:5px;background:#c9cce0}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+footer a{color:#c9cce0;text-decoration:none}footer a:hover{color:#fff}
+footer .slack{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1px solid #2c2e42;border-radius:4px;background:#161726;color:#fff;font-weight:600}
+footer .sp{display:inline-block;margin-top:14px;border-bottom:1px solid #c9cce0;padding-bottom:2px}
+footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px clamp(16px,5vw,72px);border-top:1px solid #1c1d2b;font-size:14px}
+@media(max-width:860px){footer .top{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){footer .top{grid-template-columns:1fr}}
+</style>
+<div id="hud" aria-live="off">
+  <div>Height<b id="hz">z = 0.00 m</b></div>
+  <div>Grade<b id="hg">0%</b></div>
+  <div>Lap<b id="hp">0%</b><div class="bar"><i id="hb"></i></div></div>
+</div>
+<footer>
+  <div class="top">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 151 26" width="190" height="33" role="img" aria-label="RoboRacer" fill="none"><path d="M34.9272 0.00153762H31.2692V25.0617H34.9272V22.6154C36.6309 24.1361 38.8743 25.0617 41.3291 25.0617C44.8279 25.0617 47.8955 23.1997 49.5984 20.4196C48.8196 19.3556 48.0915 18.2393 47.3673 17.1291L47.179 16.84C46.5293 19.4578 44.1598 21.4022 41.3291 21.4022C38.0232 21.4022 35.3439 18.7075 35.3439 15.3901C35.3439 12.0726 38.0232 9.39334 41.3291 9.39334H41.3498V9.38334C44.7188 9.37643 46.8553 12.6523 49.0572 16.0282C51.9563 20.4719 54.9463 25.0548 61.149 25.0548V25.0579H61.1698C66.4869 25.0579 70.8145 20.7264 70.8145 15.3939C70.8145 10.0614 66.4869 5.72457 61.1698 5.72457C57.4057 5.72457 54.1375 7.87955 52.536 11.0178C52.9666 11.6498 53.3871 12.2956 53.8092 12.9429C54.2536 13.6233 54.701 14.3099 55.1577 14.9657C55.3783 11.8489 57.9823 9.38411 61.1698 9.38411C64.3573 9.38411 67.155 12.0788 67.155 15.3962C67.155 18.7136 64.4757 21.3914 61.1698 21.3914H61.149V21.3945C56.9152 21.3945 54.4804 17.6611 52.1193 14.0423C49.367 9.82234 46.6946 5.72688 41.3483 5.73687V5.72688H41.3275C38.8727 5.72688 36.6293 6.65099 34.9256 8.16862V0L34.9272 0.00153762Z" fill="url(#g)"/><path fill-rule="evenodd" clip-rule="evenodd" d="M113.305 25.6798C115.627 25.6798 117.954 24.8457 119.622 23.3734L117.404 20.4565C116.42 21.3845 114.87 22.0218 113.289 22.0218C110.102 22.0218 107.262 19.4825 107.262 15.9544C107.262 12.4555 110.086 9.88692 113.289 9.88692C114.854 9.88692 116.388 10.4935 117.341 11.4046L119.393 8.3516C117.74 6.99849 115.523 6.22738 113.289 6.22738C108.081 6.22738 103.604 10.4189 103.604 15.9544C103.604 21.5052 108.096 25.6814 113.304 25.6814L113.306 25.6798H113.305ZM3.658 22.9721V25.0633H0V14.9864H0.00999455C0.226799 9.85002 4.46603 5.72919 9.64474 5.72919C10.851 5.72919 12.0073 5.94984 13.0721 6.355C12.7715 6.60102 12.484 6.86088 12.208 7.13458C11.5191 7.82189 10.9148 8.59532 10.4136 9.43563C10.1621 9.40334 9.9046 9.38642 9.64474 9.38642C6.33885 9.38642 3.65954 12.0811 3.65954 15.3985V22.9713H3.658V22.9721ZM20.4727 25.0633C25.7898 25.0633 30.1159 20.7318 30.1159 15.3993C30.1159 10.0668 25.7882 5.72996 20.4727 5.72996C15.1571 5.72996 10.788 10.073 10.788 15.3993C10.788 20.7256 15.131 25.0633 20.4727 25.0633ZM20.4727 21.3945C17.1407 21.3945 14.4452 18.7152 14.4452 15.3993C14.4452 12.0826 17.1399 9.38719 20.4727 9.38719C23.8055 9.38719 26.4579 12.0819 26.4579 15.3993C26.4579 18.7167 23.7786 21.3945 20.4727 21.3945ZM141.584 22.9721V25.0633H137.926V14.9864H137.936C138.152 9.85002 142.392 5.72919 147.57 5.72919C148.777 5.72919 149.933 5.94984 150.998 6.355C150.697 6.60102 150.41 6.86088 150.134 7.13458C149.445 7.82189 148.84 8.59532 148.339 9.43563C148.088 9.40334 147.83 9.38642 147.57 9.38642C144.264 9.38642 141.585 12.0811 141.585 15.3985V22.9713H141.584V22.9721ZM75.8901 22.9721V25.0633H72.2321V14.9864H72.2421C72.4589 9.85002 76.6982 5.72919 81.8769 5.72919C83.0831 5.72919 84.2394 5.94984 85.3042 6.355C85.0036 6.60102 84.7161 6.86088 84.4401 7.13458C83.7512 7.82189 83.147 8.59532 82.6457 9.43563C82.3943 9.40334 82.1367 9.38642 81.8769 9.38642C78.571 9.38642 75.8917 12.0811 75.8917 15.3985V22.9713H75.8901V22.9721ZM102.332 14.9864H102.322C102.105 9.85002 97.8659 5.72919 92.6871 5.72919C87.5084 5.72919 83.0024 10.0722 83.0024 15.3985C83.0024 20.731 87.3454 25.0625 92.6871 25.0625C94.9459 25.0625 97.0271 24.2798 98.6723 22.9713V25.0625H102.33V14.9857H102.332V14.9864ZM92.6887 21.3953C89.3567 21.3953 86.6612 18.716 86.6612 15.4001C86.6612 12.0842 89.3559 9.38796 92.6887 9.38796C96.0215 9.38796 98.6739 12.0826 98.6739 15.4001C98.6739 18.7175 95.9946 21.3953 92.6887 21.3953ZM136.514 15.2286C136.514 10.5696 133.203 6.28965 127.968 6.28965C122.733 6.28965 118.759 10.389 118.759 15.9705C118.759 21.5521 122.858 25.6245 128.03 25.6245C130.337 25.6245 133.233 24.775 135.223 22.5985L132.752 20.1467C131.296 21.5206 129.502 22.0488 128.109 22.0488C125.362 22.0488 123.103 20.1782 122.481 17.442H136.09V17.4267L136.147 17.442C136.375 16.8047 136.515 16.1097 136.515 15.2294L136.513 15.2279L136.514 15.2286ZM127.985 9.85386C130.871 9.85386 132.581 11.932 132.95 14.559H122.436C122.979 11.7659 125.213 9.85386 127.986 9.85386H127.985Z" fill="#ffffff"/><defs><linearGradient id="g" x1="33.8023" y1="22.6248" x2="67.0782" y2="1.49995" gradientUnits="userSpaceOnUse"><stop stop-color="#00D1DA"/><stop offset="1" stop-color="#FC00FF"/></linearGradient></defs></svg><p>Open-source autonomous racing since 2016.</p><p><a href="mailto:contact@roboracer.ai">contact@roboracer.ai</a></p></div>
+    <div><h4>Quick links</h4><ul><li><a href="https://roboracer.ai/about">About</a></li><li><a href="https://roboracer.ai/race">Race</a></li><li><a href="https://roboracer.ai/rules">Rules</a></li><li><a href="https://roboracer.ai/news">News</a></li><li><a href="https://roboracer.ai/research">Research</a></li></ul></div>
+    <div><h4>Resources</h4><ul><li><a href="https://roboracer.ai/learn">Learn</a></li><li><a href="https://roboracer.ai/build">Build</a></li><li><a href="https://autodrive-ecosystem.github.io/">Simulator</a></li><li><a href="https://roboracer-class.github.io/leaderboard/">Class leaderboard</a></li></ul></div>
+    <div><h4>Community</h4><a class="slack" href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="9.5" y="2" width="3.4" height="9" rx="1.7" fill="#36C5F0"/><rect x="2" y="11.1" width="9" height="3.4" rx="1.7" fill="#E01E5A" transform="translate(0 0)"/><rect x="11.1" y="13" width="3.4" height="9" rx="1.7" fill="#ECB22E"/><rect x="13" y="9.5" width="9" height="3.4" rx="1.7" fill="#2EB67D"/></svg>Join the Slack</a><p>Ask questions and get race news first.</p><a class="sp" href="mailto:contact@roboracer.ai?subject=RoboRacer%20sponsorship">Sponsor a race</a></div>
+  </div>
+  <div class="bot"><span>© 2026 RoboRacer Foundation. All rights reserved.</span><span>Creative Commons License</span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+const load=document.getElementById('load');
+const canvas=document.getElementById('gl');
+let ok=!!window.THREE;
+let renderer;
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false})}catch(e){ok=false}
+if(!ok){load.textContent='3D view unavailable in this browser.'}
+else{
+const T3=THREE, V=(x,y,z)=>new T3.Vector3(x,y,z);
+const BG=0xf6f5fb;
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(BG,1);
+const scene=new T3.Scene();
+scene.fog=new T3.Fog(BG,70,230);
+const cam=new T3.PerspectiveCamera(42,1,0.1,600);
+scene.add(new T3.HemisphereLight(0xffffff,0xd8d4ec,1.25));
+const sun=new T3.DirectionalLight(0xffffff,1.6);sun.position.set(30,60,20);scene.add(sun);
+
+/* ---------- track curve: flat first, then it rises ---------- */
+const pts=[[-6,0,-62],[-2,0,-47],[4,0,-32],[2,0,-18],[-6,0,-5],[-10,.8,8],[-4,3,20],[8,5.5,28],[18,5,39],[16,3,51],[6,5,61],[0,8.5,73],[6,10,87],[18,9,97],[26,12,109],[24,15,123],[16,16.5,135]];
+const curve=new T3.CatmullRomCurve3(pts.map(p=>V(p[0],p[1]*1.7,p[2])),false,'centripetal',0.5);
+const N=1600, W=1.35, up=V(0,1,0);
+const P=[],TG=[],SD=[],NR=[];
+for(let i=0;i<=N;i++){const u=i/N;P.push(curve.getPointAt(u));TG.push(curve.getTangentAt(u))}
+const rollRaw=[];
+for(let i=0;i<=N;i++){const a=TG[Math.max(0,i-4)],b=TG[Math.min(N,i+4)];const k=a.clone().cross(b).y;rollRaw.push(Math.max(-.45,Math.min(.45,-k*3.2)))}
+const roll=rollRaw.map((_,i)=>{let s=0,c=0;for(let j=-30;j<=30;j++){const q=i+j;if(q>=0&&q<=N){s+=rollRaw[q];c++}}return s/c});
+for(let i=0;i<=N;i++){
+  const t=TG[i];const s0=t.clone().cross(up).normalize();const n0=s0.clone().cross(t).normalize();
+  const r=roll[i];const s=s0.clone().multiplyScalar(Math.cos(r)).add(n0.clone().multiplyScalar(Math.sin(r))).normalize();
+  SD.push(s);NR.push(s.clone().cross(t).normalize());
+}
+
+/* ---------- track ribbon with a "snake" fill shader ---------- */
+const pos=[],aT=[],aS=[],idx=[];
+for(let i=0;i<=N;i++){for(const sd of[-1,1]){const v=P[i].clone().addScaledVector(SD[i],sd*W);pos.push(v.x,v.y,v.z);aT.push(i/N);aS.push(sd)}
+  if(i<N){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}}
+const tg=new T3.BufferGeometry();
+tg.setAttribute('position',new T3.Float32BufferAttribute(pos,3));
+tg.setAttribute('aT',new T3.Float32BufferAttribute(aT,1));
+tg.setAttribute('aS',new T3.Float32BufferAttribute(aS,1));
+tg.setIndex(idx);tg.computeVertexNormals();
+const gradGLSL=`vec3 grad(float t){vec3 c0=vec3(0.,.76,.80),c1=vec3(.25,.55,.95),c2=vec3(.43,.36,1.),c3=vec3(.94,0.,.96);
+ return t<.34?mix(c0,c1,t/.34):t<.67?mix(c1,c2,(t-.34)/.33):mix(c2,c3,(t-.67)/.33);}`;
+const uni={uProg:{value:0},uHead:{value:0},uSpd:{value:0}};
+const trackMat=new T3.ShaderMaterial({uniforms:uni,side:T3.DoubleSide,
+ vertexShader:`attribute float aT;attribute float aS;varying float vT;varying float vS;varying vec3 vN;
+  void main(){vT=aT;vS=aS;vN=normalize(normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uProg;uniform float uHead;uniform float uSpd;varying float vT;varying float vS;varying vec3 vN;${gradGLSL}
+  void main(){
+   float on=1.-smoothstep(uProg-.0015,uProg+.0015,vT);
+   vec3 pale=mix(vec3(.90,.89,.96),grad(vT),.16);
+   vec3 c=mix(pale,grad(vT),on);
+   float hatch=step(.9,fract(vT*260.));
+   c=mix(c,c*.9,hatch*.35*(1.-smoothstep(.0006,.0022,uSpd)));
+   float edge=smoothstep(.82,.97,abs(vS));
+   c=mix(c,vec3(1.),edge*.95);
+   float l=.74+.26*max(dot(normalize(vN),normalize(vec3(.3,1.,.2))),0.);
+   float d=uHead-vT;float g=d>0.?exp(-d*55.)*on:0.;
+   gl_FragColor=vec4(c*l+vec3(g*.22),1.);
+  }`});
+const trackMesh=new T3.Mesh(tg,trackMat);scene.add(trackMesh);
+
+/* ---------- height curtains and pillars: show z ≠ 0 ---------- */
+const cp=[],ca=[],ci=[],pl=[];
+let k=0;
+for(let i=0;i<=N;i+=2){const e=P[i].clone().addScaledVector(SD[i],-W);cp.push(e.x,e.y,e.z,e.x,0,e.z);ca.push(i/N,1,i/N,0);
+  if(i+2<=N){const a=k*2;ci.push(a,a+1,a+2,a+1,a+3,a+2)}k++;
+  if(i%48===0&&P[i].y>.3){for(const sd of[-1,1]){const q=P[i].clone().addScaledVector(SD[i],sd*W);pl.push(q.x,q.y,q.z,q.x,0,q.z)}}}
+const cg=new T3.BufferGeometry();cg.setAttribute('position',new T3.Float32BufferAttribute(cp,3));
+const caa=[];for(let i=0;i<ca.length;i+=2){caa.push(ca[i],ca[i+1])}
+cg.setAttribute('aTH',new T3.Float32BufferAttribute(caa,2));cg.setIndex(ci);
+const curtain=new T3.Mesh(cg,new T3.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:false,side:T3.DoubleSide,
+ vertexShader:`attribute vec2 aTH;varying vec2 v;void main(){v=aTH;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform float uProg;varying vec2 v;${gradGLSL}void main(){float on=1.-smoothstep(uProg-.002,uProg+.002,v.x);
+  vec3 c=mix(vec3(.80,.78,.90),grad(v.x),on);gl_FragColor=vec4(c,(.03+.11*v.y)*(.45+.55*on));}`}));
+scene.add(curtain);
+const plg=new T3.BufferGeometry();plg.setAttribute('position',new T3.Float32BufferAttribute(pl,3));
+scene.add(new T3.LineSegments(plg,new T3.LineBasicMaterial({color:0xb9b2dc,transparent:true,opacity:.3})));
+
+/* ---------- ground ---------- */
+const grid=new T3.GridHelper(420,70,0xe4e1ef,0xecebf4);grid.position.y=-.01;scene.add(grid);
+
+/* ---------- the car (RoboRacer-like, 1/10 scale look) ---------- */
+const car=new T3.Group();
+const M=c=>new T3.MeshStandardMaterial({color:c,roughness:.55,metalness:.1});
+const black=M(0x16171f),white=M(0xf4f4f6),grey=M(0x8a8d99),cyan=new T3.MeshStandardMaterial({color:0x26d3db,emissive:0x0a8f96,roughness:.3});
+const box=(w,h,d,m,x,y,z)=>{const o=new T3.Mesh(new T3.BoxGeometry(w,h,d),m);o.position.set(x,y,z);car.add(o);return o};
+box(1.02,.12,2.05,black,0,.32,0);          // chassis
+box(.84,.08,.28,black,0,.30,1.12);         // front bumper
+box(.74,.30,1.05,white,0,.55,-.12);        // body
+box(.62,.16,.56,black,0,.78,-.28);         // compute box
+box(.80,.17,.17,black,0,.80,.52);          // stereo camera bar
+box(.2,.2,.2,white,0,.64,.44);             // camera mount
+for(const x of[-.22,.22]){const l=new T3.Mesh(new T3.CylinderGeometry(.06,.06,.03,20),cyan);l.rotation.x=Math.PI/2;l.position.set(x,.80,.615);car.add(l)}
+for(const x of[-.12,.14]){const a=new T3.Mesh(new T3.CylinderGeometry(.025,.03,.72,8),black);a.position.set(x,1.12,.05);a.rotation.z=x<0?.18:-.22;car.add(a)}
+const wheels=[];
+for(const [x,z] of[[-.6,.72],[.6,.72],[-.6,-.72],[.6,-.72]]){
+  const piv=new T3.Group();piv.position.set(x,.27,z);
+  const tyre=new T3.Mesh(new T3.CylinderGeometry(.27,.27,.24,26),black);tyre.rotation.z=Math.PI/2;piv.add(tyre);
+  const rim=new T3.Mesh(new T3.CylinderGeometry(.15,.15,.25,12),grey);rim.rotation.z=Math.PI/2;piv.add(rim);
+  car.add(piv);wheels.push(piv)}
+const sh=document.createElement('canvas');sh.width=sh.height=128;const sx=sh.getContext('2d');
+const rg=sx.createRadialGradient(64,64,4,64,64,62);rg.addColorStop(0,'rgba(30,20,70,.45)');rg.addColorStop(1,'rgba(30,20,70,0)');sx.fillStyle=rg;sx.fillRect(0,0,128,128);
+const shadow=new T3.Mesh(new T3.PlaneGeometry(2.1,3),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sh),transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;shadow.position.y=.03;car.add(shadow);
+car.scale.setScalar(1.15);
+scene.add(car);
+
+/* ---------- scroll → position along the track ---------- */
+const story=document.getElementById('story');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target=0,cur=0,vel=0,mid=0,midV=0,prevU=0,lastT=0,spd=0;
+const readScroll=()=>{const max=story.offsetHeight-innerHeight;target=Math.max(0,Math.min(1,scrollY/Math.max(1,max)))};
+addEventListener('scroll',readScroll,{passive:true});readScroll();
+const hudEl=document.getElementById('hud');let seen;const hud=()=>hudEl.classList.toggle('off',seen.size>0||scrollY<innerHeight*.45);addEventListener('scroll',()=>hud(),{passive:true});seen=new Set();const io=new IntersectionObserver(es=>{for(const e of es){e.isIntersecting?seen.add(e.target):seen.delete(e.target)}hud()});document.querySelectorAll('.after,footer').forEach(el=>io.observe(el));
+
+const box3=new T3.Box3().setFromPoints(P);const ctr=box3.getCenter(V(0,0,0));const size=box3.getSize(V(0,0,0)).length();
+const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const camPos=V(0,0,0),camLook=V(0,0,0);let first=true;
+const hz=document.getElementById('hz'),hg=document.getElementById('hg'),hp=document.getElementById('hp'),hb=document.getElementById('hb');
+
+// continuous pose: interpolate between samples, no snapping
+function frameAt(u){const x=Math.max(0,Math.min(N-1e-6,u*N)),i=Math.floor(x),t=x-i,j=Math.min(N,i+1);
+  const L=(A)=>A[i].clone().lerp(A[j],t);return{p:L(P),t:L(TG).normalize(),s:L(SD).normalize(),n:L(NR).normalize()}}
+// slow heading: the track direction averaged over a long stretch, flattened, so the camera never twitches
+function heading(u){const h=V(0,0,0);for(let k=-10;k<=10;k++){const q=Math.max(0,Math.min(N,Math.round((u+k*.006)*N)));h.add(TG[q])}h.y=0;return h.normalize()}
+
+let shift=0;
+let cCar=.6;
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?50:34;cam.updateProjectionMatrix();
+  const e=document.getElementById('car'),max=story.offsetHeight-h;if(e)cCar=Math.max(0,Math.min(1,(e.offsetTop+e.offsetHeight/2-h/2)/Math.max(1,max)))}
+addEventListener('resize',resize);resize();
+const qT=new T3.Quaternion(),mT=new T3.Matrix4();
+const smHead=V(0,0,1);let firstCar=true;
+const ray=new T3.Raycaster();let lift=0;
+
+const offSm=V(0,0,0),lookSm=V(0,0,0);
+function tick(){
+  const now=performance.now(),dt=Math.min(64,lastT?now-lastT:16.7);lastT=now;
+  // two springs in a row: the car's speed AND acceleration change smoothly, and top speed is capped softly
+  if(reduce){cur=mid=target;vel=midV=0}else{for(let k=dt;k>0;k-=8){const h=Math.min(8,k)/16.7;
+    midV+=(.02*(target-mid)-.28*midV)*h;mid+=midV*h;
+    vel+=(.012*(mid-cur)-.22*vel)*h;const cap=.0042;vel=cap*Math.tanh(vel/cap);cur+=vel*h}}
+  spd+=(Math.abs(vel)-spd)*.1;uni.uSpd.value=spd;
+  cur=Math.max(0,Math.min(1,cur));
+  const u=0.004+cur*0.99;
+  const f=frameAt(u);
+  // car: exact on the track, body orientation eased so bumps read as suspension, not jitter
+  const x=f.n.clone().cross(f.t).normalize();
+  mT.makeBasis(x,f.n,f.t);qT.setFromRotationMatrix(mT);
+  if(firstCar){car.quaternion.copy(qT);firstCar=false}else car.quaternion.slerp(qT,reduce?1:Math.min(1,.16*dt/16.7));
+  car.position.copy(f.p);
+  const ds=(u-prevU)*curve.getLength();prevU=u;
+  for(const w of wheels)w.rotation.x+=ds/.31;
+  uni.uProg.value=u;uni.uHead.value=u;
+
+  // camera: one calm drone shot. Fixed height, no roll, no sway; it only drifts with the track's overall direction.
+  smHead.lerp(heading(u),reduce?1:Math.min(1,.025*dt/16.7)).normalize();
+  const right=V(-smHead.z,0,smHead.x);
+  const close=ss(cCar-.10,cCar-.03,cur)*(1-ss(cCar+.06,cCar+.12,cur));          // "new eyes": glide to a front three-quarter view
+  const D=15-21.5*close, S=9-2.5*close, H=7.5-4.6*close;   // swings round the car's right side to its front
+  let want=f.p.clone().addScaledVector(smHead,-D).addScaledVector(right,S).add(V(0,H,0));
+  let look=f.p.clone().add(V(0,.9,0)).addScaledVector(smHead,2.5*(1-close));
+  const ov=1-ss(.0,.13,cur)+ss(.87,.985,cur);                 // wide shots at the start and the finish
+  const wide=innerWidth<760?1.1:.82;
+  const ovPos=ctr.clone().add(V(-.7*size*wide,.36*size*wide,-.42*size*wide));
+  want.lerp(ovPos,ov);look.lerp(ctr.clone().lerp(f.p,.3),ov);
+  // if another stretch of track would hide the car, rise smoothly above it
+  const from=f.p.clone().add(V(0,.9,0)),dir=want.clone().sub(from),dist=dir.length();
+  ray.set(from,dir.normalize());ray.far=dist;
+  const hit=ray.intersectObject(trackMesh).some(h=>h.distance>1.5);
+  lift=hit?Math.min(16,lift+.25*dt/16.7):lift*Math.pow(.985,dt/16.7);
+  want.y+=lift*(1-ov);
+  // the camera rides with the car: only its offset is smoothed, so the car never jitters inside the frame
+  const offW=want.clone().sub(f.p),lookW=look.clone().sub(f.p);
+  if(first){offSm.copy(offW);lookSm.copy(lookW);first=false}
+  offSm.lerp(offW,reduce?1:Math.min(1,.04*dt/16.7));lookSm.lerp(lookW,reduce?1:Math.min(1,.06*dt/16.7));
+  camPos.copy(f.p).add(offSm);camLook.copy(f.p).add(lookSm);
+  cam.up.set(0,1,0);cam.position.copy(camPos);cam.lookAt(camLook);
+  // the text always sits on the left, so the car always sits in the right third
+  const w=innerWidth,h=innerHeight;
+  if(w<760)cam.setViewOffset(w,h,0,h*.24,w,h);else cam.setViewOffset(w,h,-w*.2,0,w,h);
+
+  // HUD (heights shown at 1/10 track scale)
+  const z=Math.max(0,f.p.y*.1);hz.textContent='z = '+z.toFixed(2)+' m';
+  const gr=f.t.y/Math.hypot(f.t.x,f.t.z)*100;hg.textContent=(gr>0.5?'+':'')+(Math.abs(gr)<.5?0:gr).toFixed(0)+'%';
+  hp.textContent=Math.round(cur*100)+'%';hb.style.width=(cur*100)+'%';
+
+  renderer.render(scene,cam);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(()=>{load.classList.add('done');tick()});
+}
+}
+</script>
+<script>
+{
+const v=document.getElementById('stackv'),b=document.getElementById('stackb');
+if(v&&b){
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let user=false;
+  const set=()=>{b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-pressed',String(v.paused))};
+  b.addEventListener('click',()=>{user=true;v.paused?v.play().catch(()=>{}):v.pause();});
+  v.addEventListener('play',set);v.addEventListener('pause',set);
+  new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){if(!calm&&!user)v.play().catch(()=>{})}else if(!v.paused&&!user)v.pause()}},{threshold:.3}).observe(v);
+  set();
+}
+}
+</script>
+<script>
+{
+const tabs=[...document.querySelectorAll('.sub .tabs a')];
+const ids=tabs.map(a=>a.dataset.s);
+const els=ids.map(i=>document.getElementById(i));
+let last=-1,tops=[];const measureTops=()=>{tops=els.map(e=>e?e.getBoundingClientRect().top+scrollY:1e9);last=-1};addEventListener('resize',measureTops);addEventListener('load',measureTops);measureTops();
+function mark(){const y=scrollY+innerHeight*.35;let on=0;tops.forEach((t,i)=>{if(t<=y)on=i});if(on===last)return;last=on;tabs.forEach((a,i)=>a.classList.toggle('on',i===on))}
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;mark()})},{passive:true});mark();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;e.preventDefault();
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  scrollTo({top:a.getAttribute('href')==='#top'?0:t.getBoundingClientRect().top+scrollY-120,behavior:calm?'auto':'smooth'})});
+}
+</script>
+</body>
+</html>
