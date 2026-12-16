@@ -53,11 +53,12 @@ kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05e
 
 /* hero */
 .hero { position: relative; overflow: hidden; background: var(--ink-950); color: #fff; min-height: min(88vh, 860px); display: flex; align-items: center; }
-.hero-bg { position: absolute; inset: 0; }
-.hero-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .9; filter: saturate(1.1); }
-.hero-bg::after { content: ""; position: absolute; inset: 0; background:
-  radial-gradient(ellipse 70% 60% at 50% 45%, rgba(7,7,13,.35), rgba(7,7,13,.7) 75%),
-  linear-gradient(180deg, rgba(7,7,13,.45) 0%, rgba(7,7,13,.05) 40%, rgba(7,7,13,.92) 100%); }
+.hero .track { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 55% at 50% 40%, rgba(124,58,237,.16), transparent 70%); }
+.track-strip { display: none; }
+.track-toggle { position: absolute; z-index: 2; right: 16px; top: 14px; cursor: pointer; font: 500 11px/1 var(--mono); color: rgba(255,255,255,.6); background: rgba(7,7,13,.6); border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 7px 10px; }
+.track-toggle:hover { color: #fff; border-color: #fff; }
+@media (max-width: 1100px) { .track-strip { display: block; height: 170px; margin-top: 18px; } .hero .stats { margin-top: 18px; } }
 .hero .wrap { position: relative; width: 100%; text-align: center; padding-top: 96px; padding-bottom: 72px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .eyebrow::before { content: ""; width: 6px; height: 6px; background: currentColor; }
@@ -102,13 +103,12 @@ section.band.dark { background: var(--ink-900); color: rgba(255,255,255,.72); bo
 @media (max-width: 960px) { .feat, .feat.flip { grid-template-columns: 1fr; } .feat.flip > .media { order: 0; } }
 
 /* commands */
-.cmd { position: relative; display: flex; align-items: center; gap: 10px; margin: 10px 0; padding: 12px 14px 12px 34px; background: var(--ink-900); border: 1px solid var(--ink-800); border-radius: 8px; color: #e8e9f5; font: 13px/1.5 var(--mono); }
+.cmd { position: relative; display: flex; align-items: flex-start; gap: 10px; margin: 10px 0; padding: 12px 14px 12px 34px; background: var(--ink-900); border: 1px solid var(--ink-800); border-radius: 8px; color: #e8e9f5; font: 13px/1.5 var(--mono); }
 .dark .cmd { background: #05050a; border-color: rgba(255,255,255,.08); }
 .cmd::before { content: "$"; position: absolute; left: 14px; top: 12px; color: var(--cyan); }
-.cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-size: inherit; }
-.cmd code::-webkit-scrollbar { display: none; }
+.cmd code { flex: 1; min-width: 0; align-self: center; white-space: pre-wrap; overflow-wrap: anywhere; font-size: inherit; }
 .cmd .note { flex: none; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.45); }
-.cmd button { flex: none; cursor: pointer; font: 500 11px/1 var(--mono); color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 5px; padding: 6px 9px; }
+.cmd button { flex: none; margin-top: -2px; cursor: pointer; font: 500 11px/1 var(--mono); color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); border-radius: 5px; padding: 6px 9px; }
 .cmd button:hover { border-color: var(--cyan); color: var(--cyan); }
 
 /* media: every picture in a row has the same frame, so rows line up */
@@ -147,12 +147,17 @@ figcaption b { color: var(--strong); font-weight: 600; letter-spacing: .08em; ma
 .points .num { font: 500 11px/1 var(--mono); color: rgba(255,255,255,.4); }
 .points h4 { font: 600 16px/1.3 var(--sans); margin: 8px 0 4px; }
 .points p { margin: 0; font-size: 14.5px; }
-.setup { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
-.setup > div { background: var(--ink-850); border: 1px solid var(--line-dark); border-radius: 12px; padding: 22px; position: relative; overflow: hidden; }
+.setup { display: grid; gap: 16px; margin-top: 56px; }
+.setup > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 16px clamp(24px, 4vw, 64px); align-items: start; background: var(--ink-850); border: 1px solid var(--line-dark); border-radius: 12px; padding: 24px; position: relative; overflow: hidden; }
 .setup > div::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--grad); }
 .setup h4 { margin: 0 0 6px; font: 600 17px/1.3 var(--display); }
 .setup p { font-size: 14px; margin: 0 0 4px; }
-@media (max-width: 960px) { .intro-grid, .setup { grid-template-columns: 1fr; } }
+.setup .how > :first-child { margin-top: 0; }
+.setup .how > :last-child { margin-bottom: 0; }
+.setup p.os { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.45); margin: 14px 0 0; }
+.setup p.os:first-child { margin-bottom: 8px; }
+@media (max-width: 860px) { .setup > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .intro-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* tables */
 table.spec { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
@@ -168,7 +173,7 @@ table.spec td:first-child { color: var(--strong); font-weight: 600; white-space:
 .scroll-x { overflow-x: auto; }
 
 /* code */
-pre.code { margin: 0; padding: 22px 24px; background: var(--ink-900); border-radius: 12px; color: #e7e8f4; font: 13px/1.7 var(--mono); overflow-x: auto; border: 1px solid var(--ink-800); }
+pre.code { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 22px 24px; background: var(--ink-900); border-radius: 12px; color: #e7e8f4; font: 13px/1.7 var(--mono); overflow-x: auto; border: 1px solid var(--ink-800); }
 pre.code .k { color: #c792ea; } pre.code .s { color: #7fdbca; } pre.code .c { color: #6b7194; }
 
 /* module index cards */
@@ -196,6 +201,18 @@ footer img { height: 20px; }
 .lightbox.open { display: grid; }
 .lightbox img { max-width: min(1500px, 96vw); max-height: 84vh; border-radius: 10px; }
 .lightbox p { color: rgba(255,255,255,.75); font: 500 12px/1.5 var(--mono); text-align: center; margin: 14px 0 0; }
+/* every column may shrink to the screen; headings wrap evenly and share the page's two columns */
+.head > *, .feat > *, .media > *, .intro-grid > *, .setup > div > * { min-width: 0; }
+.head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(28px, 4vw, 64px); }
+.head h2 { text-wrap: balance; }
+.head .sub { justify-self: start; }
+@media (max-width: 960px) { .head, .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .media.g2 { grid-template-columns: minmax(0, 1fr); } p code, li code, td code { overflow-wrap: anywhere; } }
+@media (min-width: 1101px) { .hero .stats { margin-top: 134px; } }
+.btn { white-space: nowrap; }
+@media (max-width: 480px) { .brand span { display: none; } }
+@media (min-width: 961px) { .intro-grid { align-items: stretch; } .intro-grid figure { display: flex; } .intro-grid .carshot { width: 100%; aspect-ratio: auto; } .intro-grid .carshot img { position: absolute; inset: 0; } .points li:last-child { padding-bottom: 0; } }
+.feat .cmd + table.spec { margin-top: 22px; }
 </style>
 </head>
 <body>
@@ -210,12 +227,14 @@ footer img { height: 20px; }
 </header>
 
 <section class="hero" id="top">
-  <div class="hero-bg"><img src="assets/img/hero_race.webp" alt="" /></div>
+  <canvas class="track" aria-hidden="true"></canvas>
+  <button type="button" class="track-toggle" aria-label="Pause the track animation">❚❚ Pause</button>
   <div class="wrap">
     <span class="eyebrow">RoboRacer · 3-D simulator</span>
     <h1><span class="grad">Autonomous Racing,</span><br />simulated in 3D</h1>
     <p class="lead">A MuJoCo-based racing sim for the 1/10-scale RoboRacer car. Drive it, race a full grid of cars, import your own scans and splats, edit the map, and train policies on accurate physics, all visualized live in the browser.</p>
     <div class="ctas"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="#modules">Explore features ↓</a></div>
+    <div class="track-strip" aria-hidden="true"></div>
     <div class="stats">
       <div><b>8+</b><span>Maps</span></div>
       <div><b>500 Hz</b><span>MuJoCo / MJX physics</span></div>
@@ -249,26 +268,38 @@ footer img { height: 20px; }
     </div>
     <div class="setup">
       <div>
-        <h4>1 · Install uv (once)</h4>
-        <p>macOS and Linux:</p>
-        <div class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button>copy</button></div>
-        <p>Windows PowerShell:</p>
-        <div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button>copy</button></div>
+        <div class="what">
+          <h4>1 · Install uv (once)</h4>
+        </div>
+        <div class="how">
+          <p class="os">macOS and Linux</p>
+          <div class="cmd"><code>curl -LsSf https://astral.sh/uv/install.sh | sh</code><button>copy</button></div>
+          <p class="os">Windows PowerShell</p>
+          <div class="cmd"><code>powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"</code><button>copy</button></div>
+        </div>
       </div>
       <div>
-        <h4>2 · Clone and install</h4>
-        <p>Python 3.13 is fetched automatically. CPU is enough; a GPU is only for GPU training and MJX-Warp vision.</p>
-        <p>macOS and Linux:</p>
-        <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git &amp;&amp; cd roboracer_sim &amp;&amp; uv sync</code><button>copy</button></div>
-        <p>Windows PowerShell:</p>
-        <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git; cd roboracer_sim; uv sync</code><button>copy</button></div>
-        <p>Run every command from inside the <code>roboracer_sim</code> folder. No extra flags or environment variables.</p>
+        <div class="what">
+          <h4>2 · Clone and install</h4>
+          <p>Python 3.13 is fetched automatically. CPU is enough; a GPU is only for GPU training and MJX-Warp vision.</p>
+          <p>Run every command from inside the <code>roboracer_sim</code> folder. No extra flags or environment variables.</p>
+        </div>
+        <div class="how">
+          <p class="os">macOS and Linux</p>
+          <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git &amp;&amp; cd roboracer_sim &amp;&amp; uv sync</code><button>copy</button></div>
+          <p class="os">Windows PowerShell</p>
+          <div class="cmd"><code>git clone -b v0.1 https://github.com/f1tenth/roboracer_sim.git; cd roboracer_sim; uv sync</code><button>copy</button></div>
+        </div>
       </div>
       <div>
-        <h4>3 · Drive</h4>
-        <p>The first launch compiles the physics (30–40 s) and caches it; later ones start in about 15 s.</p>
-        <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway</code><button>copy</button></div>
-        <p>Live page <code>:8766</code> · replay viewer <code>:8765</code></p>
+        <div class="what">
+          <h4>3 · Drive</h4>
+          <p>The first launch compiles the physics (30–40 s) and caches it; later ones start in about 15 s.</p>
+          <p>Live page <code>:8766</code> · replay viewer <code>:8765</code></p>
+        </div>
+        <div class="how">
+          <div class="cmd"><code>uv run roboracer-teleop --track bristol_motor_speedway</code><button>copy</button></div>
+        </div>
       </div>
     </div>
     <div class="quick">
@@ -289,14 +320,6 @@ footer img { height: 20px; }
         </tbody>
       </table>
       </div>
-      <h3 style="margin-top:40px">On a new machine</h3>
-      <ul class="more" style="max-width:860px">
-        <li><b>In the repo, works right away:</b> <code>bristol_motor_speedway</code>, <code>red_bull_ring</code>, <code>spa_francorchamps</code> and the test tracks.</li>
-        <li><b>Not in the repo:</b> maps you imported, racing lines you saved and props you placed (cones, the gantry) stay on the computer that made them, in <code>~/.local/share/roboracer_sim/</code> (<code>tracks</code>, <code>paths</code>, <code>props</code>). A fresh Bristol has no cones.</li>
-        <li><b>To bring them over:</b> re-import the scan with <code>uv run roboracer-add-map</code>, or use <b>Export Map</b> in the viewer and <b>+ Add Custom Map</b> on the other machine, or copy the <code>~/.local/share/roboracer_sim/</code> folder.</li>
-        <li><b>Already on v0.1?</b> Update it from inside the folder: <code>git pull</code>, then <code>uv sync</code>.</li>
-        <li><b>Older checkout?</b> Switch it to v0.1: <code>git fetch origin --prune &amp;&amp; git checkout -b v0.1 origin/v0.1 &amp;&amp; uv sync</code> (in Windows PowerShell, use <code>;</code> instead of <code>&amp;&amp;</code>).</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -425,7 +448,7 @@ footer img { height: 20px; }
       </div>
       <div class="media g2">
         <figure><div class="shot ui"><img src="assets/img/assets_tab.jpg" alt="Custom assets editor on Bristol" /></div><figcaption><b>EDITOR</b>Start gantry and cones on Bristol</figcaption></figure>
-        <figure><div class="shot contain"><img src="assets/img/assets_catalog.jpg" alt="All 20 props" /></div><figcaption><b>CATALOG</b>All 20 props</figcaption></figure>
+        <figure><div class="shot contain" style="background:#1a1b2d"><img src="assets/img/assets_catalog.jpg" alt="All 20 props" /></div><figcaption><b>CATALOG</b>All 20 props</figcaption></figure>
       </div>
     </div>
   </div>
@@ -604,7 +627,7 @@ obs, state, reward, done, info = env.step(jax.random.key(<span class="s">1</span
       <div><span class="eyebrow">08 · Training</span><h2>Train it, then race it</h2></div>
       <p class="sub">Train a driving policy with reinforcement learning on batched MJX worlds, or race the trained checkpoint that ships in <code>examples/pretrained/</code>. Evaluation runs are saved as replays.</p>
     </div>
-    <div style="max-width: 980px">
+    <div>
       <div class="cmd"><code>uv run python -m roboracer_sim.training.ppo --track flat_debug --num-envs 4 --rollout-steps 32 --updates 2</code><span class="note">train</span><button>copy</button></div>
       <div class="cmd"><code>uv run python examples/race.py --track repaired_terrain --agent ppo:checkpoint=examples/pretrained/ppo_repaired_terrain_v1_1_1_laptime_seed7</code><span class="note">race it</span><button>copy</button></div>
     </div>
@@ -644,5 +667,6 @@ const seen = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("section.band[id]").forEach((s) => seen.observe(s));
 </script>
+<script src="assets/hero-track.js" defer></script>
 </body>
 </html>
