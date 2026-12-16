@@ -1,0 +1,56 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-15T01:41:22.520Z",
+  "post": {
+    "slug": "final-race-reflections-consistency-over-raw-speed",
+    "label": "Guest post",
+    "title": "Final Race Reflections: Consistency over Raw Speed",
+    "date": "2026-12-14",
+    "date_display": "Dec 14, 2026",
+    "author": {
+      "name": "Amna Hayat, Srujan Kulkarni, Yingqi Yuan, Gaoxiang Zhao",
+      "url": null,
+      "role": "Team members",
+      "affiliation": "Team 6"
+    },
+    "cover": {
+      "src": "/media/news/news-final-race-reflections-consistency-over-raw-speed-cover.webp",
+      "width": 793,
+      "height": 793,
+      "alt": "A group of race cars",
+      "caption": "The race"
+    },
+    "body": "posts/final-race-reflections-consistency-over-raw-speed.md",
+    "credit": null,
+    "media": {
+      "/media/news/news-final-race-reflections-consistency-over-raw-speed-1.webp": {
+        "kind": "image",
+        "width": 1600,
+        "height": 913,
+        "wrap": "right",
+        "span": 0.45
+      }
+    }
+  },
+  "excerpt": "For the final race, our approach was built on a Frenet-frame planner combined with model predictive control (MPC). On top of that we added obstacle avoidance with path selection, and opponent...",
+  "files": [
+    {
+      "name": "news-final-race-reflections-consistency-over-raw-speed-cover.webp",
+      "bytes": 53952,
+      "width": 793,
+      "height": 793,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-final-race-reflections-consistency-over-raw-speed-1.webp",
+      "bytes": 35136,
+      "width": 1600,
+      "height": 913,
+      "type": "image/webp"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-15T01:41:22.520Z"
+  }
+}
