@@ -1,0 +1,66 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-16T19:02:13.515Z",
+  "post": {
+    "slug": "ese-6150-race-3-learning-through-challenges",
+    "label": "Guest post",
+    "title": "ESE 6150 Race 3: Learning through challenges",
+    "date": "2026-12-16",
+    "date_display": "Dec 16, 2026",
+    "author": {
+      "name": "Andrea González Varela",
+      "url": null,
+      "role": "Undergraduate student",
+      "affiliation": "Team 13 (University of Pennsylvania)"
+    },
+    "cover": {
+      "src": "/media/news/news-ese-6150-race-3-learning-through-challenges-cover.webp",
+      "width": 987,
+      "height": 703,
+      "alt": "Final race start",
+      "caption": null
+    },
+    "body": "posts/ese-6150-race-3-learning-through-challenges.md",
+    "facts": [
+      {
+        "label": "Code",
+        "value": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-13",
+        "href": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-13"
+      }
+    ],
+    "credit": null,
+    "media": {
+      "youtube:R610cojzNO8": {
+        "kind": "youtube",
+        "video_id": "R610cojzNO8",
+        "url": "https://www.youtube.com/watch?v=R610cojzNO8",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/R610cojzNO8/hqdefault.jpg"
+      },
+      "youtube:mse1wtaFfPk": {
+        "kind": "youtube",
+        "video_id": "mse1wtaFfPk",
+        "url": "https://www.youtube.com/shorts/mse1wtaFfPk",
+        "width": 1080,
+        "height": 1920,
+        "poster": "https://i.ytimg.com/vi/mse1wtaFfPk/oardefault.jpg",
+        "size": "narrow"
+      }
+    }
+  },
+  "excerpt": "For our 3rd and final race in ESE 6150: Roboracer, we were tasked to race against other cars simultaneously. This added a layer of complexity to our controller implementation where we had to be...",
+  "files": [
+    {
+      "name": "news-ese-6150-race-3-learning-through-challenges-cover.webp",
+      "bytes": 29772,
+      "width": 987,
+      "height": 703,
+      "type": "image/webp"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-16T19:02:13.515Z"
+  }
+}
