@@ -5,25 +5,27 @@ import { drawCar, type CarPose, type V3 } from "../src/components/going3d/rcCar"
 type Pt = [number, number];
 type Box = { left: number; right: number; top: number; bottom: number };
 
-// The wide shape, drawn on a 1447 x 610 sketch: x across the hero, y from 54 (top of the words) through
-// 400 (under the buttons) to 575 (the track's lowest point). It starts beside the paragraph, swings out
-// to the left, runs under the buttons and climbs the right side.
+// The wide shape, as control points on a 1447 x 610 sketch: x across the hero, y from 54 (top of the
+// words) through 400 (under the buttons) to 575 (the track's lowest run). Cars drive it in this order: in
+// from the right edge, down and along under the buttons, then up the left side into the distance. A B-spline
+// runs near the points rather than through them, so the curve stays smooth everywhere.
 const WIDE: Pt[] = [
-  [432, 196], [352, 232], [254, 274], [198, 326], [190, 392], [228, 452], [318, 502], [448, 552], [600, 574],
-  [752, 556], [890, 516], [1000, 468], [1108, 424], [1222, 382], [1282, 326], [1252, 272], [1180, 244],
-  [1158, 208], [1222, 184], [1340, 196], [1500, 244],
+  [1760, 250], [1520, 262], [1340, 296], [1262, 370], [1224, 462], [1080, 532], [860, 566], [620, 576],
+  [390, 562], [206, 505], [112, 410], [128, 312], [228, 248], [318, 208], [350, 150], [352, 90],
 ];
 // Narrow screens: its own strip under the buttons, as fractions of the strip.
 const NARROW: Pt[] = [
-  [0.3, 0.1], [0.12, 0.24], [0.08, 0.52], [0.22, 0.76], [0.48, 0.82], [0.68, 0.62], [0.86, 0.56],
-  [0.9, 0.32], [0.78, 0.18], [0.88, 0.04], [1.12, 0.06],
+  [1.35, 0.1], [1.05, 0.16], [0.9, 0.3], [0.94, 0.58], [0.74, 0.82], [0.44, 0.86], [0.14, 0.76],
+  [0.06, 0.46], [0.2, 0.22], [0.42, 0.12], [0.46, 0],
 ];
 
-const PITCH = (42 * Math.PI) / 180;
-const FOCAL = 2200;
-const SAMPLES = 520;
-const CARS = [0.1, 0.43, 0.76]; // where each starts, as a share of the lap
-const SPEED = 5.2; // world units a second
+const PITCH = (33 * Math.PI) / 180;
+const FOCAL = 1250; // a fairly short lens: the near run is wide, the far ends taper
+const SAMPLES = 640;
+const CARS = [0.2, 0.47, 0.74]; // where each starts, as a share of the lap
+const SPEED = 5.5; // world units a second
+/** The edges' glow, as [extra width in px, opacity]: soft wide strokes under each edge. */
+const GLOW: [number, number][] = [[16, 0.025], [10, 0.045], [5, 0.075]];
 
 const stage = document.querySelector<HTMLElement>(".hero .stage");
 if (stage) {
@@ -32,7 +34,7 @@ if (stage) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const wide = window.matchMedia("(min-width: 1101px)");
 
-  let W = 0, H = 0, dpr = 1, unit = 1.8, size = 1.35;
+  let W = 0, H = 0, dpr = 1, unit = 2.4, size = 1.6;
   let D = 60;
   let cam: V3 = [0, 0, 0];
   let L: V3[] = [], R: V3[] = [], C: V3[] = [], len: number[] = [];
@@ -79,35 +81,35 @@ if (stage) {
       let sx = (x * W) / 1447;
       const sy = y <= 400 ? t.top + ((y - 54) / 346) * (t.bottom - t.top) : t.bottom + ((y - 400) / 175) * (low - t.bottom);
       // Beside the words, never on them.
-      if (y < 420) sx = x < 724 ? Math.min(sx, t.left - 34) : Math.max(sx, t.right + 70);
+      if (y < 420) sx = x < 724 ? Math.min(sx, t.left - 74) : Math.max(sx, t.right + 70);
       return [sx, sy];
     });
   };
 
   const build = () => {
-    unit = wide.matches ? 1.8 : 1.5;
-    size = wide.matches ? 1.85 : 1.3;
-    const roadPx = wide.matches ? 62 : 30;
+    unit = wide.matches ? 2.5 : 1.8;
+    size = wide.matches ? 2.05 : 1.4;
+    const roadPx = wide.matches ? 74 : 34; // the road's width at the middle of the hero
     D = (FOCAL * unit) / roadPx;
     cam = [0, D * Math.sin(PITCH), -D * Math.cos(PITCH)];
     const P = shape().map(([x, y]) => floorAt(x, y));
-    // A smooth curve through the points, then resampled evenly.
+    // A cubic B-spline (ends repeated), then resampled evenly.
+    const Q = [P[0], P[0], ...P, P[P.length - 1], P[P.length - 1]];
     const fine: V3[] = [];
-    for (let i = 0; i < P.length - 1; i++) {
-      const [a, b, c, d] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]];
+    for (let i = 0; i < Q.length - 3; i++) {
       for (let k = 0; k < 40; k++) {
         const t = k / 40, t2 = t * t, t3 = t2 * t;
-        const at = (j: 0 | 2) =>
-          0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3);
-        fine.push([at(0), 0, at(2)]);
+        const w = [(1 - t) ** 3 / 6, (3 * t3 - 6 * t2 + 4) / 6, (-3 * t3 + 3 * t2 + 3 * t + 1) / 6, t3 / 6];
+        fine.push([0, 1, 2].map((a) => w.reduce((v, wj, j) => v + wj * Q[i + j][a], 0)) as V3);
       }
     }
     const run = [0];
     for (let i = 1; i < fine.length; i++) run.push(run[i - 1] + Math.hypot(fine[i][0] - fine[i - 1][0], fine[i][2] - fine[i - 1][2]));
     const total = run[run.length - 1];
-    // Two sets of rollers: the hills that make it read as 3D.
+    // Rollers, long and smooth: three on the near run and two on the way up.
     const hill = (s: number) =>
-      [0.34, 0.405, 0.47, 0.66, 0.725].reduce((h, c, i) => h + (i < 3 ? 0.85 : 0.6) * Math.exp(-(((s - c * total) / (total * 0.019)) ** 2)), 0) * (wide.matches ? 1 : 0.6);
+      ([[0.34, 1.25, 0.026], [0.43, 1.25, 0.026], [0.52, 1.1, 0.026], [0.8, 0.45, 0.04]] as const).reduce(
+        (h, [c, tall, span]) => h + tall * Math.exp(-(((s - c * total) / (total * span)) ** 2)), 0) * (wide.matches ? 1 : 0.6);
     C = []; len = [];
     let j = 0;
     for (let i = 0; i <= SAMPLES; i++) {
@@ -127,13 +129,15 @@ if (stage) {
     });
   };
 
-  /** The track fades in at its start and out at its end. */
-  const shown = (i: number) => Math.max(0, Math.min(1, i / 36, (SAMPLES - i) / 16));
+  /** The road fades into the distance at its far (left) end. */
+  const shown = (i: number) => Math.max(0, Math.min(1, (SAMPLES - i) / 90));
 
   const paintTrack = () => {
     const g = under.getContext("2d")!;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
+    g.lineCap = "round";
+    g.lineJoin = "round";
     const quad = (q: V3[]) => {
       const s = q.map(project);
       if (s.some((v) => !v)) return false;
@@ -143,50 +147,71 @@ if (stage) {
       return true;
     };
     const order = Array.from({ length: SAMPLES }, (_, i) => i).sort((a, b) => project(C[b])!.d - project(C[a])!.d);
-    const down = (p: V3, y: number): V3 => [p[0], y, p[2]];
-    // All the sides first, so none shows through the surface in front of it on a hill: from each edge
-    // down to under the floor, giving the slab and its hills their depth.
+    // Curtains of cyan light from the edges to below the floor, fading downwards: all first, so none
+    // shows through the surface in front of it on a hill.
+    [0.17, 0.11, 0.06, 0.025].forEach((alpha, j) => {
+      const top = (p: V3): V3 => [p[0], p[1] - j * 0.28 * (1 + p[1]), p[2]];
+      const bottom = (p: V3): V3 => [p[0], p[1] - (j + 1) * 0.28 * (1 + p[1]), p[2]];
+      g.fillStyle = `rgba(0,209,218,${alpha})`;
+      for (const i of order) {
+        g.globalAlpha = shown(i);
+        for (const E of [L, R]) if (quad([top(E[i]), top(E[i + 1]), bottom(E[i + 1]), bottom(E[i])])) g.fill();
+      }
+    });
     for (const i of order) {
       g.globalAlpha = shown(i);
-      for (const E of [L, R]) {
-        if (quad([E[i], E[i + 1], down(E[i + 1], -0.55), down(E[i], -0.55)])) {
-          g.fillStyle = "rgba(0,150,170,.17)";
-          g.fill();
-        }
-      }
-    }
-    for (const i of order) {
-      const a = shown(i);
-      if (a <= 0) continue;
-      g.globalAlpha = a;
-      // the surface, lit on the slopes that face the light
       const slope = (C[i + 1][1] - C[i][1]) / (len[i + 1] - len[i]);
-      const lit = Math.max(0, Math.min(1, 0.5 - slope * 1.4 + C[i][1] * 0.1));
-      g.fillStyle = g.strokeStyle = `rgb(${Math.round(34 + 58 * lit)},${Math.round(24 + 36 * lit)},${Math.round(72 + 112 * lit)})`;
-      g.lineWidth = a < 1 ? 0 : 1;
+      const lit = Math.max(0, Math.min(1, 0.5 - slope * 1.3));
+      g.fillStyle = g.strokeStyle = `rgb(${Math.round(32 + 62 * lit)},${Math.round(20 + 44 * lit)},${Math.round(70 + 120 * lit)})`;
+      g.lineWidth = 1;
       if (quad([L[i], R[i], R[i + 1], L[i + 1]])) {
         g.fill();
-        if (a === 1) g.stroke();
+        if (shown(i) === 1) g.stroke();
       }
-      if (i % 9 === 0) {
+      if (i % 12 === 0) {
         const p = project(L[i]), q = project(R[i]);
         if (p && q) {
-          g.strokeStyle = "rgba(238,240,247,.12)";
+          g.strokeStyle = "rgba(238,240,247,.1)";
           g.beginPath(); g.moveTo(p.sx, p.sy); g.lineTo(q.sx, q.sy); g.stroke();
         }
       }
-      // the two edges: cyan to magenta to violet across the hero
-      for (const E of [L, R]) {
-        const p = project(E[i]), q = project(E[i + 1]);
-        if (!p || !q) continue;
-        const t = Math.max(0, Math.min(1, p.sx / W));
-        const mix = (from: number[], to: number[], u: number) => from.map((v, k) => Math.round(v + (to[k] - v) * u)).join(",");
-        g.strokeStyle = `rgb(${t < 0.57 ? mix([0, 209, 218], [251, 0, 255], t / 0.57) : mix([251, 0, 255], [139, 92, 246], (t - 0.57) / 0.43)})`;
-        g.lineWidth = wide.matches ? 2.2 : 1.4;
-        g.lineCap = "round";
-        g.beginPath(); g.moveTo(p.sx, p.sy); g.lineTo(q.sx, q.sy); g.stroke();
-      }
     }
+    g.globalAlpha = 1;
+    const colour = g.createLinearGradient(0, 0, W, 0);
+    colour.addColorStop(0, "#00d1da");
+    colour.addColorStop(0.57, "#fb00ff");
+    colour.addColorStop(1, "#8b5cf6");
+    // The edges as whole lines up to the fade, then in short runs of falling strength.
+    const line = (E: V3[], a: number, b: number) => {
+      g.beginPath();
+      for (let i = a; i <= b; i++) {
+        const p = project(E[i])!;
+        if (i === a) g.moveTo(p.sx, p.sy);
+        else g.lineTo(p.sx, p.sy);
+      }
+      g.stroke();
+    };
+    const edges = (strength: number) => {
+      for (const E of [L, R]) {
+        g.globalAlpha = strength;
+        line(E, 0, SAMPLES - 90);
+        for (let a = SAMPLES - 90; a < SAMPLES; a += 6) {
+          g.globalAlpha = strength * shown(a + 3);
+          line(E, a, a + 6);
+        }
+      }
+    };
+    const thick = wide.matches ? 2.4 : 1.5;
+    g.lineCap = "butt";
+    g.strokeStyle = "#fb00ff";
+    for (const [extra, alpha] of GLOW) {
+      g.lineWidth = thick + extra * (wide.matches ? 1 : 0.55);
+      edges(alpha);
+    }
+    g.lineCap = "round";
+    g.strokeStyle = colour;
+    g.lineWidth = thick;
+    edges(1);
     g.globalAlpha = 1;
   };
 
@@ -217,7 +242,7 @@ if (stage) {
     CARS.map((at, n) => ({ n, pose: poseAt((at * total + clock * SPEED) % total) }))
       .sort((a, b) => project(b.pose.p)!.d - project(a.pose.p)!.d)
       .forEach(({ n, pose }) => {
-        const fade = shown(pose.i);
+        const fade = shown(pose.i) ** 2;
         if (fade > 0.01) drawCar(g, pose, n, project, cam, 1, fade, { size });
       });
   };
