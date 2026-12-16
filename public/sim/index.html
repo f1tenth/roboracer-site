@@ -53,12 +53,8 @@ kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: .05e
 
 /* hero */
 .hero { position: relative; overflow: hidden; background: var(--ink-950); color: #fff; min-height: min(88vh, 860px); display: flex; align-items: center; }
-.hero .track { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 55% 55% at 50% 40%, rgba(124,58,237,.16), transparent 70%); }
-.track-strip { display: none; }
 .track-toggle { position: absolute; z-index: 2; right: 16px; top: 14px; cursor: pointer; font: 500 11px/1 var(--mono); color: rgba(255,255,255,.6); background: rgba(7,7,13,.6); border: 1px solid rgba(255,255,255,.16); border-radius: 5px; padding: 7px 10px; }
 .track-toggle:hover { color: #fff; border-color: #fff; }
-@media (max-width: 1100px) { .track-strip { display: block; height: 170px; margin-top: 18px; } .hero .stats { margin-top: 18px; } }
 .hero .wrap { position: relative; width: 100%; text-align: center; padding-top: 96px; padding-bottom: 72px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 10px; font: 500 12px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .eyebrow::before { content: ""; width: 6px; height: 6px; background: currentColor; }
@@ -208,11 +204,21 @@ footer img { height: 20px; }
 .head .sub { justify-self: start; }
 @media (max-width: 960px) { .head, .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .media.g2 { grid-template-columns: minmax(0, 1fr); } p code, li code, td code { overflow-wrap: anywhere; } }
-@media (min-width: 1101px) { .hero .stats { margin-top: 134px; } }
 .btn { white-space: nowrap; }
 @media (max-width: 480px) { .brand span { display: none; } }
 @media (min-width: 961px) { .intro-grid { align-items: stretch; } .intro-grid figure { display: flex; } .intro-grid .carshot { width: 100%; aspect-ratio: auto; } .intro-grid .carshot img { position: absolute; inset: 0; } .points li:last-child { padding-bottom: 0; } }
 .feat .cmd + table.spec { margin-top: 22px; }
+/* hero: the words, then the /3d track across the full width, then the numbers */
+.hero { display: block; min-height: 0; background: #0e0f1a; padding-bottom: 40px; }
+.hero .wrap { padding-top: 0; padding-bottom: 0; }
+.hero > .wrap:first-of-type { position: relative; z-index: 1; padding-top: clamp(32px, 4vw, 52px); }
+.hero h1 { font-size: clamp(38px, 5.2vw, 74px); margin-top: 14px; margin-bottom: 16px; }
+.hero p.lead { max-width: 760px; }
+.hero .ctas { margin-top: 22px; }
+.hero .stage { position: relative; height: clamp(340px, calc(100svh - 480px), 640px); margin-top: 4px; }
+.hero .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .stats { margin-top: 8px; }
+@media (max-width: 760px) { .hero .stage { height: 290px; width: 170%; margin-left: -35%; margin-top: 28px; } }
 </style>
 </head>
 <body>
@@ -227,14 +233,15 @@ footer img { height: 20px; }
 </header>
 
 <section class="hero" id="top">
-  <canvas class="track" aria-hidden="true"></canvas>
   <button type="button" class="track-toggle" aria-label="Pause the track animation">❚❚ Pause</button>
   <div class="wrap">
     <span class="eyebrow">RoboRacer · 3-D simulator</span>
     <h1><span class="grad">Autonomous Racing,</span><br />simulated in 3D</h1>
     <p class="lead">A MuJoCo-based racing sim for the 1/10-scale RoboRacer car. Drive it, race a full grid of cars, import your own scans and splats, edit the map, and train policies on accurate physics, all visualized live in the browser.</p>
     <div class="ctas"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="#modules">Explore features ↓</a></div>
-    <div class="track-strip" aria-hidden="true"></div>
+  </div>
+  <div class="stage" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+  <div class="wrap">
     <div class="stats">
       <div><b>8+</b><span>Maps</span></div>
       <div><b>500 Hz</b><span>MuJoCo / MJX physics</span></div>
