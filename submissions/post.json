@@ -1,0 +1,75 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-16T01:35:38.582Z",
+  "post": {
+    "slug": "beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o",
+    "label": "Guest post",
+    "title": "Beyond the Raceline: Autonomous Racing with MPC and Dynamic Obstacle Avoidance",
+    "date": "2026-12-15",
+    "date_display": "Dec 15, 2026",
+    "author": {
+      "name": "Nithya, Mann, Yunzhe, Jilu",
+      "url": null,
+      "role": "Team 8 ( Fall '26)",
+      "affiliation": "University of Pennsylvania"
+    },
+    "cover": {
+      "src": "/media/news/news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-cover.webp",
+      "width": 1600,
+      "height": 1200,
+      "alt": "The RoboRacer car.",
+      "caption": null
+    },
+    "body": "posts/beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o.md",
+    "credit": null,
+    "media": {
+      "/media/news/news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-1.webp": {
+        "kind": "image",
+        "width": 1600,
+        "height": 803
+      },
+      "youtube:gXSzNHEXhfA": {
+        "kind": "youtube",
+        "video_id": "gXSzNHEXhfA",
+        "url": "https://www.youtube.com/watch?v=gXSzNHEXhfA",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/gXSzNHEXhfA/maxresdefault.jpg"
+      },
+      "/media/news/news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-2.webp": {
+        "kind": "image",
+        "width": 1600,
+        "height": 1321,
+        "zoom": true
+      }
+    }
+  },
+  "excerpt": "There aren't many courses where you get academic credit for racing cars inside a university building. RoboRacer happens to be one of them. But how do you get a car to find its own way around a...",
+  "files": [
+    {
+      "name": "news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-cover.webp",
+      "bytes": 200318,
+      "width": 1600,
+      "height": 1200,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-1.webp",
+      "bytes": 64216,
+      "width": 1600,
+      "height": 803,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-2.webp",
+      "bytes": 122340,
+      "width": 1600,
+      "height": 1321,
+      "type": "image/webp"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-16T01:35:38.582Z"
+  }
+}
