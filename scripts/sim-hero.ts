@@ -37,7 +37,16 @@ if (stage) {
     }
   };
   // A changed size needs a changed progress key or the track canvas is not repainted: the size is part of it.
+  // Wide screens: the words sit on the left, so the scene sits lower and to the right of them.
+  const wide = window.matchMedia("(min-width: 1101px)");
+  const place = () => {
+    const g = globalThis as { simOx?: number; simOy?: number; simScale?: number };
+    g.simScale = wide.matches ? 0.82 : 1;
+    g.simOx = wide.matches ? 0.735 : 0.5;
+    g.simOy = wide.matches ? 0.62 : 0.4;
+  };
   const size = () => {
+    place();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.round(over.clientWidth * dpr), h = Math.round(over.clientHeight * dpr);
     if (over.width === w && over.height === h) return;
@@ -47,6 +56,19 @@ if (stage) {
     }
     paint();
   };
+
+  // The scene leans a little towards the pointer.
+  const hero = stage.closest<HTMLElement>(".hero")!;
+  const lean = (x: number, y: number) => {
+    stage.style.setProperty("--lean-x", x.toFixed(3));
+    stage.style.setProperty("--lean-y", y.toFixed(3));
+  };
+  hero.addEventListener("pointermove", (e) => {
+    if (still.matches || e.pointerType !== "mouse") return;
+    const r = hero.getBoundingClientRect();
+    lean((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
+  });
+  hero.addEventListener("pointerleave", () => lean(0, 0));
 
   toggle?.addEventListener("click", () => {
     paused = !paused;

@@ -208,17 +208,47 @@ footer img { height: 20px; }
 @media (max-width: 480px) { .brand span { display: none; } }
 @media (min-width: 961px) { .intro-grid { align-items: stretch; } .intro-grid figure { display: flex; } .intro-grid .carshot { width: 100%; aspect-ratio: auto; } .intro-grid .carshot img { position: absolute; inset: 0; } .points li:last-child { padding-bottom: 0; } }
 .feat .cmd + table.spec { margin-top: 22px; }
-/* hero: the words, then the /3d track across the full width, then the numbers */
+/* hero: the words with the /3d track around them, then the numbers */
 .hero { display: block; min-height: 0; background: #0e0f1a; padding-bottom: 40px; }
 .hero .wrap { padding-top: 0; padding-bottom: 0; }
-.hero > .wrap:first-of-type { position: relative; z-index: 1; padding-top: clamp(32px, 4vw, 52px); }
-.hero h1 { font-size: clamp(38px, 5.2vw, 74px); margin-top: 14px; margin-bottom: 16px; }
-.hero p.lead { max-width: 760px; }
-.hero .ctas { margin-top: 22px; }
-.hero .stage { position: relative; height: clamp(340px, calc(100svh - 480px), 640px); margin-top: 4px; }
+.hero .scene { position: relative; }
+.hero .scene > .wrap { position: relative; z-index: 1; pointer-events: none; }
+.hero .scene a { pointer-events: auto; }
+.hero h1 { font-size: clamp(38px, 5vw, 74px); margin-top: 14px; margin-bottom: 18px; }
+.hero .stage { --lean-x: 0; --lean-y: 0; transform: perspective(1200px) translate3d(calc(var(--lean-x) * -18px), calc(var(--lean-y) * -12px), 0) rotateX(calc(var(--lean-y) * -2.5deg)) rotateY(calc(var(--lean-x) * 3deg)); transition: transform .5s ease-out; }
 .hero .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero .stats { margin-top: 8px; }
+.hero .stats { margin-top: 0; }
+@media (min-width: 1101px) {
+  .hero .scene { height: clamp(640px, calc(100svh - 64px), 880px); }
+  .hero .stage { position: absolute; inset: 0; }
+  .hero .scene > .wrap { text-align: left; padding-top: clamp(44px, 7vh, 84px); }
+  .hero .scene > .wrap > * { max-width: 540px; margin-left: 0; margin-right: 0; }
+  .hero h1 { font-size: clamp(52px, 4.6vw, 70px); }
+  .hero h1 .grad { white-space: normal; }
+  .hero p.lead { margin: 0; }
+  .hero .ctas { justify-content: flex-start; margin-top: 26px; }
+}
+@media (max-width: 1100px) {
+  .hero .scene { display: flex; flex-direction: column; }
+  .hero .scene > .wrap { order: -1; width: 100%; padding-top: clamp(32px, 4vw, 52px); }
+  .hero .ctas { margin-top: 22px; }
+  .hero .stage { position: relative; height: clamp(320px, 52vw, 520px); margin-top: 8px; }
+}
 @media (max-width: 760px) { .hero .stage { height: 290px; width: 170%; margin-left: -35%; margin-top: 28px; } }
+@media (prefers-reduced-motion: reduce) { .hero .stage { transform: none; transition: none; } }
+
+/* the hero's track carried through the page: the same ink, and its cyan, magenta and violet as a lit line */
+:root { --ink-900: #0e0f1a; --track: linear-gradient(90deg, #00d1da, #fb00ff 57%, #8b5cf6); }
+section.band.dark { position: relative; border-top: 0; }
+section.band.dark::before, footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--track); box-shadow: 0 0 22px 2px rgba(251,0,255,.35); }
+footer { position: relative; }
+.eyebrow::before { background: var(--track) !important; width: 22px !important; height: 3px !important; border-radius: 3px; }
+.setup > div::before, .mods a::before { background: var(--track); }
+.nav nav a.on { box-shadow: none; background: var(--track) left bottom / 100% 2px no-repeat; }
+.dark .shot { box-shadow: 0 0 0 1px rgba(139,92,246,.22), 0 18px 50px -28px rgba(251,0,255,.55); }
+.shot { transition: box-shadow .3s ease, transform .3s ease; }
+.shot:hover { transform: translateY(-3px); box-shadow: 0 18px 44px -22px rgba(124,58,237,.6); }
+@media (prefers-reduced-motion: reduce) { .shot, .shot:hover { transition: none; transform: none; } }
 </style>
 </head>
 <body>
@@ -234,13 +264,15 @@ footer img { height: 20px; }
 
 <section class="hero" id="top">
   <button type="button" class="track-toggle" aria-label="Pause the track animation">❚❚ Pause</button>
+  <div class="scene">
+  <div class="stage" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
   <div class="wrap">
     <span class="eyebrow">RoboRacer · 3-D simulator</span>
     <h1><span class="grad">Autonomous Racing,</span><br />simulated in 3D</h1>
     <p class="lead">A MuJoCo-based racing sim for the 1/10-scale RoboRacer car. Drive it, race a full grid of cars, import your own scans and splats, edit the map, and train policies on accurate physics, all visualized live in the browser.</p>
     <div class="ctas"><a class="btn primary" href="#start">Get started</a><a class="btn ghost" href="#modules">Explore features ↓</a></div>
   </div>
-  <div class="stage" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+  </div>
   <div class="wrap">
     <div class="stats">
       <div><b>8+</b><span>Maps</span></div>

@@ -9,10 +9,15 @@ const TUNE = [
   ["thin, fade);", "thin, fade, { size: 1.6 });"],
   ["const SPAWN_EVERY = 1.9;", "const SPAWN_EVERY = 0.8;"],
   ["const MAX_CARS = 16;", "const MAX_CARS = 30;"],
-  ["createLinearGradient(0, 0, 0, H * 0.6)", "createLinearGradient(0, 0, 0, H * 0.24)"],
-  ["ctx.fillRect(0, 0, W, H * 0.6);", "ctx.fillRect(0, 0, W, H * 0.24);"],
-  ["veilAt(at.sy / H)", "veilAt((at.sy / H) * 2.5)"],
-  ["const oy = H * 0.55;", "const oy = H * 0.4;"],
+  // A higher camera, so the track climbs up beside the words.
+  ["const SIDE_EL = (16 * Math.PI) / 180;", "const SIDE_EL = (25 * Math.PI) / 180;"],
+  ["const F = Math.exp(lerp(Math.log(F0), Math.log(endFocal(W)), c));", "const F = Math.exp(lerp(Math.log(F0), Math.log(endFocal(W)), c)) * ((globalThis as { simScale?: number }).simScale ?? 1);"],
+  // Where the scene sits in its canvas is set by the page (scripts/sim-hero.ts).
+  ["const ox = W / 2;", "const ox = W * ((globalThis as { simOx?: number }).simOx ?? 0.5);"],
+  ["const oy = H * 0.55;", "const oy = H * ((globalThis as { simOy?: number }).simOy ?? 0.4);"],
+  ["createLinearGradient(0, 0, 0, H * 0.6)", "createLinearGradient(0, 0, 0, H * 0.16)"],
+  ["ctx.fillRect(0, 0, W, H * 0.6);", "ctx.fillRect(0, 0, W, H * 0.16);"],
+  ["veilAt(at.sy / H)", "veilAt((at.sy / H) * 3.75)"],
 ];
 
 const shareScene = {
