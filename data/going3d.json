@@ -110,8 +110,8 @@
         },
         "image": {
           "src": "/media/going3d/soon-simulator.webp",
-          "width": 512,
-          "height": 288,
+          "width": 1280,
+          "height": 720,
           "alt": "The RoboRacer car in the simulator on a dark asphalt track with red and white kerbs, a red rear wing and the roboracer logo"
         },
         "accent": "Simulator",
@@ -170,7 +170,6 @@
       "label": "See it on the ICRA 2027 site",
       "href": "https://2027.ieee-icra.org/program/competitions/#RoboRacerAutonomous"
     },
-    "faq_heading": "Questions about 3D racing",
     "faq": [
       {
         "id": "icra-2027-2d-track",
@@ -213,10 +212,6 @@
         }
       ]
     },
-    "faq_cta": {
-      "label": "Ask on Slack",
-      "href": "https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw"
-    },
     "dates": "May 24–28, 2027 · Coex",
     "platform": {
       "title": "New for 3D racing",
@@ -250,7 +245,7 @@
     },
     "faq_band": {
       "title": "Questions about the format and rules?",
-      "body": "Track, cars, qualifying and racing: ask the community on Slack."
+      "body": "Tracks and the move to 3D racing: the FAQ has the answers."
     }
   }
 }
