@@ -10,15 +10,20 @@ if (stage) {
   const traffic = startingTraffic();
   const RISE = 3.2; // seconds from the flat track to full 3D
   const WAIT = 0.5;
-  let clock = 0, last = 0, frame = 0, paused = false, visible = true;
+  let clock = 0, last = 0, frame = 0, paused = still.matches, visible = true;
 
   const progress = () => {
     if (still.matches) return 1;
     const t = Math.max(0, Math.min(1, (clock - WAIT) / RISE));
     return OPEN + (1 - OPEN) * (t * t * (3 - 2 * t));
   };
-  const paint = () => draw(over, progress(), still.matches ? STILL_CARS : traffic.cars, under);
-  const running = () => visible && !paused && !still.matches && !document.hidden;
+  const paint = () => draw(over, progress(), still.matches && !clock ? STILL_CARS : traffic.cars, under);
+  const running = () => visible && !paused && !document.hidden;
+  const label = () => {
+    if (!toggle) return;
+    toggle.textContent = paused ? "▶ Play" : "❚❚ Pause";
+    toggle.setAttribute("aria-label", paused ? "Play the track animation" : "Pause the track animation");
+  };
   const tick = (now: number) => {
     frame = 0;
     if (!running()) return;
@@ -30,7 +35,6 @@ if (stage) {
     frame = requestAnimationFrame(tick);
   };
   const go = () => {
-    if (toggle) toggle.hidden = still.matches;
     if (running() && !frame) {
       last = performance.now();
       frame = requestAnimationFrame(tick);
@@ -41,9 +45,9 @@ if (stage) {
   const wide = window.matchMedia("(min-width: 1101px)");
   const place = () => {
     const g = globalThis as { simOx?: number; simOy?: number; simScale?: number };
-    g.simScale = wide.matches ? 0.82 : 1;
-    g.simOx = wide.matches ? 0.735 : 0.5;
-    g.simOy = wide.matches ? 0.62 : 0.4;
+    g.simScale = 1;
+    g.simOx = wide.matches ? 0.3 : 0.5;
+    g.simOy = wide.matches ? 0.6 : 0.4;
   };
   const size = () => {
     place();
@@ -72,14 +76,14 @@ if (stage) {
 
   toggle?.addEventListener("click", () => {
     paused = !paused;
-    toggle.textContent = paused ? "▶ Play" : "❚❚ Pause";
-    toggle.setAttribute("aria-label", paused ? "Play the track animation" : "Pause the track animation");
+    label();
     go();
   });
   document.addEventListener("visibilitychange", go);
-  still.addEventListener("change", () => { paint(); go(); });
+  still.addEventListener("change", () => { paused = still.matches; label(); paint(); go(); });
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; go(); }).observe(stage);
   new ResizeObserver(size).observe(over);
+  label();
   size();
   go();
 }

@@ -219,14 +219,10 @@ footer img { height: 20px; }
 .hero .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero .stats { margin-top: 0; }
 @media (min-width: 1101px) {
-  .hero .scene { height: clamp(640px, calc(100svh - 64px), 880px); }
+  .hero .scene { height: clamp(700px, calc(100svh - 64px), 900px); }
   .hero .stage { position: absolute; inset: 0; }
-  .hero .scene > .wrap { text-align: left; padding-top: clamp(44px, 7vh, 84px); }
-  .hero .scene > .wrap > * { max-width: 540px; margin-left: 0; margin-right: 0; }
-  .hero h1 { font-size: clamp(52px, 4.6vw, 70px); }
-  .hero h1 .grad { white-space: normal; }
-  .hero p.lead { margin: 0; }
-  .hero .ctas { justify-content: flex-start; margin-top: 26px; }
+  .hero .scene > .wrap { padding-top: clamp(32px, 5vh, 56px); }
+  .hero p.lead { max-width: 680px; }
 }
 @media (max-width: 1100px) {
   .hero .scene { display: flex; flex-direction: column; }
@@ -237,18 +233,11 @@ footer img { height: 20px; }
 @media (max-width: 760px) { .hero .stage { height: 290px; width: 170%; margin-left: -35%; margin-top: 28px; } }
 @media (prefers-reduced-motion: reduce) { .hero .stage { transform: none; transition: none; } }
 
-/* the hero's track carried through the page: the same ink, and its cyan, magenta and violet as a lit line */
+/* the hero's colours carried through the page: the same ink, and its cyan, magenta and violet in small marks */
 :root { --ink-900: #0e0f1a; --track: linear-gradient(90deg, #00d1da, #fb00ff 57%, #8b5cf6); }
-section.band.dark { position: relative; border-top: 0; }
-section.band.dark::before, footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--track); box-shadow: 0 0 22px 2px rgba(251,0,255,.35); }
-footer { position: relative; }
 .eyebrow::before { background: var(--track) !important; width: 22px !important; height: 3px !important; border-radius: 3px; }
 .setup > div::before, .mods a::before { background: var(--track); }
 .nav nav a.on { box-shadow: none; background: var(--track) left bottom / 100% 2px no-repeat; }
-.dark .shot { box-shadow: 0 0 0 1px rgba(139,92,246,.22), 0 18px 50px -28px rgba(251,0,255,.55); }
-.shot { transition: box-shadow .3s ease, transform .3s ease; }
-.shot:hover { transform: translateY(-3px); box-shadow: 0 18px 44px -22px rgba(124,58,237,.6); }
-@media (prefers-reduced-motion: reduce) { .shot, .shot:hover { transition: none; transform: none; } }
 </style>
 </head>
 <body>

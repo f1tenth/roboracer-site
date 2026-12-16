@@ -12,6 +12,8 @@ const TUNE = [
   // A higher camera, so the track climbs up beside the words.
   ["const SIDE_EL = (16 * Math.PI) / 180;", "const SIDE_EL = (25 * Math.PI) / 180;"],
   ["const F = Math.exp(lerp(Math.log(F0), Math.log(endFocal(W)), c));", "const F = Math.exp(lerp(Math.log(F0), Math.log(endFocal(W)), c)) * ((globalThis as { simScale?: number }).simScale ?? 1);"],
+  // A gentler turn than /3d, so the far straight rises up the left side of the words.
+  ['{ kind: "R", len: RT * ((110 * Math.PI) / 180), r: RT },', '{ kind: "R", len: RT * ((75 * Math.PI) / 180), r: RT },'],
   // Where the scene sits in its canvas is set by the page (scripts/sim-hero.ts).
   ["const ox = W / 2;", "const ox = W * ((globalThis as { simOx?: number }).simOx ?? 0.5);"],
   ["const oy = H * 0.55;", "const oy = H * ((globalThis as { simOy?: number }).simOy ?? 0.4);"],
