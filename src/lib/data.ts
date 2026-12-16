@@ -1269,8 +1269,6 @@ export type Going3DFile = {
     cta: Going3DLink;
     /** The competition's listing on the conference site. */
     event_link: Going3DLink;
-    /** Questions under the race, in page order (none: no block). */
-    faq_heading?: string;
     faq?: Faq[];
     /** The dates line under the place. */
     dates?: string;
@@ -1282,8 +1280,6 @@ export type Going3DFile = {
     platform?: { title: string; tag: string; items: { title: string; body: string; link: Going3DLink }[] };
     /** The band that leads to the questions. */
     faq_band?: { title: string; body: string };
-    /** The link at the right of the questions' heading. */
-    faq_cta?: Going3DLink;
   };
 };
 export const loadGoing3D = () => loadJson<Going3DFile>("going3d.json");

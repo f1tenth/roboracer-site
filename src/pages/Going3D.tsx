@@ -233,9 +233,9 @@ export default function Going3D() {
             </div>
           )}
 
-          {race.faq_band && race.faq_cta && (
+          {race.faq_band && race.faq && race.faq.length > 0 && (
             <div className="mt-8">
-              <FaqBand band={race.faq_band} slack={race.faq_cta} />
+              <FaqBand band={race.faq_band} faq={race.faq} email="contact@roboracer.ai" />
             </div>
           )}
         </div>

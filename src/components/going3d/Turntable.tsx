@@ -191,10 +191,10 @@ export default function Turntable({ frames, alt, callouts, hint, header }: Turnt
   const poster = reduced ? frames.still : 0;
 
   const callout = (c: { title: string; body: string }, i: number) => (
-    <div key={c.title} data-callout className={pinned ? `absolute max-w-[15rem] ${CORNER[i % 4]}` : ""}>
-      <p className="font-mono text-small text-text-on-ink-muted">{String(i + 1).padStart(2, "0")}</p>
-      <p className="mt-1 font-display text-lead font-semibold text-text-on-ink">{c.title}</p>
-      <p className="mt-1 text-small text-text-on-ink-muted">{c.body}</p>
+    <div key={c.title} data-callout className={pinned ? `absolute max-w-[19rem] ${CORNER[i % 4]}` : ""}>
+      <p className="font-mono text-body text-text-on-ink-muted">{String(i + 1).padStart(2, "0")}</p>
+      <p className="mt-1 font-display text-display-s font-semibold text-text-on-ink">{c.title}</p>
+      <p className="mt-2 text-lead text-text-on-ink-muted">{c.body}</p>
     </div>
   );
 

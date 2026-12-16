@@ -1,4 +1,6 @@
+import { useId, useState } from "react";
 import { Link } from "react-router-dom";
+import FaqList from "../learn/FaqList";
 import type { Going3DFile } from "../../lib/data";
 
 type Race = Going3DFile["race"];
@@ -106,24 +108,30 @@ export function PlatformPanel({ panel }: { panel: NonNullable<Race["platform"]> 
   );
 }
 
-/** The band under the platform panel: a line and one button, to the community on Slack. */
-export function FaqBand({ band, slack }: { band: NonNullable<Race["faq_band"]>; slack: NonNullable<Race["faq_cta"]> }) {
+/** The band under the platform panel: a line and an FAQ button that opens the answers inside the band. */
+export function FaqBand({ band, faq, email }: { band: NonNullable<Race["faq_band"]>; faq: NonNullable<Race["faq"]>; email: string }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
   return (
-    <section
-      aria-label={band.title}
-      className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 rounded-card border border-text-on-ink/10 bg-text-on-ink/[0.04] p-6 md:p-8"
-    >
-      <div>
-        <h3 className="font-display text-lead font-semibold text-text-on-ink">{band.title}</h3>
-        <p className="mt-1 text-body text-text-on-ink-muted">{band.body}</p>
+    <section aria-label={band.title} className="rounded-card border border-text-on-ink/10 bg-text-on-ink/[0.04] p-6 md:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5">
+        <div>
+          <h3 className="font-display text-lead font-semibold text-text-on-ink">{band.title}</h3>
+          <p className="mt-1 text-body text-text-on-ink-muted">{band.body}</p>
+        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((v) => !v)}
+          className={`inline-flex min-h-12 cursor-pointer items-center rounded-pill border border-text-on-ink/40 px-7 font-semibold text-text-on-ink transition-colors duration-[var(--duration-fast)] hover:border-text-on-ink ${FOCUS}`}
+        >
+          FAQ <span aria-hidden="true" className="ml-2">{open ? "−" : "+"}</span>
+        </button>
       </div>
-      <a
-        href={slack.href}
-        {...EXTERNAL}
-        className={`inline-flex min-h-12 items-center rounded-pill border border-text-on-ink/40 px-6 font-semibold text-text-on-ink transition-colors duration-[var(--duration-fast)] hover:border-text-on-ink ${FOCUS}`}
-      >
-        {slack.label} <span aria-hidden="true" className="ml-2">↗</span>
-      </a>
+      <div id={id} hidden={!open} className="mt-6">
+        <FaqList items={faq} email={email} on="ink" />
+      </div>
     </section>
   );
 }
