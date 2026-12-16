@@ -668,7 +668,7 @@ Sources: the team's own photos and turntable renders, supplied by Yon Vanommesla
 
 | id | file | type | WxH | size | what it shows | provenance | license/permission | use | notes |
 |---|---|---|---|---|---|---|---|---|---|
-| G3D-10 | `public/3d/img/sim.jpg` | jpg | 1200x750 | 84 KB | the RoboRacer car in the simulator | attached by the repo maintainer with the new /3d page, 2026-12-16 | own media (RoboRacer simulator); confirm with Cedric | /3d/, simulator card | |
+| G3D-10 | `public/3d/img/sim.jpg` | jpg | 1088x680 | 100 KB | the RoboRacer car in the simulator | attached by the repo maintainer with the new /3d page, 2026-12-16 | own media (RoboRacer simulator); confirm with Cedric | /3d/, simulator card | cropped to centre the car; 86 px on the right are mirrored background |
 | G3D-11 | `public/3d/img/car.jpg` | jpg | 1200x750 | 124 KB | the car with its stereo camera on a red ramp | attached by the repo maintainer, 2026-12-16 | confirm with Cedric; TODO(content): photographer | /3d/, car card | StereoLabs and ZED lettering visible |
 | G3D-12 | `public/3d/img/stack-poster.jpg` | jpg | 960x540 | 104 KB | the car's live map | attached by the repo maintainer, 2026-12-16 | own media (RoboRacer team); confirm with Cedric | /3d/, stack card poster | |
 | G3D-13 | `public/3d/img/stack.mp4` | mp4 (H.264), no audio | 960x540 | 1,266,175 B | one lap of the car's live map | same file as the earlier /3d `soon-stack.mp4` (`oncar_demo_ui.mp4`, supplied by Yon Vanommeslaeghe) | own media (RoboRacer team); confirm with Cedric | /3d/, stack card | force-added past .gitignore |
