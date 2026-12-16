@@ -1,0 +1,109 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-15T00:02:07.498Z",
+  "post": {
+    "slug": "controlled-drifting-on-f1tenth-with-mppi",
+    "label": "Guest post",
+    "title": "Controlled Drifting on F1TENTH with MPPI",
+    "date": "2026-12-14",
+    "date_display": "Dec 14, 2026",
+    "author": {
+      "name": "Zhihan Wang,Zhichao Di, Amy Pajak, Jason Luo",
+      "url": null,
+      "role": "Master's student",
+      "affiliation": "Team 2, ESE 6150, University of Pennsylvania"
+    },
+    "cover": {
+      "src": "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-cover.webp",
+      "width": 1600,
+      "height": 946,
+      "alt": "Drifting at Levine",
+      "caption": null
+    },
+    "body": "posts/controlled-drifting-on-f1tenth-with-mppi.md",
+    "credit": null,
+    "media": {
+      "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-1.webp": {
+        "kind": "image",
+        "width": 1600,
+        "height": 692,
+        "wrap": "right",
+        "span": 0.65
+      },
+      "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-2.webp": {
+        "kind": "image",
+        "width": 1600,
+        "height": 900,
+        "wrap": "left",
+        "span": 0.65
+      },
+      "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-3.webp": {
+        "kind": "image",
+        "width": 1600,
+        "height": 933,
+        "wrap": "left",
+        "span": 0.65
+      },
+      "youtube:C73NPrqdCQ4": {
+        "kind": "youtube",
+        "video_id": "C73NPrqdCQ4",
+        "url": "https://www.youtube.com/watch?v=C73NPrqdCQ4",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/C73NPrqdCQ4/maxresdefault.jpg"
+      },
+      "youtube:Ne6g01Y9Dz0": {
+        "kind": "youtube",
+        "video_id": "Ne6g01Y9Dz0",
+        "url": "https://www.youtube.com/watch?v=Ne6g01Y9Dz0",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/Ne6g01Y9Dz0/maxresdefault.jpg"
+      },
+      "youtube:58CwWZllUXk": {
+        "kind": "youtube",
+        "video_id": "58CwWZllUXk",
+        "url": "https://www.youtube.com/shorts/58CwWZllUXk",
+        "width": 1080,
+        "height": 1920,
+        "poster": "https://i.ytimg.com/vi/58CwWZllUXk/oardefault.jpg",
+        "size": "narrow"
+      }
+    }
+  },
+  "excerpt": "This course is made up of three races. In the first two races, our results were quite good, but there was still room for improvement. We found that we could not raise our speed much, because once...",
+  "files": [
+    {
+      "name": "news-controlled-drifting-on-f1tenth-with-mppi-cover.webp",
+      "bytes": 59764,
+      "width": 1600,
+      "height": 946,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-controlled-drifting-on-f1tenth-with-mppi-1.webp",
+      "bytes": 48992,
+      "width": 1600,
+      "height": 692,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-controlled-drifting-on-f1tenth-with-mppi-2.webp",
+      "bytes": 70630,
+      "width": 1600,
+      "height": 900,
+      "type": "image/webp"
+    },
+    {
+      "name": "news-controlled-drifting-on-f1tenth-with-mppi-3.webp",
+      "bytes": 107596,
+      "width": 1600,
+      "height": 933,
+      "type": "image/webp"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-15T00:02:07.498Z"
+  }
+}
