@@ -10,8 +10,8 @@ type Box = { left: number; right: number; top: number; bottom: number };
 // from the right edge, down and along under the buttons, then up the left side into the distance. A B-spline
 // runs near the points rather than through them, so the curve stays smooth everywhere.
 const WIDE: Pt[] = [
-  [1760, 250], [1520, 262], [1340, 296], [1262, 370], [1224, 462], [1080, 532], [860, 566], [620, 576],
-  [390, 562], [206, 505], [112, 410], [128, 312], [228, 248], [318, 208], [350, 150], [352, 90],
+  [1760, 188], [1500, 196], [1294, 226], [1184, 300], [1148, 408], [1022, 500], [848, 538], [618, 550],
+  [398, 534], [236, 478], [150, 392], [156, 304], [220, 248], [298, 228], [362, 236], [412, 262],
 ];
 // Narrow screens: its own strip under the buttons, as fractions of the strip.
 const NARROW: Pt[] = [
@@ -76,12 +76,12 @@ if (stage) {
   const shape = (): Pt[] => {
     if (!wide.matches) return NARROW.map(([x, y]) => [x * W, y * H]);
     const t = textBox();
-    const low = H - 62;
+    const low = H - 104;
     return WIDE.map(([x, y]) => {
       let sx = (x * W) / 1447;
       const sy = y <= 400 ? t.top + ((y - 54) / 346) * (t.bottom - t.top) : t.bottom + ((y - 400) / 175) * (low - t.bottom);
       // Beside the words, never on them.
-      if (y < 420) sx = x < 724 ? Math.min(sx, t.left - 74) : Math.max(sx, t.right + 70);
+      if (y < 420) sx = x < 724 ? Math.min(sx, t.left - 40) : Math.max(sx, t.right + 46);
       return [sx, sy];
     });
   };
@@ -108,7 +108,7 @@ if (stage) {
     const total = run[run.length - 1];
     // Rollers, long and smooth: three on the near run and two on the way up.
     const hill = (s: number) =>
-      ([[0.34, 1.25, 0.026], [0.43, 1.25, 0.026], [0.52, 1.1, 0.026], [0.8, 0.45, 0.04]] as const).reduce(
+      ([[0.3, 0.55, 0.04], [0.42, 0.9, 0.032], [0.53, 0.9, 0.032], [0.8, 0.4, 0.045]] as const).reduce(
         (h, [c, tall, span]) => h + tall * Math.exp(-(((s - c * total) / (total * span)) ** 2)), 0) * (wide.matches ? 1 : 0.6);
     C = []; len = [];
     let j = 0;
@@ -130,7 +130,7 @@ if (stage) {
   };
 
   /** The road fades into the distance at its far (left) end. */
-  const shown = (i: number) => Math.max(0, Math.min(1, (SAMPLES - i) / 90));
+  const shown = (i: number) => Math.max(0, Math.min(1, (SAMPLES - i) / 120)) ** 1.8;
 
   const paintTrack = () => {
     const g = under.getContext("2d")!;
@@ -194,8 +194,8 @@ if (stage) {
     const edges = (strength: number) => {
       for (const E of [L, R]) {
         g.globalAlpha = strength;
-        line(E, 0, SAMPLES - 90);
-        for (let a = SAMPLES - 90; a < SAMPLES; a += 6) {
+        line(E, 0, SAMPLES - 120);
+        for (let a = SAMPLES - 120; a < SAMPLES; a += 6) {
           g.globalAlpha = strength * shown(a + 3);
           line(E, a, a + 6);
         }
