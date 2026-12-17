@@ -359,6 +359,37 @@ scene.add(new T3.LineSegments(plg,new T3.LineBasicMaterial({color:0xb9b2dc,trans
 /* ---------- ground ---------- */
 const grid=new T3.GridHelper(420,70,0xe4e1ef,0xecebf4);grid.position.y=-.16;scene.add(grid);
 
+/* ---------- the Han River: a soft outline of Seoul's river on the ground, in for the ICRA chapter ---------- */
+const riverU={uOn:{value:0}};
+{
+  const rc=new T3.CatmullRomCurve3([[-150,62],[-112,70],[-78,88],[-44,92],[-10,84],[22,96],[50,120],[84,130],[120,118],[156,112],[190,122]].map(a=>V(a[0],-.1,a[1])),false,'centripetal');
+  const M=260, rp=[], ru=[], ri=[];
+  const half=u=>9+2.6*Math.sin(u*9)+1.6*Math.sin(u*23+1);          // the river breathes in width, as the real one does
+  const edge=(side,w)=>{const base=rp.length/3;
+    for(let i=0;i<=M;i++){const u=i/M,c=rc.getPointAt(u),t=rc.getTangentAt(u),nx=-t.z,nz=t.x,h=half(u)*side;
+      for(const o of[-w,w]){rp.push(c.x+nx*(h+o),-.1,c.z+nz*(h+o));ru.push(u)}
+      if(i<M){const a=base+i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}}};
+  // two thin bank lines and a very pale band between them
+  const geoFor=(side,w)=>{rp.length=0;ru.length=0;ri.length=0;edge(side,w);return{p:rp.slice(),u:ru.slice(),i:ri.slice()}};
+  const mat=new T3.ShaderMaterial({uniforms:riverU,transparent:true,depthWrite:false,side:T3.DoubleSide,
+   vertexShader:`attribute float aU;attribute float aK;varying float vU;varying float vK;varying vec3 vP;void main(){vU=aU;vK=aK;vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+   fragmentShader:`uniform float uOn;varying float vU;varying float vK;varying vec3 vP;
+    void main(){float ends=smoothstep(0.,.18,vU)*(1.-smoothstep(.78,1.,vU));        // melts away at both ends
+     float away=1.-smoothstep(70.,190.,length(vP.xz-vec2(30.,105.)));                // and out from the middle of the picture
+     gl_FragColor=vec4(vec3(.74,.73,.84),vK*ends*away*uOn);}`});
+  const add=(g,k)=>{const geo=new T3.BufferGeometry();geo.setAttribute('position',new T3.Float32BufferAttribute(g.p,3));
+    geo.setAttribute('aU',new T3.Float32BufferAttribute(g.u,1));geo.setAttribute('aK',new T3.Float32BufferAttribute(g.u.map(()=>k),1));geo.setIndex(g.i);
+    const m=new T3.Mesh(geo,mat);m.renderOrder=-1;scene.add(m)};
+  // the band: from one bank to the other
+  rp.length=0;ru.length=0;ri.length=0;
+  for(let i=0;i<=M;i++){const u=i/M,c=rc.getPointAt(u),t=rc.getTangentAt(u),nx=-t.z,nz=t.x,h=half(u);
+    for(const sd of[-1,1]){rp.push(c.x+nx*h*sd,-.1,c.z+nz*h*sd);ru.push(u)}
+    if(i<M){const a=i*2;ri.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  add({p:rp.slice(),u:ru.slice(),i:ri.slice()},.16);
+  add(geoFor(-1,.28),.85);add(geoFor(1,.28),.85);
+}
+
+
 /* ---------- the car (RoboRacer-like, 1/10 scale look) ---------- */
 const car=new T3.Group();
 const M=c=>new T3.MeshStandardMaterial({color:c,roughness:.55,metalness:.1});
@@ -405,9 +436,9 @@ function frameAt(u){const x=Math.max(0,Math.min(N-1e-6,u*N)),i=Math.floor(x),t=x
 function heading(u){const h=V(0,0,0);for(let k=-10;k<=10;k++){const q=Math.max(0,Math.min(N,Math.round((u+k*.006)*N)));h.add(TG[q])}h.y=0;return h.normalize()}
 
 let shift=0;
-let cCar=.6;
+let cCar=.6,cIcra=.95;
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?50:34;cam.updateProjectionMatrix();
-  const e=document.getElementById('car'),max=story.offsetHeight-h;if(e)cCar=Math.max(0,Math.min(1,(e.offsetTop+e.offsetHeight/2-h/2)/Math.max(1,max)))}
+  const e=document.getElementById('car'),max=story.offsetHeight-h;const ic=document.getElementById('icra');if(ic)cIcra=Math.max(0,Math.min(1,(ic.offsetTop+ic.offsetHeight/2-h/2)/Math.max(1,max)));if(e)cCar=Math.max(0,Math.min(1,(e.offsetTop+e.offsetHeight/2-h/2)/Math.max(1,max)))}
 addEventListener('resize',resize);resize();
 const qT=new T3.Quaternion(),mT=new T3.Matrix4();
 const smHead=V(0,0,1);let firstCar=true;
@@ -432,6 +463,8 @@ function tick(){
   const ds=(u-prevU)*curve.getLength();prevU=u;
   for(const w of wheels)w.rotation.x+=ds/.31;
   uni.uProg.value=u;uni.uHead.value=u;
+  // the river arrives with the ICRA chapter and melts away as you leave it, either way you scroll
+  riverU.uOn.value=ss(cIcra-.14,cIcra-.03,cur);
 
   // camera: one calm drone shot. Fixed height, no roll, no sway; it only drifts with the track's overall direction.
   smHead.lerp(heading(u),reduce?1:Math.min(1,.025*dt/16.7)).normalize();
