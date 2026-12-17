@@ -706,7 +706,6 @@ Source: the simulator's own docs site (`docs/site/` of the RoboRacer Sim reposit
 | SIM-05 | `public/sim/assets/img/cam_driver.jpg` | jpg | 1250x710 | 94,637 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
 | SIM-06 | `public/sim/assets/img/cam_orbit.jpg` | jpg | 1250x710 | 90,752 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
 | SIM-07 | `public/sim/assets/img/cam_surface.jpg` | jpg | 1250x710 | 48,549 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
-| SIM-08 | `public/sim/assets/img/car_hero.jpg` | jpg | 1200x900 | 93,254 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
 | SIM-09 | `public/sim/assets/img/depth_panel.jpg` | jpg | 350x265 | 12,249 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
 | SIM-10 | `public/sim/assets/img/driver_view.jpg` | jpg | 1250x710 | 47,570 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
 | SIM-11 | `public/sim/assets/img/erase.jpg` | jpg | 1600x950 | 157,560 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
@@ -730,3 +729,12 @@ Source: the simulator's own docs site (`docs/site/` of the RoboRacer Sim reposit
 | SIM-29 | `public/sim/assets/img/recording.jpg` | jpg | 1600x940 | 215,073 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
 | SIM-30 | `public/sim/assets/img/teleop.webp` | webp | 720x452 | 312,112 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ | re-encoded from GIF |
 | SIM-31 | `public/sim/assets/img/viewer_full.jpg` | jpg | 1400x822 | 126,765 B | simulator screenshot | RoboRacer Sim repo docs/site/assets/img | own media (RoboRacer team) | /sim/ |  |
+| SIM-60 | `public/sim/assets/img/car_360.webp` | webp | 900x506 | 933,880 B | simulator capture | roboracer_sim_car_360.gif from the team's desktop, re-encoded (every 2nd frame) | own media (RoboRacer team) | /sim/ | replaces car_hero.jpg |
+| SIM-61 | `public/sim/assets/img/mod/maps.jpg` | jpg | 640x400 | 24,500 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-62 | `public/sim/assets/img/mod/edit.jpg` | jpg | 640x400 | 43,084 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-63 | `public/sim/assets/img/mod/live.jpg` | jpg | 640x400 | 32,154 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-64 | `public/sim/assets/img/mod/race.jpg` | jpg | 640x400 | 34,392 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-65 | `public/sim/assets/img/mod/sensors.jpg` | jpg | 640x400 | 22,163 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-66 | `public/sim/assets/img/mod/viewer.jpg` | jpg | 640x400 | 36,225 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-67 | `public/sim/assets/img/mod/api.jpg` | jpg | 640x400 | 35,575 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
+| SIM-68 | `public/sim/assets/img/mod/training.jpg` | jpg | 640x400 | 19,490 B | simulator screenshot crop | cropped from existing /sim/ screenshots | own media (RoboRacer team) | /sim/ | feature card thumbnail |
