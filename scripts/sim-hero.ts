@@ -249,57 +249,129 @@ if (stage) {
 
   const heading = (pose: CarPose) => Math.atan2(pose.f[0], pose.f[2]);
   const BASE = 1.2; // the stretch either side of a point that its turning is read from
+  const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+  const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
-  // How the cars drive: grip limits the speed through a bend, so they brake in, slow round it and accelerate out.
-  // The lap is timed once (T[i] = seconds to reach sample i); every car follows that same schedule, offset round the lap.
-  let drive: { total: number; lap: number; grip: number; T: number[]; V: number[]; turn: number[] } | null = null;
-  const driving = () => {
-    const total = len[SAMPLES];
-    if (drive && drive.total === total) return drive;
+  // Each car is simulated, not animated: a bicycle model (rear axle, wheelbase, steering angle) drives it, a pure-pursuit
+  // steering law tries to follow the road, a speed controller brakes it for bends and a spring-and-damper body leans and dips
+  // with the forces on it. Heading, speed and pose all come out of that, so they are smooth and obey the same limits.
+  const VMAX = 7.6, VMIN = 3.6, ACC = 3.2, BRAKE = 5.5, STEER_MAX = 0.5, STEER_RATE = 3;
+  type Sim = {
+    x: number; z: number; psi: number; v: number; delta: number; // rear axle, heading, speed, steering angle
+    s: number; roll: number; rollV: number; dip: number; dipV: number; spin: number;
+    aLat: number; aLong: number; ground: number; slope: number;
+  };
+  let sims: Sim[] = [];
+  let simT = 0;
+  let speedAt: number[] = [], speedFor = 0;
+
+  /** The road's centre line at arc length s: position, plus the segment index and fraction. */
+  const centre = (s: number) => {
+    const total = len[SAMPLES], v = clamp(s, 0, total - 1e-3);
+    let lo = 0, hi = SAMPLES;
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (len[m] <= v) lo = m; else hi = m; }
+    const f = (v - len[lo]) / (len[lo + 1] - len[lo]);
+    return { x: C[lo][0] + (C[lo + 1][0] - C[lo][0]) * f, y: C[lo][1] + (C[lo + 1][1] - C[lo][1]) * f, z: C[lo][2] + (C[lo + 1][2] - C[lo][2]) * f, i: lo, f };
+  };
+  /** The speed grip allows round the bend at s, then braking and acceleration limits applied along the road. */
+  const profile = () => {
+    if (speedFor === len[SAMPLES] && speedAt.length) return speedAt;
     const turn = Array.from({ length: SAMPLES + 1 }, (_, i) => {
-      const s = len[i], a = heading(poseAt(s - BASE)), b = heading(poseAt(s + BASE));
-      return Math.atan2(Math.sin(b - a), Math.cos(b - a)) / (2 * BASE); // signed: positive turns right
+      const a = heading(poseAt(len[i] - BASE)), b = heading(poseAt(len[i] + BASE));
+      return Math.abs(wrap(b - a)) / (2 * BASE);
     });
-    const sorted = turn.map(Math.abs).sort((x, y) => x - y), sharp = sorted[Math.floor(sorted.length * 0.9)] || 1e-3;
-    const VMAX = 7.6, VMIN = 3.6, ACC = 3.2, BRAKE = 5.5;
-    const V = turn.map((k) => Math.max(VMIN, Math.min(VMAX, VMIN * Math.sqrt(sharp / Math.max(Math.abs(k), 1e-6)))));
-    for (let pass = 0; pass < 2; pass++) {                                 // two laps' worth so the loop closes
-      for (let i = 0; i < SAMPLES * 2; i++) {                              // power limit going forward
-        const a = i % SAMPLES, b = (i + 1) % SAMPLES, ds = len[a + 1] - len[a];
-        V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * ACC * ds));
-      }
-      for (let i = SAMPLES * 2; i > 0; i--) {                              // brake limit going backward
-        const a = i % SAMPLES, b = (i - 1 + SAMPLES) % SAMPLES, ds = len[b + 1] - len[b];
-        V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * BRAKE * ds));
+    const sorted = [...turn].sort((x, y) => x - y), sharp = sorted[Math.floor(sorted.length * 0.9)] || 1e-3;
+    const V = turn.map((k) => clamp(VMIN * Math.sqrt(sharp / Math.max(k, 1e-6)), VMIN, VMAX));
+    for (let i = 0; i < SAMPLES; i++) V[i + 1] = Math.min(V[i + 1], Math.sqrt(V[i] ** 2 + 2 * ACC * (len[i + 1] - len[i])));
+    for (let i = SAMPLES; i > 0; i--) V[i - 1] = Math.min(V[i - 1], Math.sqrt(V[i] ** 2 + 2 * BRAKE * (len[i] - len[i - 1])));
+    speedFor = len[SAMPLES];
+    return (speedAt = V);
+  };
+
+  const spawn = (s: number): Sim => {
+    const p = centre(s), q = centre(s + 1), V = profile();
+    return { x: p.x, z: p.z, psi: Math.atan2(q.x - p.x, q.z - p.z), v: V[p.i], delta: 0, s, roll: 0, rollV: 0, dip: 0, dipV: 0, spin: 0, aLat: 0, aLong: 0, ground: p.y, slope: 0 };
+  };
+
+  const step = (c: Sim, dt: number, L: number, k: number) => {
+    const total = len[SAMPLES], V = profile();
+    // Where on the road the rear axle is: the nearest point just ahead of where it was.
+    let best = c.s, bd = Infinity;
+    for (let s = c.s - 0.5; s <= c.s + 3; s += 0.1) {
+      const p = centre(s), d = (p.x - c.x) ** 2 + (p.z - c.z) ** 2;
+      if (d < bd) { bd = d; best = s; }
+    }
+    c.s = best;
+    // Steering: aim at a point on the road ahead (further ahead the faster it goes), turn the wheels to arrive there.
+    const look = 1.4 + 0.3 * c.v, t = centre(c.s + look);
+    const alpha = wrap(Math.atan2(t.x - c.x, t.z - c.z) - c.psi);
+    const want = clamp(Math.atan2(2 * L * Math.sin(alpha), look), -STEER_MAX, STEER_MAX);
+    c.delta += clamp(want - c.delta, -STEER_RATE * dt, STEER_RATE * dt);   // the steering can only turn so fast
+    // Speed: follow the grip-limited profile with limited braking and acceleration.
+    const idx = Math.min(SAMPLES - 1, Math.floor((c.s / total) * SAMPLES));
+    const vt = V[idx];
+    const a = clamp((vt - c.v) * 3, -BRAKE, ACC);
+    c.aLong = a;
+    c.v = Math.max(0.5, c.v + a * dt);
+    // The bicycle model.
+    const yawRate = (c.v * Math.tan(c.delta)) / L;
+    c.psi += yawRate * dt;
+    c.x += c.v * Math.sin(c.psi) * dt;
+    c.z += c.v * Math.cos(c.psi) * dt;
+    c.aLat = c.v * yawRate;
+    c.spin += (c.v * dt) / (cars!.tyreRadius * k);
+    // The body on its springs: leans out of a bend, dips under braking, lifts under power.
+    const W0 = 14, ZETA = 0.45;
+    const rollTarget = 0.045 * clamp(c.aLat / 6, -1, 1), dipTarget = 0.03 * clamp(a / BRAKE, -1, 1);
+    c.rollV += (W0 * W0 * (rollTarget - c.roll) - 2 * ZETA * W0 * c.rollV) * dt;
+    c.roll += c.rollV * dt;
+    c.dipV += (W0 * W0 * (dipTarget - c.dip) - 2 * ZETA * W0 * c.dipV) * dt;
+    c.dip += c.dipV * dt;
+    // The ground under each axle: the car's height and slope come from where its two axles stand.
+    const rear = centre(c.s), ahead = { x: c.x + L * Math.sin(c.psi), z: c.z + L * Math.cos(c.psi) };
+    let fs = c.s, fd = Infinity;
+    for (let s = c.s; s <= c.s + 2 * L + 1; s += 0.05) {
+      const p = centre(s), d = (p.x - ahead.x) ** 2 + (p.z - ahead.z) ** 2;
+      if (d < fd) { fd = d; fs = s; }
+    }
+    const front = centre(fs);
+    c.ground = (rear.y + front.y) / 2;
+    c.slope = Math.atan2(front.y - rear.y, L);
+  };
+
+  const simulate = (now: number, L: number, k: number) => {
+    if (!sims.length) {
+      sims = CARS.map((at) => spawn(at * len[SAMPLES]));
+      simT = now;
+    }
+    const DT = 1 / 120;
+    let n = 0;
+    while (simT + DT <= now && n++ < 120) {
+      simT += DT;
+      for (const [i, c] of sims.entries()) {
+        step(c, DT, L, k);
+        if (c.s > len[SAMPLES] - 0.6) sims[i] = spawn(0.5);   // off the far end: back to the start of the road
       }
     }
-    V[SAMPLES] = V[0];
-    const T = [0];
-    for (let i = 0; i < SAMPLES; i++) T.push(T[i] + (len[i + 1] - len[i]) / ((V[i] + V[i + 1]) / 2));
-    return (drive = { total, lap: T[SAMPLES], grip: VMIN * VMIN * sharp, T, V, turn });
   };
 
   const paintCars = () => {
     if (!cars) return;
-    const d = driving(), r = cars;
+    const r = cars;
     const k = r.mm(size * 1.3);                                            // world units per mm: a car is about 1.3 x `size` long
-    const mix = (arr: number[], i: number, f: number) => arr[i] + (arr[i + 1] - arr[i]) * f;
-    const list = CARS.map((at, n) => {
-      const t = clock + at * d.lap, laps = Math.floor(t / d.lap), tau = t - laps * d.lap;
-      let lo = 0, hi = SAMPLES;                                            // which stretch of the lap this moment falls in
-      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (d.T[m] <= tau) lo = m; else hi = m; }
-      const f = (tau - d.T[lo]) / (d.T[lo + 1] - d.T[lo]);
-      const s = mix(len, lo, f), pose = poseAt(s);
-      const v = mix(d.V, lo, f), turn = mix(d.turn, lo, f);
-      const accel = (d.V[lo + 1] ** 2 - d.V[lo] ** 2) / (2 * (len[lo + 1] - len[lo]));
-      const steer = Math.max(-0.5, Math.min(0.5, Math.atan(r.wheelbase * k * turn)));  // bicycle model: follow the bend
-      const slope = Math.asin(Math.max(-1, Math.min(1, pose.f[1])));       // the track climbs and drops; the car goes with it
-      const tilt = slope - 0.012 * Math.max(-1, Math.min(1, accel / 4));   // nose dips braking, lifts accelerating
-      const roll = 0.05 * Math.max(-1, Math.min(1, (turn * v * v) / (d.grip || 1)));  // leans out of the bend, in step with the sideways load
-      return { n, pose, steer, tilt, roll, spin: ((laps * d.total + s) / (r.tyreRadius * k)) % (Math.PI * 2) };
-    })
-      .sort((x, y) => (project(y.pose.p)?.d ?? 0) - (project(x.pose.p)?.d ?? 0))
-      .map(({ n, pose, steer, tilt, roll, spin }) => ({ variant: n, p: pose.p, heading: heading(pose), steer, spin, tilt, roll, alpha: shown(pose.i) ** 2 }))
+    const L = r.wheelbase * k;
+    simulate(clock, L, k);
+    const list = sims
+      .map((c, n) => {
+        const i = Math.min(SAMPLES - 1, Math.floor((c.s / len[SAMPLES]) * SAMPLES));
+        const mid = { x: c.x + (L / 2) * Math.sin(c.psi), z: c.z + (L / 2) * Math.cos(c.psi) };
+        return { n, c, mid, i };
+      })
+      .sort((x, y) => (project([y.mid.x, y.c.ground, y.mid.z])?.d ?? 0) - (project([x.mid.x, x.c.ground, x.mid.z])?.d ?? 0))
+      .map(({ n, c, mid, i }) => ({
+        variant: n, p: [mid.x, c.ground, mid.z] as V3, heading: c.psi, steer: c.delta, spin: c.spin % (Math.PI * 2),
+        tilt: c.slope + c.dip, roll: c.roll, alpha: shown(i) ** 2,
+      }))
       .filter((c) => c.alpha > 0.01);
     r.render(list, { W, H, cam, pitch: PITCH, focal: FOCAL, scale: k });
   };
@@ -328,6 +400,8 @@ if (stage) {
       c.height = Math.round(H * dpr);
     }
     build();
+    sims = [];
+    speedAt = [];
     paintTrack();
     paintCars();
   };

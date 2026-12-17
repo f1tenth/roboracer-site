@@ -71,13 +71,15 @@ void main(){
 }`;
 const SVS = `#version 300 es
 in vec2 aUV;
-uniform vec3 uAt, uCam; uniform float uYaw, uK, uPitch, uFocal; uniform vec2 uHalf;
+uniform vec3 uAt, uCam; uniform float uYaw, uK, uPitch, uFocal, uTilt; uniform vec2 uHalf;
 out vec2 vUV;
 void main(){
   vUV = aUV;
   float c = cos(uYaw), s = sin(uYaw);
-  vec2 m = aUV * vec2(190., 330.);                         // mm on the floor under the car: across, along
-  vec3 w = uAt + uK * vec3(m.x*c + m.y*s, 0.6, -m.x*s + m.y*c);
+  vec2 m = aUV * vec2(185., 310.);                         // mm on the floor under the car: across, along
+  float ct = cos(uTilt), st = sin(uTilt);                  // lying on the slope the car stands on
+  vec3 f = vec3(m.x, m.y*st + 1.5, m.y*ct);
+  vec3 w = uAt + uK * vec3(f.x*c + f.z*s, f.y, -f.x*s + f.z*c);
   vec3 q = w - uCam;
   float cp = cos(uPitch), sp = sin(uPitch);
   float y = q.y*cp + q.z*sp, d = -q.y*sp + q.z*cp;
@@ -86,7 +88,7 @@ void main(){
 const SFS = `#version 300 es
 precision highp float;
 in vec2 vUV; uniform float uAlpha; out vec4 o;
-void main(){ float a = .55*smoothstep(1., .25, length(vUV))*uAlpha; o = vec4(0., 0., 0., a); }`;
+void main(){ float r = length(vUV*vec2(1.05, 1.)); float a = (.38*smoothstep(1., .2, r) + .55*smoothstep(.8, .45, r))*uAlpha; o = vec4(0., 0., 0., a); }`;
 
 export async function createCarRenderer(canvas: HTMLCanvasElement, url: string, accents: [number, number, number][]): Promise<CarRenderer | null> {
   const buf = await (await fetch(url)).arrayBuffer();
@@ -176,7 +178,7 @@ export async function createCarRenderer(canvas: HTMLCanvasElement, url: string, 
         g.uniform1f(U(p, "uFocal"), view.focal);
         g.uniform2f(U(p, "uHalf"), view.W / 2, view.H / 2);
         g.uniform1f(U(p, "uAlpha"), c.alpha);
-        g.uniform1f(U(p, "uTilt"), p === car ? c.tilt : 0);
+        g.uniform1f(U(p, "uTilt"), c.tilt);
         g.uniform1f(U(p, "uRoll"), p === car ? c.roll : 0);
       };
       for (const c of cars) {
