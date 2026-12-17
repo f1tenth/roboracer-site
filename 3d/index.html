@@ -275,7 +275,7 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
 <div id="tags" aria-hidden="true"><svg id="tagl"></svg>
   <div class="tag" data-g="1" data-a="a"><div class="in"><small>THE TRACK</small><b>z = 0</b><span>Same height every lap</span></div></div>
   <div class="tag" data-g="1" data-a="b"><div class="in"><small>THE POSE</small><b>x, y, heading</b><span>Three numbers, on a plane</span></div></div>
-  <div class="tag" data-g="1" data-a="c"><div class="in"><small>THE CAR</small><b>2D LiDAR</b><span>One flat scan line</span></div></div>
+  <div class="tag" data-g="1" data-a="c"><div class="in"><small>THE CAR</small><b>Steer + speed</b><span>Two controls on a flat floor</span></div></div>
   <div class="tag" data-g="2" data-a="a"><div class="in"><small>HEIGHT</small><b><i data-v="z" style="font-style:normal">z = 0.00 m</i></b><span>Climbs and drops</span></div></div>
   <div class="tag" data-g="2" data-a="b"><div class="in"><small>GRADE</small><b><i data-v="g" style="font-style:normal">0%</i></b><span>Slopes to plan for</span></div></div>
   <div class="tag" data-g="2" data-a="c"><div class="in"><small>THE CAR</small><b>Depth + IMU</b><span>Sees the terrain in 3D</span></div></div>
@@ -334,9 +334,10 @@ for(let i=0;i<=N;i++){
 }
 
 /* ---------- track ribbon with a "snake" fill shader ---------- */
+const I0=56; // the road starts just behind the car, not at the far end of the run-up
 const pos=[],aT=[],aS=[],idx=[];
 for(let i=0;i<=N;i++){for(const sd of[-1,1]){const v=P[i].clone().addScaledVector(SD[i],sd*W);pos.push(v.x,v.y,v.z);aT.push(i/N);aS.push(sd)}
-  if(i<N){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}}
+  if(i<N&&i>=I0){const a=i*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}}
 const tg=new T3.BufferGeometry();
 tg.setAttribute('position',new T3.Float32BufferAttribute(pos,3));
 tg.setAttribute('aT',new T3.Float32BufferAttribute(aT,1));
@@ -365,7 +366,7 @@ const trackMesh=new T3.Mesh(tg,trackMat);scene.add(trackMesh);
 const cp=[],ca=[],ci=[],pl=[];
 let k=0;
 for(let i=0;i<=N;i+=2){const e=P[i].clone().addScaledVector(SD[i],-W);cp.push(e.x,e.y,e.z,e.x,0,e.z);ca.push(i/N,1,i/N,0);
-  if(i+2<=N){const a=k*2;ci.push(a,a+1,a+2,a+1,a+3,a+2)}k++;
+  if(i+2<=N&&i>=I0){const a=k*2;ci.push(a,a+1,a+2,a+1,a+3,a+2)}k++;
   if(i%48===0&&P[i].y>.3){for(const sd of[-1,1]){const q=P[i].clone().addScaledVector(SD[i],sd*W);pl.push(q.x,q.y,q.z,q.x,0,q.z)}}}
 const cg=new T3.BufferGeometry();cg.setAttribute('position',new T3.Float32BufferAttribute(cp,3));
 const caa=[];for(let i=0;i<ca.length;i+=2){caa.push(ca[i],ca[i+1])}
@@ -473,8 +474,8 @@ fetch('/models/car/roboracer-car.bin').then(r=>r.arrayBuffer()).then(buf=>{
     '5d6070':'mid','646778':'mid','9a9db0':'mid','c4c7d3':'light','f2f3f7':'light','eceef3':'light','b81d2a':'acc','c81f2b':'acc'};
   const hex=(r,g,b)=>[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
   const mini=new Float32Array(nV*3);
-  for(let i=0;i<nV;i++){const k=FOLD[hex(c[3*i],c[3*i+1],c[3*i+2])]||'mid',v=PAL[k];mini[3*i]=v[0]/255;mini[3*i+1]=v[1]/255;mini[3*i+2]=v[2]/255}
-  const posA=new T3.BufferAttribute(Float32Array.from(q,v=>v*Q),3),colA=new T3.BufferAttribute(mini,3);
+  for(let i=0;i<nV;i++){const hx=hex(c[3*i],c[3*i+1],c[3*i+2]);if(hx==='16171d')camV.push(i);const k=FOLD[hx]||'mid',v=PAL[k];mini[3*i]=v[0]/255;mini[3*i+1]=v[1]/255;mini[3*i+2]=v[2]/255}
+  const posA=new T3.BufferAttribute(Float32Array.from(q,v=>v*Q),3),colA=new T3.BufferAttribute(mini,3);camAttr=colA;
   const mat=new T3.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.62,metalness:.05,side:T3.DoubleSide});
   mat.color.setScalar(.86); // the scene's lights are bright; this keeps the car solid rather than washed out
   const part=i=>{const g=new T3.BufferGeometry();g.setAttribute('position',posA);g.setAttribute('color',colA);
@@ -488,6 +489,14 @@ const sh=document.createElement('canvas');sh.width=sh.height=128;const sx=sh.get
 const rg=sx.createRadialGradient(64,64,4,64,64,62);rg.addColorStop(0,'rgba(30,20,70,.45)');rg.addColorStop(1,'rgba(30,20,70,0)');sx.fillStyle=rg;sx.fillRect(0,0,128,128);
 const shadow=new T3.Mesh(new T3.PlaneGeometry(2.1,3),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sh),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;shadow.position.y=.03;car.add(shadow);
+// The stereo depth camera is the CAD's own front deck block (the model's "black" vertices): dark with the car, lit in RoboRacer cyan while its chapter has the focus.
+let camAttr=null,camV=[],camLit=0;
+const INK=[20/255,21/255,32/255],CYAN=[0,.78,.82];
+// Two cyan eyes on the depth camera's front face, for the "new eyes" chapter.
+const eyes=[];for(const sx of[-1,1]){const e=new T3.Group(),core=new T3.Mesh(new T3.SphereGeometry(13*CAR_K,18,12),new T3.MeshBasicMaterial({color:0x19e3ec})),
+  halo=new T3.Mesh(new T3.SphereGeometry(26*CAR_K,18,12),new T3.MeshBasicMaterial({color:0x00c2cb,transparent:true,opacity:.28,depthWrite:false}));
+  e.add(core,halo);e.position.set(sx*52*CAR_K,108*CAR_K,172*CAR_K);e.visible=false;e.userData.halo=halo;car.add(e);eyes.push(e)}
+let eyeLit=0;
 car.scale.setScalar(1.15);
 scene.add(car);
 
@@ -508,6 +517,7 @@ const tagsOn=true,chapEl={1:document.querySelector('[data-k="1"]'),2:document.qu
 const hz=document.getElementById('hz'),hg=document.getElementById('hg'),hp=document.getElementById('hp'),hb=document.getElementById('hb');
 
 // continuous pose: interpolate between samples, no snapping
+const CK=CAR_K,camPt=()=>car.localToWorld(V(0,126*CK,150*CK)),vescPt=()=>car.localToWorld(V(8*CK,136*CK,45*CK));
 function frameAt(u){const x=Math.max(0,Math.min(N-1e-6,u*N)),i=Math.floor(x),t=x-i,j=Math.min(N,i+1);
   const L=(A)=>A[i].clone().lerp(A[j],t);return{p:L(P),t:L(TG).normalize(),s:L(SD).normalize(),n:L(NR).normalize()}}
 // slow heading: the track direction averaged over a long stretch, flattened, so the camera never twitches
@@ -581,11 +591,17 @@ function tick(){
   if(tagsOn){
     const vw=innerWidth,vh=innerHeight,sc=Math.min(vw/1440,vh/900);
     const pj=v=>{const q=v.clone().project(cam);return[(q.x*.5+.5)*vw,(-q.y*.5+.5)*vh]};
-    const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(car.localToWorld(V(0,.8,0)))};
+    const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(camPt()),v:pj(vescPt())};
     const OFF={a:[40,-215],b:[-270,135],c:[205,140]};
+    {const r3=document.getElementById('car').getBoundingClientRect(),on3=Math.abs((r3.top+r3.bottom)/2-vh/2)<vh*.45?1:0;
+     eyeLit+=(on3-eyeLit)*.1;const pulse=1+.18*Math.sin(performance.now()*.005);
+     for(const e of eyes){e.visible=eyeLit>.02;e.scale.setScalar(eyeLit*pulse);e.userData.halo.material.opacity=.28*eyeLit}}
+    {const r2=chapEl[2].getBoundingClientRect(),lit=Math.abs((r2.top+r2.bottom)/2-vh/2)<vh*.3?1:0;
+     camLit+=(lit-camLit)*.1;
+     if(camAttr){const a=camAttr.array;for(const i of camV)for(let j=0;j<3;j++)a[3*i+j]=INK[j]+(CYAN[j]-INK[j])*camLit;camAttr.needsUpdate=true}}
     for(const g of[1,2]){const r=chapEl[g].getBoundingClientRect(),on=Math.abs((r.top+r.bottom)/2-vh/2)<vh*.3;
       for(const t of tagEls[g]){
-        const k=t.dataset.a,an=A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-175,an[1]+OFF[k][1]*sc));
+        const k=t.dataset.a,an=(g===1&&k==='c')?A.v:A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-175,an[1]+OFF[k][1]*sc));
         t.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;t.classList.toggle('on',on);
         const h=t.offsetHeight,nx=Math.max(bx,Math.min(bx+214,an[0])),ny=Math.max(by,Math.min(by+h,an[1])),L=t._l;
         L.g.classList.toggle('on',on);L.l.setAttribute('x1',an[0]);L.l.setAttribute('y1',an[1]);L.l.setAttribute('x2',nx);L.l.setAttribute('y2',ny);L.c.setAttribute('cx',an[0]);L.c.setAttribute('cy',an[1])}}
