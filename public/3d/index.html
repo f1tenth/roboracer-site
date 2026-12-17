@@ -122,7 +122,7 @@ main{position:relative;z-index:2}
   <section class="ch" data-k="2">
     <div class="panel">
       <span class="kicker">The next tracks</span>
-      <h2>Now it <span class="grad">rises.</span></h2>
+      <h2>Now it rises to <span class="grad">3D.</span></h2>
       <p>Climbs, drops and banked turns. Off-road terrain where the car has to see and plan in three dimensions, not just steer on a floor.</p>
     </div>
   </section>
@@ -239,12 +239,12 @@ main{position:relative;z-index:2}
 </section>
 
 <style>
-#hud{transform:translateZ(0);will-change:transform,opacity;transition:opacity .3s;position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);z-index:3;display:flex;gap:22px;align-items:flex-end;padding:14px 18px;border-radius:6px;background:rgba(250,249,253,.95);font:500 13px Manrope,sans-serif;color:var(--muted)}
+#hud{transform:translateZ(0);will-change:transform,opacity;transition:opacity .3s;position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(12px,2vw,24px);z-index:3;display:flex;gap:14px;align-items:flex-end;padding:8px 12px;border-radius:6px;background:rgba(250,249,253,.95);font:500 11px Manrope,sans-serif;color:var(--muted)}
 #hud.off{opacity:0;pointer-events:none}
-#hud b{display:block;font:700 24px 'Space Grotesk',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-#hud .bar{width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+#hud b{display:block;font:700 16px 'Space Grotesk',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#hud .bar{width:80px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:5px}
 #hud .bar i{display:block;height:100%;width:0;background:var(--grad)}
-@media(max-width:760px){#hud{top:80px;bottom:auto;right:12px;gap:14px;padding:10px 12px}#hud b{font-size:18px}#hud .bar{width:70px}}
+@media(max-width:760px){#hud{top:80px;bottom:auto;right:12px;gap:12px;padding:7px 10px}#hud b{font-size:15px}#hud .bar{width:60px}}
 footer{position:relative;z-index:2;background:#0a0a12;color:#a8acc4;font-size:16px}
 footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:40px;padding:72px clamp(16px,5vw,72px) 64px;border-top:1px solid #1c1d2b}
 footer .brand p{margin:16px 0 0;color:#c9cce0}
@@ -258,6 +258,28 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
 @media(max-width:860px){footer .top{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .top{grid-template-columns:1fr}}
 </style>
+<style>
+#tags{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+@media(min-width:1000px){#tags{display:block}}
+#tagl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#tagl line{stroke:#6E5BFF;stroke-width:1.5;stroke-opacity:.55}
+#tagl circle{fill:#fff;stroke:#6E5BFF;stroke-width:2}
+#tagl g{opacity:0;transition:opacity .4s}#tagl g.on{opacity:1}
+.tag{position:absolute;left:0;top:0;width:214px;will-change:transform}
+.tag .in{padding:13px 16px 14px;border-radius:6px;background:rgba(250,249,253,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(40,30,90,.08);opacity:0;transform:translateY(10px) scale(.94);transform-origin:var(--o,0 100%);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.tag.on .in{opacity:1;transform:none}
+.tag small{display:block;font:700 12px Manrope,sans-serif;letter-spacing:.04em;color:var(--accent)}
+.tag b{display:block;margin-top:3px;font:700 26px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tag span{display:block;margin-top:5px;font:600 14px/1.35 Manrope,sans-serif;color:var(--muted)}
+</style>
+<div id="tags" aria-hidden="true"><svg id="tagl"></svg>
+  <div class="tag" data-g="1" data-a="a"><div class="in"><small>THE TRACK</small><b>z = 0</b><span>Same height every lap</span></div></div>
+  <div class="tag" data-g="1" data-a="b"><div class="in"><small>THE POSE</small><b>x, y, heading</b><span>Three numbers, on a plane</span></div></div>
+  <div class="tag" data-g="1" data-a="c"><div class="in"><small>THE CAR</small><b>2D LiDAR</b><span>One flat scan line</span></div></div>
+  <div class="tag" data-g="2" data-a="a"><div class="in"><small>HEIGHT</small><b><i data-v="z" style="font-style:normal">z = 0.00 m</i></b><span>Climbs and drops</span></div></div>
+  <div class="tag" data-g="2" data-a="b"><div class="in"><small>GRADE</small><b><i data-v="g" style="font-style:normal">0%</i></b><span>Slopes to plan for</span></div></div>
+  <div class="tag" data-g="2" data-a="c"><div class="in"><small>THE CAR</small><b>Depth + IMU</b><span>Sees the terrain in 3D</span></div></div>
+</div>
 <div id="hud" aria-live="off">
   <div>Height<b id="hz">z = 0.00 m</b></div>
   <div>Grade<b id="hg">0%</b></div>
@@ -359,6 +381,63 @@ scene.add(new T3.LineSegments(plg,new T3.LineBasicMaterial({color:0xb9b2dc,trans
 /* ---------- ground ---------- */
 const grid=new T3.GridHelper(420,70,0xe4e1ef,0xecebf4);grid.position.y=-.16;scene.add(grid);
 
+/* ---------- Seoul around the track: pale 3D outlines of its buildings, in for the ICRA chapter ---------- */
+const cityU={uOn:{value:0}},cityMeshes=[];
+{
+  let seed=11;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const tk=[];for(let i=0;i<=N;i+=6)tk.push([P[i].x,P[i].z,P[i].y]);
+  const nearTrack=(x,z,m)=>tk.some(t=>Math.hypot(t[0]-x,t[1]-z)<m);
+  const trackCap=(x,z,H)=>{let d=1e9,y=0;for(const t of tk){const q=Math.hypot(t[0]-x,t[1]-z);if(q<d){d=q;y=t[2]}}return d<34?Math.min(H,Math.max(3,y*.7)):H};
+  const bp=[],bi=[],ol=[],fl=[];                       // faces, outlines, floor lines
+  const seg=(A,u,v)=>A.push(u[0],u[1],u[2],v[0],v[1],v[2]);
+  // one storey-stack: an n-sided prism from y0 up h, its top scaled by `top` (a box is n = 4, a tower n = 8-16)
+  const level=(x,z,n,rx,rz,y0,h,top,floors)=>{
+    const ring=(y,k)=>{const o=[];for(let i=0;i<n;i++){const t=Math.PI/n+i*2*Math.PI/n;o.push([x+rx*k*Math.cos(t),y,z+rz*k*Math.sin(t)])}return o};
+    const bo=ring(y0,1),to=ring(y0+h,top),base=bp.length/3;
+    for(const v of bo.concat(to))bp.push(v[0],v[1]-.1,v[2]);
+    for(let i=0;i<n;i++){const j=(i+1)%n;bi.push(base+i,base+j,base+n+j,base+i,base+n+j,base+n+i);
+      seg(ol,bo[i],bo[j]);seg(ol,to[i],to[j]);if(n<=8||i%3===0)seg(ol,bo[i],to[i])}
+    for(let i=1;i<n-1;i++)bi.push(base+n,base+n+i,base+n+i+1);
+    if(floors&&h>floors*2.5)for(let y=y0+floors;y<y0+h-floors*.5;y+=floors){const r=ring(y,1+(top-1)*(y-y0)/h);for(let i=0;i<n;i++)seg(fl,r[i],r[(i+1)%n])}
+    return y0+h};
+  const mast=(x,y,z,h)=>seg(ol,[x,y,z],[x,y+h,z]);
+  const hw=v=>v*.7071;                                                // half-width of a box → polygon radius
+  const stepped=(x,z,w,d,H)=>{const L=2+(rnd()*2|0);let y=0,k=1;for(let l=0;l<L;l++){const hh=l?H*.5/(L-1):H*.5;y=level(x,z,4,hw(w)*k,hw(d)*k,y,hh,l?.97:1,1.1);k*=.72}mast(x,y,z,H*.14)};
+  const tapered=(x,z,w,d,H)=>{const y=level(x,z,4,hw(w),hw(d),0,H,.55,1.1);mast(x,y,z,H*.2)};
+  const round=(x,z,r,H)=>{let y=level(x,z,14,r,r,0,H*.82,1,1.1);y=level(x,z,14,r*.55,r*.55,y,H*.18,.9);};
+  const slabs=(x,z,len,d,H)=>{for(let i=-1;i<=1;i++)level(x,z+i*d*2.3,4,hw(len),hw(d),0,H,1,1)};   // the long apartment blocks Seoul is known for
+  // the places everyone knows
+  const NX=-34,NZ=56,NR=19,NH=6.5;
+  const lotte=(x,z)=>{let y=level(x,z,8,2.5,2.5,0,30,.62,1.4);y=level(x,z,8,1.55,1.55,y,12,.36,1.4);mast(x,y,z,6)};      // Lotte World Tower: tall, tapering
+  const b63=(x,z)=>{level(x-3.4,z,4,hw(3.4),hw(3.6),0,11,1,1.2);level(x,z,4,hw(3.8),hw(3.6),0,20,1,1.2);level(x+3.5,z,4,hw(3.4),hw(3.6),0,14,1,1.2)};  // the 63 Building: three stepped slabs
+  const nseoul=()=>{for(let j=0;j<9;j++){const r=NR*(1-j/9),y=NH*(1-(r/NR)**2)*1.0;const n=36;for(let i=0;i<n;i++){const t0=i/n*6.2832,t1=(i+1)/n*6.2832;seg(fl,[NX+r*Math.cos(t0),y,NZ+r*Math.sin(t0)],[NX+r*Math.cos(t1),y,NZ+r*Math.sin(t1)])}}   // Namsan, as contour rings
+    level(NX,NZ,16,.4,.4,NH,18,1);level(NX,NZ,16,1.7,1.7,NH+13,1.6,1);level(NX,NZ,16,1,1,NH+14.6,1.2,.6);mast(NX,NH+15.8,NZ,7)};              // N Seoul Tower: mast, drum, cap, antenna
+  const ddp=(x,z)=>level(x,z,22,9,5,0,3.2,.78,1);                                                                                           // Dongdaemun Design Plaza: low and curving
+  const gate=(x,z)=>{level(x,z,4,hw(5),hw(3),0,1.6,1);level(x,z,4,hw(6.2),hw(4.2),1.6,.9,.62);level(x,z,4,hw(3.6),hw(2.2),2.5,1.2,1);level(x,z,4,hw(4.8),hw(3.2),3.7,.8,.5)};  // a palace gate, two hipped roofs
+  nseoul();lotte(134,160);b63(-100,92);ddp(62,44);gate(50,64);gate(-8,66);
+  const hubs=[[8,52,46,18],[96,152,50,22],[-70,150,34,10]];            // the old centre, Gangnam and Jamsil, Yeouido's side
+  for(let x=-130;x<=190;x+=9)for(let z=20;z<=200;z+=9){
+    const px=x+(rnd()-.5)*4,pz=z+(rnd()-.5)*4;
+    if(rnd()<.45||nearTrack(px,pz,8)||Math.hypot(px-NX,pz-NZ)<NR+2||Math.hypot(px-134,pz-160)<7||Math.hypot(px+100,pz-92)<8||Math.hypot(px-62,pz-44)<11)continue;
+    let H=3+rnd()*3;for(const [hx,hz,sg,hh] of hubs)H+=hh*Math.exp(-((px-hx)**2+(pz-hz)**2)/(2*sg*sg))*(.35+.65*rnd());
+    H=trackCap(px,pz,H);
+    const w=2.4+rnd()*2.8,d=2.4+rnd()*2.8,k=rnd();
+    if(k<.42)stepped(px,pz,w,d,H);else if(k<.62)tapered(px,pz,w,d,H);else if(k<.78)round(px,pz,w*.6,H);else slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.6))}
+  // Solid, not see-through: each building is filled with the page's own pale tone, so it hides what is behind it and only
+  // its own edges show. The fade is a blend into the background colour, not transparency.
+  const head=`uniform float uOn;varying vec3 vP;const vec3 BG=vec3(.965,.961,.984);const vec3 INK=vec3(.70,.69,.82);
+   float fade(){float away=1.-smoothstep(60.,175.,length(vP.xz-vec2(30.,105.)));return away*uOn*(1.-.3*smoothstep(0.,36.,vP.y));}`;
+  const vs=`varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+  const faceMat=new T3.ShaderMaterial({uniforms:cityU,vertexShader:vs,side:T3.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,
+   fragmentShader:head+`void main(){vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));float up=abs(n.y);
+     float side=.5+.5*abs(dot(n,normalize(vec3(.6,0.,.8))));                      // roofs pale, walls a little deeper, one side deeper still
+     float s=mix(.2+.16*side,.07,up);gl_FragColor=vec4(mix(BG,INK,s*fade()),1.);}`});
+  const lineMat=k=>new T3.ShaderMaterial({uniforms:cityU,vertexShader:vs,fragmentShader:head+`void main(){gl_FragColor=vec4(mix(BG,INK,${k}*fade()),1.);}`});
+  const geo=(pos,idx)=>{const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(pos,3));if(idx)g.setIndex(idx);return g};
+  cityMeshes.push(new T3.Mesh(geo(bp,bi),faceMat),new T3.LineSegments(geo(ol),lineMat('.85')),new T3.LineSegments(geo(fl),lineMat('.4')));
+  for(const m of cityMeshes){m.visible=false;scene.add(m)}
+}
+
 /* ---------- the car (RoboRacer-like, 1/10 scale look) ---------- */
 const car=new T3.Group();
 const M=c=>new T3.MeshStandardMaterial({color:c,roughness:.55,metalness:.1});
@@ -396,6 +475,9 @@ const hudEl=document.getElementById('hud');let seen;const hud=()=>hudEl.classLis
 const box3=new T3.Box3().setFromPoints(P);const ctr=box3.getCenter(V(0,0,0));const size=box3.getSize(V(0,0,0)).length();
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 const camPos=V(0,0,0),camLook=V(0,0,0);let first=true;
+const tagsOn=true,chapEl={1:document.querySelector('[data-k="1"]'),2:document.querySelector('[data-k="2"]')},tagEls={1:[],2:[]},tagVals=[...document.querySelectorAll('.tag [data-v]')];
+{const svg=document.getElementById('tagl'),NS='http://www.w3.org/2000/svg';
+ for(const t of document.querySelectorAll('.tag')){const g=document.createElementNS(NS,'g'),l=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');c.setAttribute('r',4.5);g.append(l,c);svg.append(g);t._l={g,l,c};tagEls[t.dataset.g].push(t)}}
 const hz=document.getElementById('hz'),hg=document.getElementById('hg'),hp=document.getElementById('hp'),hb=document.getElementById('hb');
 
 // continuous pose: interpolate between samples, no snapping
@@ -405,9 +487,9 @@ function frameAt(u){const x=Math.max(0,Math.min(N-1e-6,u*N)),i=Math.floor(x),t=x
 function heading(u){const h=V(0,0,0);for(let k=-10;k<=10;k++){const q=Math.max(0,Math.min(N,Math.round((u+k*.006)*N)));h.add(TG[q])}h.y=0;return h.normalize()}
 
 let shift=0;
-let cCar=.6;
+let cCar=.6,cIcra=.95;
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<760?50:34;cam.updateProjectionMatrix();
-  const e=document.getElementById('car'),max=story.offsetHeight-h;if(e)cCar=Math.max(0,Math.min(1,(e.offsetTop+e.offsetHeight/2-h/2)/Math.max(1,max)))}
+  const e=document.getElementById('car'),max=story.offsetHeight-h;const ic=document.getElementById('icra');if(ic)cIcra=Math.max(0,Math.min(1,(ic.offsetTop+ic.offsetHeight/2-h/2)/Math.max(1,max)));if(e)cCar=Math.max(0,Math.min(1,(e.offsetTop+e.offsetHeight/2-h/2)/Math.max(1,max)))}
 addEventListener('resize',resize);resize();
 const qT=new T3.Quaternion(),mT=new T3.Matrix4();
 const smHead=V(0,0,1);let firstCar=true;
@@ -422,7 +504,7 @@ function tick(){
     vel+=(.012*(mid-cur)-.22*vel)*h;const cap=.0042;vel=cap*Math.tanh(vel/cap);cur+=vel*h}}
   spd+=(Math.abs(vel)-spd)*.1;uni.uSpd.value=spd;
   cur=Math.max(0,Math.min(1,cur));
-  const u=0.004+cur*0.99;
+  const u=0.045+cur*0.95;
   const f=frameAt(u);
   // car: exact on the track, body orientation eased so bumps read as suspension, not jitter
   const x=f.n.clone().cross(f.t).normalize();
@@ -432,6 +514,8 @@ function tick(){
   const ds=(u-prevU)*curve.getLength();prevU=u;
   for(const w of wheels)w.rotation.x+=ds/.31;
   uni.uProg.value=u;uni.uHead.value=u;
+  // the city arrives with the ICRA chapter and melts away as you leave it, either way you scroll
+  cityU.uOn.value=ss(cIcra-.14,cIcra-.03,cur);const showCity=cityU.uOn.value>.01;for(const m of cityMeshes)m.visible=showCity;
 
   // camera: one calm drone shot. Fixed height, no roll, no sway; it only drifts with the track's overall direction.
   smHead.lerp(heading(u),reduce?1:Math.min(1,.025*dt/16.7)).normalize();
@@ -465,6 +549,22 @@ function tick(){
   const gr=f.t.y/Math.hypot(f.t.x,f.t.z)*100;hg.textContent=(gr>0.5?'+':'')+(Math.abs(gr)<.5?0:gr).toFixed(0)+'%';
   hp.textContent=Math.round(cur*100)+'%';hb.style.width=(cur*100)+'%';
 
+
+  // labelled blocks for the two chapters: a line from the car or the track to a block that pops in beside it
+  if(tagsOn){
+    const vw=innerWidth,vh=innerHeight,sc=Math.min(vw/1440,vh/900);
+    const pj=v=>{const q=v.clone().project(cam);return[(q.x*.5+.5)*vw,(-q.y*.5+.5)*vh]};
+    const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(car.localToWorld(V(0,.8,0)))};
+    const OFF={a:[40,-215],b:[-270,135],c:[205,140]};
+    for(const g of[1,2]){const r=chapEl[g].getBoundingClientRect(),on=Math.abs((r.top+r.bottom)/2-vh/2)<vh*.3;
+      for(const t of tagEls[g]){
+        const k=t.dataset.a,an=A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-175,an[1]+OFF[k][1]*sc));
+        t.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;t.classList.toggle('on',on);
+        const h=t.offsetHeight,nx=Math.max(bx,Math.min(bx+214,an[0])),ny=Math.max(by,Math.min(by+h,an[1])),L=t._l;
+        L.g.classList.toggle('on',on);L.l.setAttribute('x1',an[0]);L.l.setAttribute('y1',an[1]);L.l.setAttribute('x2',nx);L.l.setAttribute('y2',ny);L.c.setAttribute('cx',an[0]);L.c.setAttribute('cy',an[1])}}
+    const bank=Math.abs(roll[Math.round(u*N)])*57.2958;
+    for(const e of tagVals)e.textContent=e.dataset.v==='z'?'z = '+z.toFixed(2)+' m':(gr>0.5?'+':'')+(Math.abs(gr)<.5?0:gr).toFixed(0)+'%';
+  }
   renderer.render(scene,cam);
   requestAnimationFrame(tick);
 }
