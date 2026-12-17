@@ -29,7 +29,6 @@ const SAMPLES = 640;
 const CARS = [0.2, 0.47, 0.74]; // where each starts, as a share of the lap
 /** The cars' wings: the real car's red, then the page's cyan and magenta. */
 const ACCENTS: [number, number, number][] = [[184, 29, 42], [0, 209, 218], [251, 80, 220]];
-const SPEED = 5.5; // world units a second
 /** The edges' glow, as [extra width in px, opacity]: soft wide strokes under each edge. */
 const GLOW: [number, number][] = [[16, 0.025], [10, 0.045], [5, 0.075]];
 
@@ -239,28 +238,70 @@ if (stage) {
   };
 
   let cars: CarRenderer | null = null;
-  createCarRenderer(over, "/models/car/roboracer-car.bin", ACCENTS)
-    .then((r) => { cars = r; paintCars(); go(); })
-    .catch(() => { /* the track still shows without the cars */ });
+  const start = () =>
+    createCarRenderer(over, "/models/car/roboracer-car.bin", ACCENTS)
+      .then((r) => { cars = r; paintCars(); go(); })
+      .catch(() => { /* the track still shows without the cars */ });
+  start();
+  // If the browser drops the graphics context (a busy GPU, a sleeping tab), build the cars again when it is back.
+  over.addEventListener("webglcontextlost", (e) => { e.preventDefault(); cars = null; });
+  over.addEventListener("webglcontextrestored", () => { start(); });
 
   const heading = (pose: CarPose) => Math.atan2(pose.f[0], pose.f[2]);
+  const BASE = 1.2; // the stretch either side of a point that its turning is read from
+
+  // How the cars drive: grip limits the speed through a bend, so they brake in, slow round it and accelerate out.
+  // The lap is timed once (T[i] = seconds to reach sample i); every car follows that same schedule, offset round the lap.
+  let drive: { total: number; lap: number; grip: number; T: number[]; V: number[]; turn: number[] } | null = null;
+  const driving = () => {
+    const total = len[SAMPLES];
+    if (drive && drive.total === total) return drive;
+    const turn = Array.from({ length: SAMPLES + 1 }, (_, i) => {
+      const s = len[i], a = heading(poseAt(s - BASE)), b = heading(poseAt(s + BASE));
+      return Math.atan2(Math.sin(b - a), Math.cos(b - a)) / (2 * BASE); // signed: positive turns right
+    });
+    const sorted = turn.map(Math.abs).sort((x, y) => x - y), sharp = sorted[Math.floor(sorted.length * 0.9)] || 1e-3;
+    const VMAX = 7.6, VMIN = 3.6, ACC = 3.2, BRAKE = 5.5;
+    const V = turn.map((k) => Math.max(VMIN, Math.min(VMAX, VMIN * Math.sqrt(sharp / Math.max(Math.abs(k), 1e-6)))));
+    for (let pass = 0; pass < 2; pass++) {                                 // two laps' worth so the loop closes
+      for (let i = 0; i < SAMPLES * 2; i++) {                              // power limit going forward
+        const a = i % SAMPLES, b = (i + 1) % SAMPLES, ds = len[a + 1] - len[a];
+        V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * ACC * ds));
+      }
+      for (let i = SAMPLES * 2; i > 0; i--) {                              // brake limit going backward
+        const a = i % SAMPLES, b = (i - 1 + SAMPLES) % SAMPLES, ds = len[b + 1] - len[b];
+        V[b] = Math.min(V[b], Math.sqrt(V[a] * V[a] + 2 * BRAKE * ds));
+      }
+    }
+    V[SAMPLES] = V[0];
+    const T = [0];
+    for (let i = 0; i < SAMPLES; i++) T.push(T[i] + (len[i + 1] - len[i]) / ((V[i] + V[i + 1]) / 2));
+    return (drive = { total, lap: T[SAMPLES], grip: VMIN * VMIN * sharp, T, V, turn });
+  };
+
   const paintCars = () => {
     if (!cars) return;
-    const total = len[SAMPLES];
-    const k = cars.mm(size * 1.3);                                       // world units per mm: a car is about 1.3 x `size` long
-    const BASE = 1.2;                                                    // the stretch either side of a car its turning is read from
+    const d = driving(), r = cars;
+    const k = r.mm(size * 1.3);                                            // world units per mm: a car is about 1.3 x `size` long
+    const mix = (arr: number[], i: number, f: number) => arr[i] + (arr[i + 1] - arr[i]) * f;
     const list = CARS.map((at, n) => {
-      const run = at * total + clock * SPEED, s = run % total, pose = poseAt(s);
-      // Steering follows the bend ahead (a bicycle model); the wheels roll the distance driven.
-      const a = heading(poseAt(s - BASE)), b = heading(poseAt(s + BASE));
-      const turn = Math.atan2(Math.sin(b - a), Math.cos(b - a)) / (2 * BASE);
-      const steer = Math.max(-0.5, Math.min(0.5, Math.atan(cars!.wheelbase * k * turn)));
-      return { n, pose, steer, spin: (run / (cars!.tyreRadius * k)) % (Math.PI * 2) };
+      const t = clock + at * d.lap, laps = Math.floor(t / d.lap), tau = t - laps * d.lap;
+      let lo = 0, hi = SAMPLES;                                            // which stretch of the lap this moment falls in
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (d.T[m] <= tau) lo = m; else hi = m; }
+      const f = (tau - d.T[lo]) / (d.T[lo + 1] - d.T[lo]);
+      const s = mix(len, lo, f), pose = poseAt(s);
+      const v = mix(d.V, lo, f), turn = mix(d.turn, lo, f);
+      const accel = (d.V[lo + 1] ** 2 - d.V[lo] ** 2) / (2 * (len[lo + 1] - len[lo]));
+      const steer = Math.max(-0.5, Math.min(0.5, Math.atan(r.wheelbase * k * turn)));  // bicycle model: follow the bend
+      const slope = Math.asin(Math.max(-1, Math.min(1, pose.f[1])));       // the track climbs and drops; the car goes with it
+      const tilt = slope - 0.012 * Math.max(-1, Math.min(1, accel / 4));   // nose dips braking, lifts accelerating
+      const roll = 0.05 * Math.max(-1, Math.min(1, (turn * v * v) / (d.grip || 1)));  // leans out of the bend, in step with the sideways load
+      return { n, pose, steer, tilt, roll, spin: ((laps * d.total + s) / (r.tyreRadius * k)) % (Math.PI * 2) };
     })
       .sort((x, y) => (project(y.pose.p)?.d ?? 0) - (project(x.pose.p)?.d ?? 0))
-      .map(({ n, pose, steer, spin }) => ({ variant: n, p: pose.p, heading: heading(pose), steer, spin, alpha: shown(pose.i) ** 2 }))
+      .map(({ n, pose, steer, tilt, roll, spin }) => ({ variant: n, p: pose.p, heading: heading(pose), steer, spin, tilt, roll, alpha: shown(pose.i) ** 2 }))
       .filter((c) => c.alpha > 0.01);
-    cars.render(list, { W, H, cam, pitch: PITCH, focal: FOCAL, scale: k });
+    r.render(list, { W, H, cam, pitch: PITCH, focal: FOCAL, scale: k });
   };
 
   const running = () => visible && !still.matches && !document.hidden;

@@ -12,6 +12,9 @@ export type CarDraw = {
   /** Front wheels' steering angle and the wheels' roll angle (radians). */
   steer: number;
   spin: number;
+  /** Nose-up angle (the slope plus braking and accelerating) and roll (leaning out of a bend), radians. */
+  tilt: number;
+  roll: number;
   alpha: number;
 };
 export type View = { W: number; H: number; cam: V3; pitch: number; focal: number; scale: number };
@@ -29,7 +32,7 @@ const WING = [184, 29, 42]; // the wing's red in the model, recoloured per car
 const VS = `#version 300 es
 in vec3 aPos; in vec3 aCol;
 uniform vec3 uAt, uCam, uWheel;
-uniform float uYaw, uK, uPitch, uFocal, uSpin, uSteer, uIsWheel, uFront;
+uniform float uYaw, uK, uPitch, uFocal, uSpin, uSteer, uIsWheel, uFront, uTilt, uRoll;
 uniform vec2 uHalf;
 out vec3 vW; out vec3 vC;
 void main(){
@@ -41,6 +44,10 @@ void main(){
     if (uFront > .5) { float c2 = cos(uSteer), s2 = sin(uSteer); l = vec3(l.x*c2 + l.z*s2, l.y, -l.x*s2 + l.z*c2); }
     m = uWheel + l;
   }
+  float ct = cos(uTilt), st = sin(uTilt);                // the body follows the slope, dips under braking, leans out of bends
+  m = vec3(m.x, m.y*ct + m.z*st, -m.y*st + m.z*ct);
+  float cr = cos(uRoll), sr = sin(uRoll);
+  m = vec3(m.x*cr - m.y*sr, m.x*sr + m.y*cr, m.z);
   float c = cos(uYaw), s = sin(uYaw);
   vec3 w = uAt + uK * vec3(m.x*c + m.z*s, m.y, -m.x*s + m.z*c);
   vW = w; vC = aCol;
@@ -169,6 +176,8 @@ export async function createCarRenderer(canvas: HTMLCanvasElement, url: string, 
         g.uniform1f(U(p, "uFocal"), view.focal);
         g.uniform2f(U(p, "uHalf"), view.W / 2, view.H / 2);
         g.uniform1f(U(p, "uAlpha"), c.alpha);
+        g.uniform1f(U(p, "uTilt"), p === car ? c.tilt : 0);
+        g.uniform1f(U(p, "uRoll"), p === car ? c.roll : 0);
       };
       for (const c of cars) {
         g.useProgram(shadow);
