@@ -406,12 +406,28 @@ const cityU={uOn:{value:0}},cityMeshes=[];
   const mast=(x,y,z,h)=>seg(ol,[x,y,z],[x,y+h,z]);
   const hw=v=>v*.7071;                                                // half-width of a box → polygon radius
   const oct=v=>v/2/.9239;                                             // an octagon's radius for a flat-to-flat width v: chamfered, not boxy
-  // Everyday buildings: a low podium under a chamfered tower that tapers to a crown, Seoul's usual shape
-  const stepped=(x,z,w,d,H)=>{const pod=Math.min(2,H*.22);level(x,z,4,hw(w*1.3),hw(d*1.3),0,pod,1,0);
-    let y=level(x,z,8,oct(w),oct(d),pod,(H-pod)*.8,.88,1.3);y=level(x,z,8,oct(w)*.8,oct(d)*.8,y,(H-pod)*.2,.7,0);if(H>9&&rnd()<.5)mast(x,y,z,H*.15)};
-  const tapered=(x,z,w,d,H)=>{const y=level(x,z,8,oct(w),oct(d),0,H*.88,.5,1.3);level(x,z,8,oct(w)*.5,oct(d)*.5,y,H*.12,.5,0);mast(x,H,z,H*.18)};
-  const round=(x,z,r,H)=>{const y=level(x,z,16,r,r,0,H*.88,.9,1.3);level(x,z,16,r*.8,r*.8,y,H*.06,.85,0)};
-  const slabs=(x,z,len,d,H)=>{for(let i=-1;i<=1;i++)level(x,z+i*d*2.4,4,hw(len),hw(d),0,H,1,0)};   // the long apartment blocks Seoul is known for
+  // Everyday buildings: a handful of different silhouettes, each with its own proportions, so no two streets read alike.
+  const crown=(x,z,y,r,H)=>{const q=rnd();if(q<.4)mast(x,y,z,H*.16);else if(q<.7)level(x,z,8,r*.5,r*.5,y,H*.07,.6,0)};
+  // a slim needle: six or eight sides, a sloped top and a spire
+  const needle=(x,z,w,d,H)=>{const n=rnd()<.5?6:8,r=Math.min(w,d)*.36;let y=level(x,z,n,r,r,0,H*.9,.82,1.4);y=level(x,z,n,r*.82,r*.82,y,H*.1,.3,0);mast(x,y,z,H*.2)};
+  // set-backs: a ziggurat of three or four tiers, each narrower
+  const ziggurat=(x,z,w,d,H)=>{let y=0,k=1;const T=3+(rnd()*2|0);for(let i=0;i<T;i++){y=level(x,z,4,hw(w)*k,hw(d)*k,y,H/T*(i?.9:1.25),.97,1.3);k*=.74}mast(x,y,z,H*.12)};
+  // two towers of different heights joined by a sky-bridge
+  const twin=(x,z,w,d,H)=>{const o=Math.max(w,d)*.62;for(const [s,h] of[[-1,H],[1,H*.82]]){const y=level(x+s*o,z,4,hw(w*.7),hw(d*.7),0,h,.9,1.3);level(x+s*o,z,4,hw(w*.5),hw(d*.5),y,h*.06,.8,0)}level(x,z,4,hw(o*2-w*.3),hw(d*.3),H*.58,H*.07,1,0)};
+  // a flared crown: narrow shaft, wide top, like a wine glass
+  const flared=(x,z,w,d,H)=>{const r=Math.min(w,d)*.3;let y=level(x,z,12,r,r,0,H*.8,1,1.4);y=level(x,z,12,r,r,y,H*.2,1.9,0);level(x,z,12,r*1.9,r*1.9,y,H*.03,.9,0)};
+  // a wide podium with a tower standing off-centre
+  const podiumTower=(x,z,w,d,H)=>{const ph=Math.min(2.4,H*.2);level(x,z,4,hw(w*1.9),hw(d*1.3),0,ph,1,0);const ox=w*.35;let y=level(x+ox,z,8,oct(w*.8),oct(d*.8),ph,H-ph,.85,1.3);crown(x+ox,z,y,w*.4,H)};
+  // two blocks of different height set against each other
+  const notch=(x,z,w,d,H)=>{level(x-w*.3,z,4,hw(w*.8),hw(d),0,H,.96,1.3);level(x+w*.45,z+d*.15,4,hw(w*.7),hw(d*.8),0,H*.62,.96,1.3)};
+  // an apartment complex: a row of slim, tall towers standing together (Seoul's danji), never lying down
+  const danji=(x,z,w,d,H)=>{const n=3+(rnd()*2|0);for(let i=0;i<n;i++){const h=H*(.85+.3*rnd());level(x+(i-(n-1)/2)*2.6,z,4,hw(1.7),hw(3.4),0,h,1,1.2)}};
+  // old Seoul: a cluster of low tiled roofs
+  const hanok=(x,z)=>{for(let i=0;i<4;i++){const ox=(i%2-.5)*3.2,oz=((i>>1)-.5)*3.2;level(x+ox,z+oz,4,hw(2.2),hw(1.5),0,.5,1,0);level(x+ox,z+oz,4,hw(2.8),hw(2),.5,.5,.4,0)}};
+  const stepped=(x,z,w,d,H)=>{let y=level(x,z,8,oct(w),oct(d),0,H*.8,.88,1.3);y=level(x,z,8,oct(w)*.8,oct(d)*.8,y,H*.2,.7,0);crown(x,z,y,w*.4,H)};
+  const tower=(x,z,w,d,H,hub)=>{const k=rnd();
+    if(hub){if(k<.2)needle(x,z,w,d,H);else if(k<.36)ziggurat(x,z,w,d,H);else if(k<.5)twin(x,z,w,d,H);else if(k<.62)flared(x,z,w,d,H);else if(k<.8)podiumTower(x,z,w,d,H);else if(k<.9)notch(x,z,w,d,H);else stepped(x,z,w,d,H)}
+    else{if(k<.25)stepped(x,z,w,d,H);else if(k<.45)notch(x,z,w,d,H);else if(k<.65)podiumTower(x,z,w,d,H);else if(k<.8)needle(x,z,w,d,H);else danji(x,z,w,d,Math.max(7,H*.9))}};
   // the places everyone knows
   const NX=-34,NZ=56,NR=19,NH=6.5;
   const lotte=(x,z)=>{let y=level(x,z,16,3,3,0,24,.8,1.6);y=level(x,z,16,2.4,2.4,y,15,.52,1.6);y=level(x,z,16,1.25,1.25,y,8,.55,0);mast(x,y,z,6)};   // Lotte World Tower: a slim, curving taper, tallest of all
@@ -438,9 +454,10 @@ const cityU={uOn:{value:0}},cityMeshes=[];
     let dens=0,H=3+rnd()*3;for(const [hx,hz,sg,hh] of hubs){const g=Math.exp(-((px-hx)**2+(pz-hz)**2)/(2*sg*sg));dens+=g;H+=hh*g*(.35+.65*rnd())}
     if(rnd()>.3+.75*Math.min(1,dens))continue;
     H=trackCap(px,pz,H);rotY=GA;
-    const w=2.6+rnd()*2.4,d=2.6+rnd()*2.4,k=rnd();
-    if(H>13){if(k<.5)stepped(px,pz,w,d,H);else if(k<.8)tapered(px,pz,w,d,H);else round(px,pz,w*.6,H)}
-    else if(k<.45)slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.7));else stepped(px,pz,w,d,H);
+    const w=2.4+rnd()*3.2,d=2.4+rnd()*3.2,k=rnd();
+    if(H>13)tower(px,pz,w,d,H*(.85+.5*rnd()),true);
+    else if(Math.hypot(px-8,pz-52)<26&&k<.35)hanok(px,pz);
+    else if(k<.4)danji(px,pz,w,d,Math.max(8,H*1.1));else tower(px,pz,w,d,Math.max(5,H),false);
     rotY=0}
   // Solid, not see-through: each building is filled with the page's own pale tone, so it hides what is behind it and only
   // its own edges show. The fade is a blend into the background colour, not transparency.
@@ -466,8 +483,8 @@ const cityU={uOn:{value:0}},cityMeshes=[];
       const lat=lat0+rnd()*spread,al=(rnd()-.5)*3,px=P[i].x+sd.x*side*lat+t.x*al,pz=P[i].z+sd.z*side*lat+t.z*al;
       if(rnd()<.14||nearTrack(px,pz,5.8))continue;
       let H=3+rnd()*(row?15:6)+(row&&rnd()<.2?9:0);H=Math.max(3,Math.min(H,ty*.8+(row?22:8)));
-      const w=2.4+rnd()*2.6,d=2.4+rnd()*2.6,k=rnd();rotY=Math.atan2(t.x,t.z);
-      if(k<.45)stepped(px,pz,w,d,H);else if(k<.65)tapered(px,pz,w,d,H);else if(k<.78)round(px,pz,w*.6,H);else if(row)slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.6));else stepped(px,pz,w,d,H);rotY=0}}
+      const w=2.4+rnd()*3.2,d=2.4+rnd()*3.2,k=rnd();rotY=Math.atan2(t.x,t.z);
+      if(row&&k<.25)danji(px,pz,w,d,Math.max(8,H));else tower(px,pz,w,d,H,row&&rnd()<.5);rotY=0}}
   const sh=`uniform vec3 uCam;varying vec3 vP;const vec3 BG=vec3(.965,.961,.984);const vec3 INK=vec3(.70,.69,.82);
    float fade(){float f=(1.-smoothstep(32.,125.,distance(vP,uCam)))*(1.-.25*smoothstep(0.,36.,vP.y));return smoothstep(.3,1.,f);}`;
   const sFace=new T3.ShaderMaterial({uniforms:streetU,vertexShader:vs,side:T3.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,
