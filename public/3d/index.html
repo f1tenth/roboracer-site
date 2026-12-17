@@ -391,9 +391,11 @@ const cityU={uOn:{value:0}},cityMeshes=[];
   const trackCap=(x,z,H)=>{let d=1e9,y=0;for(const t of tk){const q=Math.hypot(t[0]-x,t[1]-z);if(q<d){d=q;y=t[2]}}return d<34?Math.min(H,Math.max(3,y*.7)):H};
   const bp=[],bi=[],ol=[],fl=[];                       // faces, outlines, floor lines
   const seg=(A,u,v)=>A.push(u[0],u[1],u[2],v[0],v[1],v[2]);
+  let rotY=0;                                          // the turn of whatever is built next: districts and streets have a grain
   // one storey-stack: an n-sided prism from y0 up h, its top scaled by `top` (a box is n = 4, a tower n = 8-16)
   const level=(x,z,n,rx,rz,y0,h,top,floors)=>{
-    const ring=(y,k)=>{const o=[];for(let i=0;i<n;i++){const t=Math.PI/n+i*2*Math.PI/n;o.push([x+rx*k*Math.cos(t),y,z+rz*k*Math.sin(t)])}return o};
+    const cr=Math.cos(rotY),sr=Math.sin(rotY);
+    const ring=(y,k)=>{const o=[];for(let i=0;i<n;i++){const t=Math.PI/n+i*2*Math.PI/n,lx=rx*k*Math.cos(t),lz=rz*k*Math.sin(t);o.push([x+lx*cr+lz*sr,y,z-lx*sr+lz*cr])}return o};
     const bo=ring(y0,1),to=ring(y0+h,top),base=bp.length/3;
     for(const v of bo.concat(to))bp.push(v[0],v[1]-.1,v[2]);
     for(let i=0;i<n;i++){const j=(i+1)%n;bi.push(base+i,base+j,base+n+j,base+i,base+n+j,base+n+i);
@@ -403,27 +405,43 @@ const cityU={uOn:{value:0}},cityMeshes=[];
     return y0+h};
   const mast=(x,y,z,h)=>seg(ol,[x,y,z],[x,y+h,z]);
   const hw=v=>v*.7071;                                                // half-width of a box → polygon radius
-  const stepped=(x,z,w,d,H)=>{const L=2+(rnd()*2|0);let y=0,k=1;for(let l=0;l<L;l++){const hh=l?H*.5/(L-1):H*.5;y=level(x,z,4,hw(w)*k,hw(d)*k,y,hh,l?.97:1,1.1);k*=.72}mast(x,y,z,H*.14)};
-  const tapered=(x,z,w,d,H)=>{const y=level(x,z,4,hw(w),hw(d),0,H,.55,1.1);mast(x,y,z,H*.2)};
-  const round=(x,z,r,H)=>{let y=level(x,z,14,r,r,0,H*.82,1,1.1);y=level(x,z,14,r*.55,r*.55,y,H*.18,.9);};
-  const slabs=(x,z,len,d,H)=>{for(let i=-1;i<=1;i++)level(x,z+i*d*2.3,4,hw(len),hw(d),0,H,1,1)};   // the long apartment blocks Seoul is known for
+  const oct=v=>v/2/.9239;                                             // an octagon's radius for a flat-to-flat width v: chamfered, not boxy
+  // Everyday buildings: a low podium under a chamfered tower that tapers to a crown, Seoul's usual shape
+  const stepped=(x,z,w,d,H)=>{const pod=Math.min(2,H*.22);level(x,z,4,hw(w*1.3),hw(d*1.3),0,pod,1,0);
+    let y=level(x,z,8,oct(w),oct(d),pod,(H-pod)*.8,.88,1.3);y=level(x,z,8,oct(w)*.8,oct(d)*.8,y,(H-pod)*.2,.7,0);if(H>9&&rnd()<.5)mast(x,y,z,H*.15)};
+  const tapered=(x,z,w,d,H)=>{const y=level(x,z,8,oct(w),oct(d),0,H*.88,.5,1.3);level(x,z,8,oct(w)*.5,oct(d)*.5,y,H*.12,.5,0);mast(x,H,z,H*.18)};
+  const round=(x,z,r,H)=>{const y=level(x,z,16,r,r,0,H*.88,.9,1.3);level(x,z,16,r*.8,r*.8,y,H*.06,.85,0)};
+  const slabs=(x,z,len,d,H)=>{for(let i=-1;i<=1;i++)level(x,z+i*d*2.4,4,hw(len),hw(d),0,H,1,0)};   // the long apartment blocks Seoul is known for
   // the places everyone knows
   const NX=-34,NZ=56,NR=19,NH=6.5;
-  const lotte=(x,z)=>{let y=level(x,z,8,2.5,2.5,0,30,.62,1.4);y=level(x,z,8,1.55,1.55,y,12,.36,1.4);mast(x,y,z,6)};      // Lotte World Tower: tall, tapering
-  const b63=(x,z)=>{level(x-3.4,z,4,hw(3.4),hw(3.6),0,11,1,1.2);level(x,z,4,hw(3.8),hw(3.6),0,20,1,1.2);level(x+3.5,z,4,hw(3.4),hw(3.6),0,14,1,1.2)};  // the 63 Building: three stepped slabs
+  const lotte=(x,z)=>{let y=level(x,z,16,3,3,0,24,.8,1.6);y=level(x,z,16,2.4,2.4,y,15,.52,1.6);y=level(x,z,16,1.25,1.25,y,8,.55,0);mast(x,y,z,6)};   // Lotte World Tower: a slim, curving taper, tallest of all
+  const coex=(x,z)=>{rotY=.2;level(x,z,4,hw(17),hw(7),0,1.8,1,0);                                                                                 // COEX, where ICRA 2027 is held: the long low mall...
+    let y=level(x+11,z-4,4,hw(4.4),hw(4.4),0,11,.96,1.2);y=level(x+11,z-4,4,hw(4.1),hw(4.1),y,6,.9,1.2);y=level(x+11,z-4,4,hw(3.6),hw(3.6),y,3,.8,0);   // ...the Trade Tower
+    y=level(x+11,z+4.5,4,hw(2),hw(2),0,13,.8,1.2);mast(x+11,y,z+4.5,3);level(x-9,z-5.5,8,oct(3.4),oct(3.4),0,10,.94,1.2);rotY=0};                      // ...the ASEM tower and the hotel
+  const b63=(x,z)=>{rotY=.5;let y=level(x,z,18,3.7,2.1,0,20,.94,1.1);level(x,z,18,3.4,1.9,y,2.5,.8,0);rotY=0};                                          // the 63 Building: one long curved slab
+  const ifc=(x,z)=>{level(x,z,4,hw(9),hw(5),0,1.6,1,0);[[-3,-1.3,16],[0,0,13],[3,1.3,10]].forEach(([dx,dz,h])=>{const y=level(x+dx,z+dz,8,oct(2.4),oct(2.4),1.6,h,.88,1.2);mast(x+dx,y,z+dz,2)})};  // Yeouido's IFC: three towers on a mall
   const nseoul=()=>{for(let j=0;j<9;j++){const r=NR*(1-j/9),y=NH*(1-(r/NR)**2)*1.0;const n=36;for(let i=0;i<n;i++){const t0=i/n*6.2832,t1=(i+1)/n*6.2832;seg(fl,[NX+r*Math.cos(t0),y,NZ+r*Math.sin(t0)],[NX+r*Math.cos(t1),y,NZ+r*Math.sin(t1)])}}   // Namsan, as contour rings
     level(NX,NZ,16,.4,.4,NH,18,1);level(NX,NZ,16,1.7,1.7,NH+13,1.6,1);level(NX,NZ,16,1,1,NH+14.6,1.2,.6);mast(NX,NH+15.8,NZ,7)};              // N Seoul Tower: mast, drum, cap, antenna
-  const ddp=(x,z)=>level(x,z,22,9,5,0,3.2,.78,1);                                                                                           // Dongdaemun Design Plaza: low and curving
-  const gate=(x,z)=>{level(x,z,4,hw(5),hw(3),0,1.6,1);level(x,z,4,hw(6.2),hw(4.2),1.6,.9,.62);level(x,z,4,hw(3.6),hw(2.2),2.5,1.2,1);level(x,z,4,hw(4.8),hw(3.2),3.7,.8,.5)};  // a palace gate, two hipped roofs
-  nseoul();lotte(134,160);b63(-100,92);ddp(62,44);gate(50,64);gate(-8,66);
+  const ddp=(x,z)=>{rotY=-.5;level(x,z,24,9.5,5,0,3.4,.8,0);level(x,z,24,7.2,3.6,3.4,.7,.7,0);rotY=0};                                          // Dongdaemun Design Plaza: low, curving, silver
+  const gate=(x,z)=>{level(x,z,4,hw(5),hw(3),0,1.6,1,0);level(x,z,4,hw(6.2),hw(4.2),1.6,.9,.62,0);level(x,z,4,hw(3.6),hw(2.2),2.5,1.2,1,0);level(x,z,4,hw(4.8),hw(3.2),3.7,.8,.5,0)};  // a palace gate, two hipped roofs
+  const hall=(x,z,w,d)=>{level(x,z,4,hw(w*1.3),hw(d*1.3),0,.5,1,0);level(x,z,4,hw(w),hw(d),.5,.9,1,0);level(x,z,4,hw(w*1.25),hw(d*1.25),1.4,.5,.5,0);level(x,z,4,hw(w*.7),hw(d*.7),1.9,.5,.5,0)};  // a palace hall: platform, walls, two roofs
+  const palace=(x,z)=>{hall(x,z-6,7,4);hall(x,z+4,4.5,3);hall(x-9,z-1,3,2.2);hall(x+9,z-1,3,2.2);                                                   // Gyeongbokgung: halls round a courtyard, walled
+    for(const [a,b,c,d] of[[-15,-12,15,-12],[15,-12,15,12],[15,12,-15,12],[-15,12,-15,-12]])seg(ol,[x+a,.45,z+b],[x+c,.45,z+d]);gate(x,z+16)};
+  nseoul();lotte(134,160);coex(84,150);b63(-100,92);ifc(-76,128);ddp(62,44);palace(34,40);gate(-8,66);
+  const LM=[[NX,NZ,NR+2],[134,160,7],[88,150,22],[-100,92,9],[-76,128,12],[62,44,13],[34,50,24],[-8,66,8]];     // keep-clear zones round the landmarks
   const hubs=[[8,52,46,18],[96,152,50,22],[-70,150,34,10]];            // the old centre, Gangnam and Jamsil, Yeouido's side
-  for(let x=-130;x<=190;x+=9)for(let z=20;z<=200;z+=9){
-    const px=x+(rnd()-.5)*4,pz=z+(rnd()-.5)*4;
-    if(rnd()<.45||nearTrack(px,pz,8)||Math.hypot(px-NX,pz-NZ)<NR+2||Math.hypot(px-134,pz-160)<7||Math.hypot(px+100,pz-92)<8||Math.hypot(px-62,pz-44)<11)continue;
-    let H=3+rnd()*3;for(const [hx,hz,sg,hh] of hubs)H+=hh*Math.exp(-((px-hx)**2+(pz-hz)**2)/(2*sg*sg))*(.35+.65*rnd());
-    H=trackCap(px,pz,H);
-    const w=2.4+rnd()*2.8,d=2.4+rnd()*2.8,k=rnd();
-    if(k<.42)stepped(px,pz,w,d,H);else if(k<.62)tapered(px,pz,w,d,H);else if(k<.78)round(px,pz,w*.6,H);else slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.6))}
+  // The rest of the city: on a lattice turned off the compass (Seoul's streets are not square to it), thick round the hubs, thin between
+  const GA=.45,gc=Math.cos(GA),gs=Math.sin(GA);
+  for(let u=-165;u<=165;u+=9.5)for(let v=-95;v<=95;v+=9.5){
+    const lx=u+(rnd()-.5)*4,lz=v+(rnd()-.5)*4,px=30+lx*gc+lz*gs,pz=105-lx*gs+lz*gc;
+    if(px<-135||px>195||pz<18||pz>205||nearTrack(px,pz,8)||LM.some(([a,b,r])=>Math.hypot(px-a,pz-b)<r))continue;
+    let dens=0,H=3+rnd()*3;for(const [hx,hz,sg,hh] of hubs){const g=Math.exp(-((px-hx)**2+(pz-hz)**2)/(2*sg*sg));dens+=g;H+=hh*g*(.35+.65*rnd())}
+    if(rnd()>.3+.75*Math.min(1,dens))continue;
+    H=trackCap(px,pz,H);rotY=GA;
+    const w=2.6+rnd()*2.4,d=2.6+rnd()*2.4,k=rnd();
+    if(H>13){if(k<.5)stepped(px,pz,w,d,H);else if(k<.8)tapered(px,pz,w,d,H);else round(px,pz,w*.6,H)}
+    else if(k<.45)slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.7));else stepped(px,pz,w,d,H);
+    rotY=0}
   // Solid, not see-through: each building is filled with the page's own pale tone, so it hides what is behind it and only
   // its own edges show. The fade is a blend into the background colour, not transparency.
   const head=`uniform float uOn;varying vec3 vP;const vec3 BG=vec3(.965,.961,.984);const vec3 INK=vec3(.70,.69,.82);
@@ -448,8 +466,8 @@ const cityU={uOn:{value:0}},cityMeshes=[];
       const lat=lat0+rnd()*spread,al=(rnd()-.5)*3,px=P[i].x+sd.x*side*lat+t.x*al,pz=P[i].z+sd.z*side*lat+t.z*al;
       if(rnd()<.14||nearTrack(px,pz,5.8))continue;
       let H=3+rnd()*(row?15:6)+(row&&rnd()<.2?9:0);H=Math.max(3,Math.min(H,ty*.8+(row?22:8)));
-      const w=2.4+rnd()*2.6,d=2.4+rnd()*2.6,k=rnd();
-      if(k<.4)stepped(px,pz,w,d,H);else if(k<.62)tapered(px,pz,w,d,H);else if(k<.8)round(px,pz,w*.6,H);else if(row)slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.6));else stepped(px,pz,w,d,H)}}
+      const w=2.4+rnd()*2.6,d=2.4+rnd()*2.6,k=rnd();rotY=Math.atan2(t.x,t.z);
+      if(k<.45)stepped(px,pz,w,d,H);else if(k<.65)tapered(px,pz,w,d,H);else if(k<.78)round(px,pz,w*.6,H);else if(row)slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.6));else stepped(px,pz,w,d,H);rotY=0}}
   const sh=`uniform vec3 uCam;varying vec3 vP;const vec3 BG=vec3(.965,.961,.984);const vec3 INK=vec3(.70,.69,.82);
    float fade(){float f=(1.-smoothstep(32.,125.,distance(vP,uCam)))*(1.-.25*smoothstep(0.,36.,vP.y));return smoothstep(.3,1.,f);}`;
   const sFace=new T3.ShaderMaterial({uniforms:streetU,vertexShader:vs,side:T3.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,
