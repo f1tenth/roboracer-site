@@ -1,6 +1,6 @@
 // The sim page's hero scene: one still, flowing track that frames the words, with a few cars driving it.
-// The cars are the RoboRacer CAD model, drawn as sprites (scripts/sim-car.ts); the track's shape is this page's own.
-import { loadCarSprites, type CarSprites } from "./sim-car";
+// The cars are the RoboRacer CAD model, drawn live in 3D (scripts/sim-car.ts); the track's shape is this page's own.
+import { createCarRenderer, type CarRenderer } from "./sim-car";
 
 type V3 = [number, number, number];
 /** Where a car is: p, the ground point under its middle; f, l, u: its forward, left and up directions in the world. */
@@ -230,7 +230,7 @@ if (stage) {
       const f = (v - len[i]) / (len[i + 1] - len[i]);
       return [0, 1, 2].map((k) => C[i][k] + (C[i + 1][k] - C[i][k]) * f) as V3;
     };
-    const p = at(s), a = at(s - 0.5), b = at(s + 0.5);
+    const p = at(s), a = at(s - 1.2), b = at(s + 1.2);
     const norm = (v: V3): V3 => { const m = Math.hypot(...v) || 1; return [v[0] / m, v[1] / m, v[2] / m]; };
     const cross = (x: V3, y: V3): V3 => [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
     const f = norm([b[0] - a[0], b[1] - a[1], b[2] - a[2]]);
@@ -238,32 +238,29 @@ if (stage) {
     return { p, f, l, u: norm(cross(l, f)), i: Math.floor((s / total) * SAMPLES) };
   };
 
-  let sprites: CarSprites | null = null;
-  loadCarSprites("/models/car/roboracer-car.bin", PITCH, ACCENTS)
-    .then((s) => { sprites = s; paintCars(); go(); })
+  let cars: CarRenderer | null = null;
+  createCarRenderer(over, "/models/car/roboracer-car.bin", ACCENTS)
+    .then((r) => { cars = r; paintCars(); go(); })
     .catch(() => { /* the track still shows without the cars */ });
 
+  const heading = (pose: CarPose) => Math.atan2(pose.f[0], pose.f[2]);
   const paintCars = () => {
-    const g = over.getContext("2d")!;
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
-    g.lineCap = "round";
-    g.lineJoin = "round";
+    if (!cars) return;
     const total = len[SAMPLES];
-    CARS.map((at, n) => ({ n, pose: poseAt((at * total + clock * SPEED) % total) }))
-      .sort((a, b) => project(b.pose.p)!.d - project(a.pose.p)!.d)
-      .forEach(({ n, pose }) => {
-        const fade = shown(pose.i) ** 2;
-        const at = project(pose.p);
-        if (!sprites || !at || fade <= 0.01) return;
-        // The car is about 1.3 x `size` world units long; its sprite is centred on the middle of its height.
-        const k = (size * 1.3) / 504;                                    // world units per mm of the model
-        const mid = project([pose.p[0], pose.p[1] + sprites.centreY * k, pose.p[2]]);
-        const across = project([pose.p[0] + 1, pose.p[1], pose.p[2]]);
-        if (!mid || !across) return;
-        const width = Math.abs(across.sx - at.sx) * sprites.span * k;
-        sprites.draw(g, n, Math.atan2(pose.f[0], pose.f[2]), mid.sx, mid.sy, width, fade);
-      });
+    const k = cars.mm(size * 1.3);                                       // world units per mm: a car is about 1.3 x `size` long
+    const BASE = 1.2;                                                    // the stretch either side of a car its turning is read from
+    const list = CARS.map((at, n) => {
+      const run = at * total + clock * SPEED, s = run % total, pose = poseAt(s);
+      // Steering follows the bend ahead (a bicycle model); the wheels roll the distance driven.
+      const a = heading(poseAt(s - BASE)), b = heading(poseAt(s + BASE));
+      const turn = Math.atan2(Math.sin(b - a), Math.cos(b - a)) / (2 * BASE);
+      const steer = Math.max(-0.5, Math.min(0.5, Math.atan(cars!.wheelbase * k * turn)));
+      return { n, pose, steer, spin: (run / (cars!.tyreRadius * k)) % (Math.PI * 2) };
+    })
+      .sort((x, y) => (project(y.pose.p)?.d ?? 0) - (project(x.pose.p)?.d ?? 0))
+      .map(({ n, pose, steer, spin }) => ({ variant: n, p: pose.p, heading: heading(pose), steer, spin, alpha: shown(pose.i) ** 2 }))
+      .filter((c) => c.alpha > 0.01);
+    cars.render(list, { W, H, cam, pitch: PITCH, focal: FOCAL, scale: k });
   };
 
   const running = () => visible && !still.matches && !document.hidden;

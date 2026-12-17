@@ -1,131 +1,198 @@
-// The sim hero's cars: the RoboRacer CAD model (public/models/car/roboracer-car.bin, see scripts/build-car-model.mjs), rendered once
-// into a sprite per heading with a small offscreen WebGL renderer, then drawn onto the hero's 2D canvas every frame.
+// The sim hero's cars: the RoboRacer CAD model (public/models/car/roboracer-car.bin, see scripts/build-car-model.mjs), drawn live
+// with WebGL on the hero's top canvas through the same camera as the track, so each car sits on the ground in true perspective,
+// turns exactly with the track, rolls its wheels at the speed it drives and steers its front wheels through the bends.
 
-export type CarSprites = {
-  /** Draw car `variant` heading `heading` (radians, 0 = away from the camera) centred on (cx, cy), `width` px across. */
-  draw: (ctx: CanvasRenderingContext2D, variant: number, heading: number, cx: number, cy: number, width: number, alpha: number) => void;
-  /** The sprite covers this many mm across the model, and its centre is this high above the ground (mm). */
-  span: number;
-  centreY: number;
+export type V3 = [number, number, number];
+export type CarDraw = {
+  variant: number;
+  /** The ground point under the car's middle, in the hero's world units. */
+  p: V3;
+  /** Heading about the vertical axis (radians, 0 = straight away from the camera). */
+  heading: number;
+  /** Front wheels' steering angle and the wheels' roll angle (radians). */
+  steer: number;
+  spin: number;
+  alpha: number;
+};
+export type View = { W: number; H: number; cam: V3; pitch: number; focal: number; scale: number };
+export type CarRenderer = {
+  render: (cars: CarDraw[], view: View) => void;
+  /** Model mm to world units for a car `length` long, and the wheelbase and tyre radius in mm. */
+  mm: (length: number) => number;
+  wheelbase: number;
+  tyreRadius: number;
 };
 
-const HEADINGS = 64;
-const SIZE = 224;
-const SPAN = 600;     // mm shown across a sprite: the car with its wing, from any heading
-const CENTRE_Y = 90;  // mm above the tyres' underside, the sprite's middle
+const TYRE_R = 48, WHEELBASE = 325, LENGTH_MM = 504;
 const WING = [184, 29, 42]; // the wing's red in the model, recoloured per car
 
 const VS = `#version 300 es
 in vec3 aPos; in vec3 aCol;
-uniform float uYaw, uPitch, uHalf;
+uniform vec3 uAt, uCam, uWheel;
+uniform float uYaw, uK, uPitch, uFocal, uSpin, uSteer, uIsWheel, uFront;
+uniform vec2 uHalf;
 out vec3 vW; out vec3 vC;
 void main(){
+  vec3 m = aPos;
+  if (uIsWheel > .5) {                                   // roll about the axle (x), steer about the vertical for the front pair
+    vec3 l = m - uWheel;
+    float cs = cos(uSpin), sn = sin(uSpin);
+    l = vec3(l.x, l.y*cs - l.z*sn, l.y*sn + l.z*cs);
+    if (uFront > .5) { float c2 = cos(uSteer), s2 = sin(uSteer); l = vec3(l.x*c2 + l.z*s2, l.y, -l.x*s2 + l.z*c2); }
+    m = uWheel + l;
+  }
   float c = cos(uYaw), s = sin(uYaw);
-  vec3 w = vec3(aPos.x*c + aPos.z*s, aPos.y, -aPos.x*s + aPos.z*c);   // turned to its heading
+  vec3 w = uAt + uK * vec3(m.x*c + m.z*s, m.y, -m.x*s + m.z*c);
   vW = w; vC = aCol;
-  vec3 q = w - vec3(0., ${CENTRE_Y}., 0.);
-  float cp = cos(uPitch), sp = sin(uPitch);                            // then seen from above at the hero's pitch
-  gl_Position = vec4(q.x/uHalf, (q.y*cp + q.z*sp)/uHalf, (-q.y*sp + q.z*cp)/(uHalf*2.), 1.);
+  vec3 q = w - uCam;                                     // the hero's own pinhole camera
+  float cp = cos(uPitch), sp = sin(uPitch);
+  float y = q.y*cp + q.z*sp, d = -q.y*sp + q.z*cp;
+  float zc = (1001./999.)*d - 2.*1000./999.;
+  gl_Position = vec4(uFocal*q.x/uHalf.x, uFocal*y/uHalf.y, zc, d);
 }`;
 const FS = `#version 300 es
 precision highp float;
 in vec3 vW; in vec3 vC;
-uniform vec3 uLight;
+uniform vec3 uCam, uLight;
+uniform float uAlpha;
 out vec4 o;
 void main(){
-  vec3 n = -normalize(cross(dFdx(vW), dFdy(vW)));                      // flat shading: the face's own normal
+  vec3 n = normalize(cross(dFdx(vW), dFdy(vW)));         // flat shading: the face's own normal, turned to face the camera
+  if (dot(n, uCam - vW) < 0.) n = -n;
   float lit = 0.46 + 0.54*max(0., dot(n, uLight));
-  o = vec4(vC*lit, 1.);
+  o = vec4(vC*lit*uAlpha, uAlpha);
 }`;
+const SVS = `#version 300 es
+in vec2 aUV;
+uniform vec3 uAt, uCam; uniform float uYaw, uK, uPitch, uFocal; uniform vec2 uHalf;
+out vec2 vUV;
+void main(){
+  vUV = aUV;
+  float c = cos(uYaw), s = sin(uYaw);
+  vec2 m = aUV * vec2(190., 330.);                         // mm on the floor under the car: across, along
+  vec3 w = uAt + uK * vec3(m.x*c + m.y*s, 0.6, -m.x*s + m.y*c);
+  vec3 q = w - uCam;
+  float cp = cos(uPitch), sp = sin(uPitch);
+  float y = q.y*cp + q.z*sp, d = -q.y*sp + q.z*cp;
+  gl_Position = vec4(uFocal*q.x/uHalf.x, uFocal*y/uHalf.y, (1001./999.)*d - 2.*1000./999., d);
+}`;
+const SFS = `#version 300 es
+precision highp float;
+in vec2 vUV; uniform float uAlpha; out vec4 o;
+void main(){ float a = .55*smoothstep(1., .25, length(vUV))*uAlpha; o = vec4(0., 0., 0., a); }`;
 
-export async function loadCarSprites(url: string, pitch: number, accents: [number, number, number][]): Promise<CarSprites | null> {
+export async function createCarRenderer(canvas: HTMLCanvasElement, url: string, accents: [number, number, number][]): Promise<CarRenderer | null> {
   const buf = await (await fetch(url)).arrayBuffer();
   const dv = new DataView(buf);
   const nV = dv.getUint32(4, true), nI = dv.getUint32(8, true), head = 104;
   const pos = Float32Array.from(new Int16Array(buf, head, nV * 3), (v) => v * dv.getFloat32(12, true));
   const col = new Uint8Array(buf, head + nV * 6, nV * 3);
   const idx = new Uint16Array(buf, head + nV * 6 + ((nV * 3 + 1) & ~1), nI);
+  const range = (i: number): [number, number] => [dv.getUint32(16 + 8 * i, true), dv.getUint32(20 + 8 * i, true)];
+  const centre = (w: number): V3 => [0, 1, 2].map((a) => dv.getFloat32(56 + 12 * w + 4 * a, true)) as V3;
 
-  const gl = document.createElement("canvas");
-  gl.width = gl.height = SIZE;
-  const g = gl.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: true });
+  const g = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!g) return null;
-  const shader = (type: number, src: string) => {
-    const s = g.createShader(type)!;
-    g.shaderSource(s, src);
-    g.compileShader(s);
-    if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s) ?? "shader");
-    return s;
+  const program = (vs: string, fs: string) => {
+    const p = g.createProgram()!;
+    for (const [type, src] of [[g.VERTEX_SHADER, vs], [g.FRAGMENT_SHADER, fs]] as const) {
+      const s = g.createShader(type)!;
+      g.shaderSource(s, src);
+      g.compileShader(s);
+      if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s) ?? "shader");
+      g.attachShader(p, s);
+    }
+    g.linkProgram(p);
+    return p;
   };
-  const prog = g.createProgram()!;
-  g.attachShader(prog, shader(g.VERTEX_SHADER, VS));
-  g.attachShader(prog, shader(g.FRAGMENT_SHADER, FS));
-  g.linkProgram(prog);
-  g.useProgram(prog);
-  const vao = g.createVertexArray();
-  g.bindVertexArray(vao);
+  const car = program(VS, FS), shadow = program(SVS, SFS);
+  const U = (p: WebGLProgram, n: string) => g.getUniformLocation(p, n);
+
+  // The car: one VAO per colour variant (the wing is recoloured), sharing the positions and indices.
   const posBuf = g.createBuffer();
   g.bindBuffer(g.ARRAY_BUFFER, posBuf);
   g.bufferData(g.ARRAY_BUFFER, pos, g.STATIC_DRAW);
-  const aPos = g.getAttribLocation(prog, "aPos");
-  g.enableVertexAttribArray(aPos);
-  g.vertexAttribPointer(aPos, 3, g.FLOAT, false, 0, 0);
-  const colBuf = g.createBuffer();
-  const aCol = g.getAttribLocation(prog, "aCol");
-  g.enableVertexAttribArray(aCol);
   const idxBuf = g.createBuffer();
   g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, idxBuf);
   g.bufferData(g.ELEMENT_ARRAY_BUFFER, idx, g.STATIC_DRAW);
-  g.uniform1f(g.getUniformLocation(prog, "uPitch"), pitch);
-  g.uniform1f(g.getUniformLocation(prog, "uHalf"), SPAN / 2);
-  const light = [-0.35, 1, -0.25], m = Math.hypot(...light);
-  g.uniform3f(g.getUniformLocation(prog, "uLight"), light[0] / m, light[1] / m, light[2] / m);
-  const uYaw = g.getUniformLocation(prog, "uYaw");
-  g.enable(g.DEPTH_TEST);
-  g.viewport(0, 0, SIZE, SIZE);
-  g.clearColor(0, 0, 0, 0);
-
-  const COLS = 8, ROWS = HEADINGS / COLS;
-  const px = new Uint8Array(SIZE * SIZE * 4), cell = new ImageData(SIZE, SIZE);
-  const atlases = accents.map((accent) => {
+  const vaos = accents.map((accent) => {
+    const vao = g.createVertexArray();
+    g.bindVertexArray(vao);
+    g.bindBuffer(g.ARRAY_BUFFER, posBuf);
+    const aPos = g.getAttribLocation(car, "aPos");
+    g.enableVertexAttribArray(aPos);
+    g.vertexAttribPointer(aPos, 3, g.FLOAT, false, 0, 0);
     const tinted = new Float32Array(nV * 3);
     for (let i = 0; i < nV; i++) {
       const wing = Math.abs(col[3 * i] - WING[0]) + Math.abs(col[3 * i + 1] - WING[1]) + Math.abs(col[3 * i + 2] - WING[2]) < 6;
       for (let k = 0; k < 3; k++) tinted[3 * i + k] = (wing ? accent[k] : col[3 * i + k]) / 255;
     }
-    g.bindBuffer(g.ARRAY_BUFFER, colBuf);
+    const cb = g.createBuffer();
+    g.bindBuffer(g.ARRAY_BUFFER, cb);
     g.bufferData(g.ARRAY_BUFFER, tinted, g.STATIC_DRAW);
+    const aCol = g.getAttribLocation(car, "aCol");
+    g.enableVertexAttribArray(aCol);
     g.vertexAttribPointer(aCol, 3, g.FLOAT, false, 0, 0);
-    const atlas = document.createElement("canvas");
-    atlas.width = COLS * SIZE;
-    atlas.height = ROWS * SIZE;
-    const a = atlas.getContext("2d")!;
-    for (let h = 0; h < HEADINGS; h++) {
-      g.uniform1f(uYaw, (h / HEADINGS) * Math.PI * 2);
-      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-      g.drawElements(g.TRIANGLES, nI, g.UNSIGNED_SHORT, 0);
-      // Read the pixels back (rows come bottom-up and premultiplied) into this heading's cell of the atlas.
-      g.readPixels(0, 0, SIZE, SIZE, g.RGBA, g.UNSIGNED_BYTE, px);
-      for (let y = 0; y < SIZE; y++) {
-        for (let x = 0; x < SIZE; x++) {
-          const from = ((SIZE - 1 - y) * SIZE + x) * 4, to = (y * SIZE + x) * 4, al = px[from + 3];
-          for (let k = 0; k < 3; k++) cell.data[to + k] = al ? Math.min(255, Math.round((px[from + k] * 255) / al)) : 0;
-          cell.data[to + 3] = al;
-        }
-      }
-      a.putImageData(cell, (h % COLS) * SIZE, Math.floor(h / COLS) * SIZE);
-    }
-    return atlas;
+    g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, idxBuf);
+    return vao;
   });
+  // The shadow: a quad under the car.
+  const svao = g.createVertexArray();
+  g.bindVertexArray(svao);
+  const sb = g.createBuffer();
+  g.bindBuffer(g.ARRAY_BUFFER, sb);
+  g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+  const sUV = g.getAttribLocation(shadow, "aUV");
+  g.enableVertexAttribArray(sUV);
+  g.vertexAttribPointer(sUV, 2, g.FLOAT, false, 0, 0);
+
+  const light = [-0.35, 1, -0.25], lm = Math.hypot(...light);
+  const wheels = [0, 1, 2, 3].map((w) => ({ c: centre(w), r: range(1 + w), front: w >= 2 }));
+  const body = range(0);
 
   return {
-    span: SPAN,
-    centreY: CENTRE_Y,
-    draw(ctx, variant, heading, cx, cy, width, alpha) {
-      const h = ((Math.round((heading / (Math.PI * 2)) * HEADINGS) % HEADINGS) + HEADINGS) % HEADINGS;
-      ctx.globalAlpha = alpha;
-      ctx.drawImage(atlases[variant % atlases.length], (h % COLS) * SIZE, Math.floor(h / COLS) * SIZE, SIZE, SIZE, cx - width / 2, cy - width / 2, width, width);
-      ctx.globalAlpha = 1;
+    wheelbase: WHEELBASE,
+    tyreRadius: TYRE_R,
+    mm: (length) => length / LENGTH_MM,
+    render(cars, view) {
+      g.viewport(0, 0, canvas.width, canvas.height);
+      g.clearColor(0, 0, 0, 0);
+      g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+      g.enable(g.BLEND);
+      g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA);
+      const shared = (p: WebGLProgram, c: CarDraw) => {
+        g.uniform3f(U(p, "uAt"), ...c.p);
+        g.uniform3f(U(p, "uCam"), ...view.cam);
+        g.uniform1f(U(p, "uYaw"), c.heading);
+        g.uniform1f(U(p, "uK"), view.scale);
+        g.uniform1f(U(p, "uPitch"), view.pitch);
+        g.uniform1f(U(p, "uFocal"), view.focal);
+        g.uniform2f(U(p, "uHalf"), view.W / 2, view.H / 2);
+        g.uniform1f(U(p, "uAlpha"), c.alpha);
+      };
+      for (const c of cars) {
+        g.useProgram(shadow);
+        g.disable(g.DEPTH_TEST);
+        shared(shadow, c);
+        g.bindVertexArray(svao);
+        g.drawArrays(g.TRIANGLE_STRIP, 0, 4);
+
+        g.useProgram(car);
+        g.enable(g.DEPTH_TEST);
+        shared(car, c);
+        g.uniform3f(U(car, "uLight"), light[0] / lm, light[1] / lm, light[2] / lm);
+        g.bindVertexArray(vaos[c.variant % vaos.length]);
+        g.uniform1f(U(car, "uIsWheel"), 0);
+        g.drawElements(g.TRIANGLES, body[1], g.UNSIGNED_SHORT, body[0] * 2);
+        g.uniform1f(U(car, "uIsWheel"), 1);
+        for (const w of wheels) {
+          g.uniform3f(U(car, "uWheel"), ...w.c);
+          g.uniform1f(U(car, "uSpin"), c.spin);
+          g.uniform1f(U(car, "uSteer"), c.steer);
+          g.uniform1f(U(car, "uFront"), w.front ? 1 : 0);
+          g.drawElements(g.TRIANGLES, w.r[1], g.UNSIGNED_SHORT, w.r[0] * 2);
+        }
+      }
     },
   };
 }
