@@ -492,6 +492,11 @@ shadow.rotation.x=-Math.PI/2;shadow.position.y=.03;car.add(shadow);
 // The stereo depth camera is the CAD's own front deck block (the model's "black" vertices): dark with the car, lit in RoboRacer cyan while its chapter has the focus.
 let camAttr=null,camV=[],camLit=0;
 const INK=[20/255,21/255,32/255],CYAN=[0,.78,.82];
+// Two cyan eyes on the depth camera's front face, for the "new eyes" chapter.
+const eyes=[];for(const sx of[-1,1]){const e=new T3.Group(),core=new T3.Mesh(new T3.SphereGeometry(13*CAR_K,18,12),new T3.MeshBasicMaterial({color:0x19e3ec})),
+  halo=new T3.Mesh(new T3.SphereGeometry(26*CAR_K,18,12),new T3.MeshBasicMaterial({color:0x00c2cb,transparent:true,opacity:.28,depthWrite:false}));
+  e.add(core,halo);e.position.set(sx*52*CAR_K,108*CAR_K,172*CAR_K);e.visible=false;e.userData.halo=halo;car.add(e);eyes.push(e)}
+let eyeLit=0;
 car.scale.setScalar(1.15);
 scene.add(car);
 
@@ -588,6 +593,9 @@ function tick(){
     const pj=v=>{const q=v.clone().project(cam);return[(q.x*.5+.5)*vw,(-q.y*.5+.5)*vh]};
     const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(camPt()),v:pj(vescPt())};
     const OFF={a:[40,-215],b:[-270,135],c:[205,140]};
+    {const r3=document.getElementById('car').getBoundingClientRect(),on3=Math.abs((r3.top+r3.bottom)/2-vh/2)<vh*.45?1:0;
+     eyeLit+=(on3-eyeLit)*.1;const pulse=1+.18*Math.sin(performance.now()*.005);
+     for(const e of eyes){e.visible=eyeLit>.02;e.scale.setScalar(eyeLit*pulse);e.userData.halo.material.opacity=.28*eyeLit}}
     {const r2=chapEl[2].getBoundingClientRect(),lit=Math.abs((r2.top+r2.bottom)/2-vh/2)<vh*.3?1:0;
      camLit+=(lit-camLit)*.1;
      if(camAttr){const a=camAttr.array;for(const i of camV)for(let j=0;j<3;j++)a[3*i+j]=INK[j]+(CYAN[j]-INK[j])*camLit;camAttr.needsUpdate=true}}
