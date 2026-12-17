@@ -122,7 +122,7 @@ main{position:relative;z-index:2}
   <section class="ch" data-k="2">
     <div class="panel">
       <span class="kicker">The next tracks</span>
-      <h2>Now it <span class="grad">rises.</span></h2>
+      <h2>Now it rises to <span class="grad">3D.</span></h2>
       <p>Climbs, drops and banked turns. Off-road terrain where the car has to see and plan in three dimensions, not just steer on a floor.</p>
     </div>
   </section>
@@ -258,6 +258,28 @@ footer .bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;p
 @media(max-width:860px){footer .top{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){footer .top{grid-template-columns:1fr}}
 </style>
+<style>
+#tags{position:fixed;inset:0;z-index:3;pointer-events:none;display:none}
+@media(min-width:1000px){#tags{display:block}}
+#tagl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#tagl line{stroke:#6E5BFF;stroke-width:1.5;stroke-opacity:.55}
+#tagl circle{fill:#fff;stroke:#6E5BFF;stroke-width:2}
+#tagl g{opacity:0;transition:opacity .4s}#tagl g.on{opacity:1}
+.tag{position:absolute;left:0;top:0;width:214px;will-change:transform}
+.tag .in{padding:13px 16px 14px;border-radius:6px;background:rgba(250,249,253,.96);border:1px solid var(--line);box-shadow:0 14px 34px rgba(40,30,90,.08);opacity:0;transform:translateY(10px) scale(.94);transform-origin:var(--o,0 100%);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.tag.on .in{opacity:1;transform:none}
+.tag small{display:block;font:700 12px Manrope,sans-serif;letter-spacing:.04em;color:var(--accent)}
+.tag b{display:block;margin-top:3px;font:700 26px/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.tag span{display:block;margin-top:5px;font:600 14px/1.35 Manrope,sans-serif;color:var(--muted)}
+</style>
+<div id="tags" aria-hidden="true"><svg id="tagl"></svg>
+  <div class="tag" data-g="1" data-a="a"><div class="in"><small>THE TRACK</small><b>z = 0</b><span>Same height every lap</span></div></div>
+  <div class="tag" data-g="1" data-a="b"><div class="in"><small>THE POSE</small><b>x, y, heading</b><span>Three numbers, on a plane</span></div></div>
+  <div class="tag" data-g="1" data-a="c"><div class="in"><small>THE CAR</small><b>2D LiDAR</b><span>One flat scan line</span></div></div>
+  <div class="tag" data-g="2" data-a="a"><div class="in"><small>HEIGHT</small><b><i data-v="z" style="font-style:normal">z = 0.00 m</i></b><span>Climbs and drops</span></div></div>
+  <div class="tag" data-g="2" data-a="b"><div class="in"><small>GRADE</small><b><i data-v="g" style="font-style:normal">0%</i></b><span>Slopes to plan for</span></div></div>
+  <div class="tag" data-g="2" data-a="c"><div class="in"><small>THE CAR</small><b>Depth + IMU</b><span>Sees the terrain in 3D</span></div></div>
+</div>
 <div id="hud" aria-live="off">
   <div>Height<b id="hz">z = 0.00 m</b></div>
   <div>Grade<b id="hg">0%</b></div>
@@ -453,6 +475,9 @@ const hudEl=document.getElementById('hud');let seen;const hud=()=>hudEl.classLis
 const box3=new T3.Box3().setFromPoints(P);const ctr=box3.getCenter(V(0,0,0));const size=box3.getSize(V(0,0,0)).length();
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 const camPos=V(0,0,0),camLook=V(0,0,0);let first=true;
+const tagsOn=true,chapEl={1:document.querySelector('[data-k="1"]'),2:document.querySelector('[data-k="2"]')},tagEls={1:[],2:[]},tagVals=[...document.querySelectorAll('.tag [data-v]')];
+{const svg=document.getElementById('tagl'),NS='http://www.w3.org/2000/svg';
+ for(const t of document.querySelectorAll('.tag')){const g=document.createElementNS(NS,'g'),l=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');c.setAttribute('r',4.5);g.append(l,c);svg.append(g);t._l={g,l,c};tagEls[t.dataset.g].push(t)}}
 const hz=document.getElementById('hz'),hg=document.getElementById('hg'),hp=document.getElementById('hp'),hb=document.getElementById('hb');
 
 // continuous pose: interpolate between samples, no snapping
@@ -524,6 +549,22 @@ function tick(){
   const gr=f.t.y/Math.hypot(f.t.x,f.t.z)*100;hg.textContent=(gr>0.5?'+':'')+(Math.abs(gr)<.5?0:gr).toFixed(0)+'%';
   hp.textContent=Math.round(cur*100)+'%';hb.style.width=(cur*100)+'%';
 
+
+  // labelled blocks for the two chapters: a line from the car or the track to a block that pops in beside it
+  if(tagsOn){
+    const vw=innerWidth,vh=innerHeight,sc=Math.min(vw/1440,vh/900);
+    const pj=v=>{const q=v.clone().project(cam);return[(q.x*.5+.5)*vw,(-q.y*.5+.5)*vh]};
+    const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(car.localToWorld(V(0,.8,0)))};
+    const OFF={a:[40,-215],b:[-270,135],c:[205,140]};
+    for(const g of[1,2]){const r=chapEl[g].getBoundingClientRect(),on=Math.abs((r.top+r.bottom)/2-vh/2)<vh*.3;
+      for(const t of tagEls[g]){
+        const k=t.dataset.a,an=A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-195,an[1]+OFF[k][1]*sc));
+        t.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;t.classList.toggle('on',on);
+        const h=t.offsetHeight,nx=Math.max(bx,Math.min(bx+214,an[0])),ny=Math.max(by,Math.min(by+h,an[1])),L=t._l;
+        L.g.classList.toggle('on',on);L.l.setAttribute('x1',an[0]);L.l.setAttribute('y1',an[1]);L.l.setAttribute('x2',nx);L.l.setAttribute('y2',ny);L.c.setAttribute('cx',an[0]);L.c.setAttribute('cy',an[1])}}
+    const bank=Math.abs(roll[Math.round(u*N)])*57.2958;
+    for(const e of tagVals)e.textContent=e.dataset.v==='z'?'z = '+z.toFixed(2)+' m':(gr>0.5?'+':'')+(Math.abs(gr)<.5?0:gr).toFixed(0)+'%';
+  }
   renderer.render(scene,cam);
   requestAnimationFrame(tick);
 }
