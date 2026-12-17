@@ -1,5 +1,5 @@
 // Builds public/sim/assets/hero-track.js, the sim page's hero scene (scripts/sim-hero.ts, with the car
-// models from src/components/going3d/rcCar.ts). Run after changing either:  node scripts/build-sim-hero.mjs
+// the car sprites from scripts/sim-car.ts). Run after changing either:  node scripts/build-sim-hero.mjs
 import { build } from "esbuild";
 
 await build({

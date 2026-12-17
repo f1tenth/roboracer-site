@@ -1,6 +1,10 @@
 // The sim page's hero scene: one still, flowing track that frames the words, with a few cars driving it.
-// The car models are the /3d page's (src/components/going3d/rcCar.ts); the track's shape is this page's own.
-import { drawCar, type CarPose, type V3 } from "../src/components/going3d/rcCar";
+// The cars are the RoboRacer CAD model, drawn as sprites (scripts/sim-car.ts); the track's shape is this page's own.
+import { loadCarSprites, type CarSprites } from "./sim-car";
+
+type V3 = [number, number, number];
+/** Where a car is: p, the ground point under its middle; f, l, u: its forward, left and up directions in the world. */
+type CarPose = { p: V3; f: V3; l: V3; u: V3 };
 
 type Pt = [number, number];
 type Box = { left: number; right: number; top: number; bottom: number };
@@ -23,6 +27,8 @@ const PITCH = (33 * Math.PI) / 180;
 const FOCAL = 1250; // a fairly short lens: the near run is wide, the far ends taper
 const SAMPLES = 640;
 const CARS = [0.2, 0.47, 0.74]; // where each starts, as a share of the lap
+/** The cars' wings: the real car's red, then the page's cyan and magenta. */
+const ACCENTS: [number, number, number][] = [[184, 29, 42], [0, 209, 218], [251, 80, 220]];
 const SPEED = 5.5; // world units a second
 /** The edges' glow, as [extra width in px, opacity]: soft wide strokes under each edge. */
 const GLOW: [number, number][] = [[16, 0.025], [10, 0.045], [5, 0.075]];
@@ -232,6 +238,11 @@ if (stage) {
     return { p, f, l, u: norm(cross(l, f)), i: Math.floor((s / total) * SAMPLES) };
   };
 
+  let sprites: CarSprites | null = null;
+  loadCarSprites("/models/car/roboracer-car.bin", PITCH, ACCENTS)
+    .then((s) => { sprites = s; paintCars(); go(); })
+    .catch(() => { /* the track still shows without the cars */ });
+
   const paintCars = () => {
     const g = over.getContext("2d")!;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -243,7 +254,15 @@ if (stage) {
       .sort((a, b) => project(b.pose.p)!.d - project(a.pose.p)!.d)
       .forEach(({ n, pose }) => {
         const fade = shown(pose.i) ** 2;
-        if (fade > 0.01) drawCar(g, pose, n, project, cam, 1, fade, { size });
+        const at = project(pose.p);
+        if (!sprites || !at || fade <= 0.01) return;
+        // The car is about 1.3 x `size` world units long; its sprite is centred on the middle of its height.
+        const k = (size * 1.3) / 504;                                    // world units per mm of the model
+        const mid = project([pose.p[0], pose.p[1] + sprites.centreY * k, pose.p[2]]);
+        const across = project([pose.p[0] + 1, pose.p[1], pose.p[2]]);
+        if (!mid || !across) return;
+        const width = Math.abs(across.sx - at.sx) * sprites.span * k;
+        sprites.draw(g, n, Math.atan2(pose.f[0], pose.f[2]), mid.sx, mid.sy, width, fade);
       });
   };
 
