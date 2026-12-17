@@ -504,7 +504,7 @@ function tick(){
     vel+=(.012*(mid-cur)-.22*vel)*h;const cap=.0042;vel=cap*Math.tanh(vel/cap);cur+=vel*h}}
   spd+=(Math.abs(vel)-spd)*.1;uni.uSpd.value=spd;
   cur=Math.max(0,Math.min(1,cur));
-  const u=0.004+cur*0.99;
+  const u=0.045+cur*0.95;
   const f=frameAt(u);
   // car: exact on the track, body orientation eased so bumps read as suspension, not jitter
   const x=f.n.clone().cross(f.t).normalize();
