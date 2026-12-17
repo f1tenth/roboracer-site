@@ -469,9 +469,9 @@ fetch('/models/car/roboracer-car.bin').then(r=>r.arrayBuffer()).then(buf=>{
   const dv=new DataView(buf),nV=dv.getUint32(4,true),nI=dv.getUint32(8,true),Q=dv.getFloat32(12,true)*CAR_K,head=104;
   const q=new Int16Array(buf,head,nV*3),c=new Uint8Array(buf,head+nV*6,nV*3),idx=new Uint16Array(buf,head+nV*6+((nV*3+1)&~1),nI);
   // Minimal palette: the CAD's many colours fold into ink, two greys and one violet accent (the wing and the springs).
-  const PAL={ink:[20,21,32],mid:[128,130,152],light:[206,204,224],acc:[104,40,222]};
+  const PAL={ink:[20,21,32],mid:[128,130,152],light:[206,204,224],acc:[104,40,222],mark:[600,600,640]};
   const FOLD={'1b1c23':'ink','262833':'ink','16171d':'ink','30323f':'ink','2b2d38':'ink','3a3c49':'ink','2c8a58':'ink',
-    '5d6070':'mid','646778':'mid','9a9db0':'mid','c4c7d3':'light','f2f3f7':'light','eceef3':'light','b81d2a':'acc','c81f2b':'acc'};
+    '5d6070':'mid','646778':'mid','9a9db0':'mid','c4c7d3':'light','f2f3f7':'mark','eceef3':'light','b81d2a':'acc','c81f2b':'acc'};
   const hex=(r,g,b)=>[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
   const mini=new Float32Array(nV*3);
   for(let i=0;i<nV;i++){const hx=hex(c[3*i],c[3*i+1],c[3*i+2]);if(hx==='16171d')camV.push(i);const k=FOLD[hx]||'mid',v=PAL[k];mini[3*i]=v[0]/255;mini[3*i+1]=v[1]/255;mini[3*i+2]=v[2]/255}
