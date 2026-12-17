@@ -239,12 +239,12 @@ main{position:relative;z-index:2}
 </section>
 
 <style>
-#hud{transform:translateZ(0);will-change:transform,opacity;transition:opacity .3s;position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,36px);z-index:3;display:flex;gap:22px;align-items:flex-end;padding:14px 18px;border-radius:6px;background:rgba(250,249,253,.95);font:500 13px Manrope,sans-serif;color:var(--muted)}
+#hud{transform:translateZ(0);will-change:transform,opacity;transition:opacity .3s;position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(12px,2vw,24px);z-index:3;display:flex;gap:14px;align-items:flex-end;padding:8px 12px;border-radius:6px;background:rgba(250,249,253,.95);font:500 11px Manrope,sans-serif;color:var(--muted)}
 #hud.off{opacity:0;pointer-events:none}
-#hud b{display:block;font:700 24px 'Space Grotesk',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-#hud .bar{width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+#hud b{display:block;font:700 16px 'Space Grotesk',sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+#hud .bar{width:80px;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:5px}
 #hud .bar i{display:block;height:100%;width:0;background:var(--grad)}
-@media(max-width:760px){#hud{top:80px;bottom:auto;right:12px;gap:14px;padding:10px 12px}#hud b{font-size:18px}#hud .bar{width:70px}}
+@media(max-width:760px){#hud{top:80px;bottom:auto;right:12px;gap:12px;padding:7px 10px}#hud b{font-size:15px}#hud .bar{width:60px}}
 footer{position:relative;z-index:2;background:#0a0a12;color:#a8acc4;font-size:16px}
 footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.1fr;gap:40px;padding:72px clamp(16px,5vw,72px) 64px;border-top:1px solid #1c1d2b}
 footer .brand p{margin:16px 0 0;color:#c9cce0}
@@ -558,7 +558,7 @@ function tick(){
     const OFF={a:[40,-215],b:[-270,135],c:[205,140]};
     for(const g of[1,2]){const r=chapEl[g].getBoundingClientRect(),on=Math.abs((r.top+r.bottom)/2-vh/2)<vh*.3;
       for(const t of tagEls[g]){
-        const k=t.dataset.a,an=A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-195,an[1]+OFF[k][1]*sc));
+        const k=t.dataset.a,an=A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-175,an[1]+OFF[k][1]*sc));
         t.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;t.classList.toggle('on',on);
         const h=t.offsetHeight,nx=Math.max(bx,Math.min(bx+214,an[0])),ny=Math.max(by,Math.min(by+h,an[1])),L=t._l;
         L.g.classList.toggle('on',on);L.l.setAttribute('x1',an[0]);L.l.setAttribute('y1',an[1]);L.l.setAttribute('x2',nx);L.l.setAttribute('y2',ny);L.c.setAttribute('cx',an[0]);L.c.setAttribute('cy',an[1])}}
