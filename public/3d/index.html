@@ -436,6 +436,27 @@ const cityU={uOn:{value:0}},cityMeshes=[];
   const geo=(pos,idx)=>{const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(pos,3));if(idx)g.setIndex(idx);return g};
   cityMeshes.push(new T3.Mesh(geo(bp,bi),faceMat),new T3.LineSegments(geo(ol),lineMat('.85')),new T3.LineSegments(geo(fl),lineMat('.4')));
   for(const m of cityMeshes){m.visible=false;scene.add(m)}
+
+  /* ---------- the streets: the same city lines the whole route, so the car drives between buildings. They fade into the distance
+     around the camera, so up close it is a street and from high up only the skyline at the end is left ---------- */
+  bp.length=0;bi.length=0;ol.length=0;fl.length=0;
+  const streetU={uCam:{value:new T3.Vector3()}};
+  for(let i=Math.round(N*.012);i<=N*.8;i+=46){
+    const t=TG[i],sd=SD[i],ty=P[i].y;
+    for(const [side,lat0,spread,row] of[[-1,7.5,2.5,0],[-1,15,5,1],[1,16.5,5,1]]){
+      const lat=lat0+rnd()*spread,al=(rnd()-.5)*3,px=P[i].x+sd.x*side*lat+t.x*al,pz=P[i].z+sd.z*side*lat+t.z*al;
+      if(rnd()<.14||nearTrack(px,pz,5.8))continue;
+      let H=3+rnd()*(row?15:6)+(row&&rnd()<.2?9:0);H=Math.max(3,Math.min(H,ty*.8+(row?22:8)));
+      const w=2.4+rnd()*2.6,d=2.4+rnd()*2.6,k=rnd();
+      if(k<.4)stepped(px,pz,w,d,H);else if(k<.62)tapered(px,pz,w,d,H);else if(k<.8)round(px,pz,w*.6,H);else if(row)slabs(px,pz,6+rnd()*3,2,Math.max(5,H*.6));else stepped(px,pz,w,d,H)}}
+  const sh=`uniform vec3 uCam;varying vec3 vP;const vec3 BG=vec3(.965,.961,.984);const vec3 INK=vec3(.70,.69,.82);
+   float fade(){float f=(1.-smoothstep(32.,125.,distance(vP,uCam)))*(1.-.25*smoothstep(0.,36.,vP.y));return smoothstep(.3,1.,f);}`;
+  const sFace=new T3.ShaderMaterial({uniforms:streetU,vertexShader:vs,side:T3.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,
+   fragmentShader:sh+`void main(){float f=fade();if(f<.01)discard;vec3 n=normalize(cross(dFdx(vP),dFdy(vP)));float up=abs(n.y);
+     float side=.5+.5*abs(dot(n,normalize(vec3(.6,0.,.8))));float s=mix(.2+.16*side,.07,up);gl_FragColor=vec4(mix(BG,INK,s*f),1.);}`});
+  const sLine=k=>new T3.ShaderMaterial({uniforms:streetU,vertexShader:vs,fragmentShader:sh+`void main(){float f=fade();if(f<.01)discard;gl_FragColor=vec4(mix(BG,INK,${k}*f),1.);}`});
+  for(const m of[new T3.Mesh(geo(bp,bi),sFace),new T3.LineSegments(geo(ol),sLine('.85')),new T3.LineSegments(geo(fl),sLine('.4'))])scene.add(m);
+  cityU.cam=streetU.uCam.value;
 }
 
 /* ---------- the car (RoboRacer-like, 1/10 scale look) ---------- */
@@ -565,6 +586,7 @@ function tick(){
     const bank=Math.abs(roll[Math.round(u*N)])*57.2958;
     for(const e of tagVals)e.textContent=e.dataset.v==='z'?'z = '+z.toFixed(2)+' m':(gr>0.5?'+':'')+(Math.abs(gr)<.5?0:gr).toFixed(0)+'%';
   }
+  cityU.cam.copy(cam.position);
   renderer.render(scene,cam);
   requestAnimationFrame(tick);
 }
