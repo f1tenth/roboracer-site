@@ -477,6 +477,10 @@ fetch('/models/car/roboracer-car.bin').then(r=>r.arrayBuffer()).then(buf=>{
   for(let i=0;i<nV;i++){const hx=hex(c[3*i],c[3*i+1],c[3*i+2]);if(hx==='16171d')camV.push(i);const k=FOLD[hx]||'mid',v=PAL[k];mini[3*i]=v[0]/255;mini[3*i+1]=v[1]/255;mini[3*i+2]=v[2]/255}
   const posA=new T3.BufferAttribute(Float32Array.from(q,v=>v*Q),3),colA=new T3.BufferAttribute(mini,3);camAttr=colA;
   const mat=new T3.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.62,metalness:.05,side:T3.DoubleSide});
+  // the logo and markings (vertex colour above 1) are glossy: low roughness for a highlight, a touch of glow
+  mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader
+    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n if(vColor.r>1.2)roughnessFactor=.1;')
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n if(vColor.r>1.2)totalEmissiveRadiance+=vec3(.1,.1,.14);')};
   mat.color.setScalar(.86); // the scene's lights are bright; this keeps the car solid rather than washed out
   const part=i=>{const g=new T3.BufferGeometry();g.setAttribute('position',posA);g.setAttribute('color',colA);
     g.setIndex(new T3.BufferAttribute(idx.subarray(dv.getUint32(16+8*i,true),dv.getUint32(16+8*i,true)+dv.getUint32(20+8*i,true)),1));return new T3.Mesh(g,mat)};
