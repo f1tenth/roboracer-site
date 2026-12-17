@@ -129,8 +129,8 @@ figcaption b { color: var(--strong); font-weight: 600; letter-spacing: .08em; ma
 
 /* intro: the car */
 .intro-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 4vw, 72px); align-items: start; }
-.carshot { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 3; }
-.carshot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.carshot { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; }
+.carshot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .carshot::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11,12,22,.75)); pointer-events: none; }
 .callout { position: absolute; z-index: 2; font: 500 10.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
 .callout::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 4px rgba(0,209,218,.22); }
@@ -171,16 +171,22 @@ pre.code .k { color: #c792ea; } pre.code .s { color: #7fdbca; } pre.code .c { co
 
 /* module index cards */
 .mods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.mods a { --c: var(--violet); position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 20px; text-decoration: none; display: flex; flex-direction: column; gap: 6px; min-height: 150px; box-shadow: 0 1px 2px rgba(11,12,20,.04); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
-.mods a::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); opacity: .85; }
-.mods a::after { content: attr(data-n); position: absolute; right: 14px; bottom: -18px; font: 700 92px/1 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(124,58,237,.16); transition: -webkit-text-stroke-color .25s; pointer-events: none; }
-.mods a:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -18px rgba(76,29,149,.35); border-color: rgba(124,58,237,.35); }
+.mods a { --c: var(--violet); position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 14px; text-decoration: none; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(11,12,20,.04); transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease; }
+.mods a::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--grad); opacity: .85; z-index: 2; }
+.mods .thumb { position: relative; display: block; aspect-ratio: 8 / 5; overflow: hidden; background: var(--ink-900); }
+.mods .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.001); transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .4s; filter: saturate(.92); }
+.mods .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,15,26,0) 55%, rgba(14,15,26,.32)); pointer-events: none; }
+.mods .body { position: relative; display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px 20px 18px; }
+.mods a::after { content: attr(data-n); position: absolute; right: 12px; bottom: -16px; font: 700 84px/1 var(--display); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1px rgba(124,58,237,.16); transition: -webkit-text-stroke-color .25s; pointer-events: none; z-index: 1; }
+.mods a:hover, .mods a:focus-visible { transform: translateY(-5px); box-shadow: 0 22px 44px -20px rgba(76,29,149,.4); border-color: rgba(124,58,237,.35); }
+.mods a:hover .thumb img, .mods a:focus-visible .thumb img { transform: scale(1.06); filter: saturate(1.05); }
 .mods a:hover::after { -webkit-text-stroke-color: rgba(124,58,237,.45); }
 .mods .num { font: 500 11px/1 var(--mono); color: var(--violet); letter-spacing: .1em; }
-.mods b { font: 600 20px/1.2 var(--display); color: var(--strong); margin-top: 4px; }
-.mods span.d { font-size: 13.5px; color: var(--muted); max-width: 22ch; }
-.mods .go { margin-top: auto; padding-top: 14px; font: 500 12px/1 var(--mono); color: var(--strong); letter-spacing: .04em; }
-.mods a:hover .go { color: var(--violet); }
+.mods b { font: 600 20px/1.2 var(--display); color: var(--strong); }
+.mods span.d { font-size: 13.5px; color: var(--muted); max-width: 24ch; }
+.mods .go { margin-top: auto; padding-top: 12px; font: 500 12px/1 var(--mono); color: var(--strong); letter-spacing: .04em; transition: color .25s, letter-spacing .25s; }
+.mods a:hover .go { color: var(--violet); letter-spacing: .08em; }
+@media (prefers-reduced-motion: reduce) { .mods a, .mods .thumb img, .mods .go { transition: none; } .mods a:hover, .mods a:focus-visible { transform: none; } .mods a:hover .thumb img { transform: none; } }
 @media (max-width: 960px) { .mods { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .mods { grid-template-columns: 1fr; } }
 
@@ -203,7 +209,7 @@ footer img { height: 20px; }
 @media (max-width: 760px) { .media.g2 { grid-template-columns: minmax(0, 1fr); } p code, li code, td code { overflow-wrap: anywhere; } }
 .btn { white-space: nowrap; }
 @media (max-width: 480px) { .brand span { display: none; } }
-@media (min-width: 961px) { .intro-grid { align-items: stretch; } .intro-grid figure { display: flex; } .intro-grid .carshot { width: 100%; aspect-ratio: auto; } .intro-grid .carshot img { position: absolute; inset: 0; } .points li:last-child { padding-bottom: 0; } }
+@media (min-width: 961px) { .intro-grid { align-items: center; } .intro-grid .carshot { width: 100%; aspect-ratio: 16 / 9; } .points li:last-child { padding-bottom: 0; } }
 .feat .cmd + table.spec { margin-top: 22px; }
 /* hero: the words with the /3d track around them, then the numbers */
 .hero { display: block; min-height: 0; background: #0e0f1a; padding-bottom: 40px; }
@@ -295,6 +301,26 @@ footer img { height: 20px; }
   </div>
 </section>
 
+<!-- FEATURES -->
+<section class="band" id="modules">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Features</span><h2>Sim to real,<br />all in one place</h2></div>
+      <p class="sub">Build the map, drive, race, sense, replay and train in one place. Pick a module for what it does, the one line to try it, and pictures from real sessions.</p>
+    </div>
+    <div class="mods">
+      <a href="#maps" data-n="01"><span class="thumb"><img src="assets/img/mod/maps.jpg" alt="Bristol scan in the simulator" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">01</span><b>Maps</b><span class="d">Circuits, test tracks, scans and splats</span><span class="go">Open →</span></span></a>
+      <a href="#edit" data-n="02"><span class="thumb"><img src="assets/img/mod/edit.jpg" alt="The racing-line editor on the Red Bull Ring" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">02</span><b>Map editing</b><span class="d">Racing lines, friction, erase, props</span><span class="go">Open →</span></span></a>
+      <a href="#live" data-n="03"><span class="thumb"><img src="assets/img/mod/live.jpg" alt="Driving a car live on a scanned track" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">03</span><b>Live sessions</b><span class="d">Teleop, live play, speed and recording</span><span class="go">Open →</span></span></a>
+      <a href="#race" data-n="04"><span class="thumb"><img src="assets/img/mod/race.jpg" alt="A grid of pure-pursuit cars racing" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">04</span><b>Multi-agent racing</b><span class="d">Mix controllers on one grid</span><span class="go">Open →</span></span></a>
+      <a href="#sensors" data-n="05"><span class="thumb"><img src="assets/img/mod/sensors.jpg" alt="Lidar returns drawn over a scanned corridor" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">05</span><b>Sensors</b><span class="d">2-D lidar and depth camera</span><span class="go">Open →</span></span></a>
+      <a href="#viewer" data-n="06"><span class="thumb"><img src="assets/img/mod/viewer.jpg" alt="The replay viewer with telemetry" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">06</span><b>Viewer</b><span class="d">Replays, cameras, overlays, telemetry</span><span class="go">Open →</span></span></a>
+      <a href="#api" data-n="07"><span class="thumb"><img src="assets/img/mod/api.jpg" alt="A friction zone, mu 0.5, marked on the track" width="461" height="288" loading="lazy" /></span><span class="body"><span class="num">07</span><b>Physics &amp; API</b><span class="d">The JAX environment in Python</span><span class="go">Open →</span></span></a>
+      <a href="#training" data-n="08"><span class="thumb"><img src="assets/img/mod/training.jpg" alt="A PPO agent driving the car in the simulator" width="461" height="288" loading="lazy" /></span><span class="body"><span class="num">08</span><b>Training</b><span class="d">Train a policy, race a pretrained one</span><span class="go">Open →</span></span></a>
+    </div>
+  </div>
+</section>
+
 <!-- 00 START -->
 <section class="band dark" id="start">
   <div class="wrap">
@@ -305,8 +331,8 @@ footer img { height: 20px; }
     <div class="intro-grid">
       <figure>
         <div class="carshot shot" style="border:0">
-          <img src="assets/img/car_hero.jpg" alt="The RoboRacer car on the Red Bull Ring" />
-          <span class="callout" style="left:6%;bottom:9%">Red Bull Ring · 1:10 · orbit camera</span>
+          <img src="assets/img/car_360.webp" alt="The RoboRacer car turning through 360 degrees in the simulator" width="900" height="506" />
+          <span class="callout" style="left:6%;bottom:9%">1:10 scale · 360° view</span>
         </div>
       </figure>
       <ul class="points">
@@ -370,26 +396,6 @@ footer img { height: 20px; }
         </tbody>
       </table>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- INDEX -->
-<section class="band" id="modules">
-  <div class="wrap">
-    <div class="head">
-      <div><span class="eyebrow">Features</span><h2>Everything in the simulator</h2></div>
-      <p class="sub">Each section shows what a feature does, the one line to try it, and pictures from real sessions. Click any picture to enlarge it.</p>
-    </div>
-    <div class="mods">
-      <a href="#maps" data-n="01"><span class="num">01</span><b>Maps</b><span class="d">Circuits, test tracks, scans and splats</span><span class="go">Open →</span></a>
-      <a href="#edit" data-n="02"><span class="num">02</span><b>Map editing</b><span class="d">Racing lines, friction, erase, props</span><span class="go">Open →</span></a>
-      <a href="#live" data-n="03"><span class="num">03</span><b>Live sessions</b><span class="d">Teleop, live play, speed and recording</span><span class="go">Open →</span></a>
-      <a href="#race" data-n="04"><span class="num">04</span><b>Multi-car races</b><span class="d">Mix controllers on one grid</span><span class="go">Open →</span></a>
-      <a href="#sensors" data-n="05"><span class="num">05</span><b>Sensors</b><span class="d">2-D lidar and depth camera</span><span class="go">Open →</span></a>
-      <a href="#viewer" data-n="06"><span class="num">06</span><b>Viewer</b><span class="d">Replays, cameras, overlays, telemetry</span><span class="go">Open →</span></a>
-      <a href="#api" data-n="07"><span class="num">07</span><b>Physics &amp; API</b><span class="d">The JAX environment in Python</span><span class="go">Open →</span></a>
-      <a href="#training" data-n="08"><span class="num">08</span><b>Training</b><span class="d">Train a policy, race a pretrained one</span><span class="go">Open →</span></a>
     </div>
   </div>
 </section>
@@ -545,7 +551,7 @@ footer img { height: 20px; }
 <section class="band" id="race">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">04 · Multi-car races</span><h2>Wheel to wheel, on one grid</h2></div>
+      <div><span class="eyebrow">04 · Multi-agent racing</span><h2>Wheel to wheel, on one grid</h2></div>
       <p class="sub">Multi-agent racing: each car keeps its own laps and penalties and starts on a staggered grid, and cars can bump each other.</p>
     </div>
     <div class="feat">
