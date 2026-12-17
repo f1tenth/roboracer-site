@@ -1,0 +1,77 @@
+{
+  "format": "roboracer-post/1",
+  "created": "2026-12-16T20:22:50.952Z",
+  "post": {
+    "slug": "how-we-inadvertently-built-an-overtake-blocking-controller-f",
+    "label": "Guest post",
+    "title": "How we inadvertently built an overtake-blocking controller for the final race of ESE6510",
+    "date": "2026-12-16",
+    "date_display": "Dec 16, 2026",
+    "author": {
+      "name": "Team 14: Lukas Vacek, Xuan Luo, Isabella Huang, Louis Han",
+      "url": "https://github.com/RoboRacerTeam",
+      "role": "Masters' students",
+      "affiliation": "University of Pennsylvania"
+    },
+    "cover": {
+      "src": "/media/news/news-how-we-inadvertently-built-an-overtake-blocking-controller-f-cover.jpg",
+      "width": 1600,
+      "height": 1200,
+      "alt": "Our car in the 4th starting position, ready to race",
+      "caption": null
+    },
+    "body": "posts/how-we-inadvertently-built-an-overtake-blocking-controller-f.md",
+    "facts": [
+      {
+        "label": "Team GitHub",
+        "value": "github.com/RoboRacerTeam",
+        "href": "https://github.com/RoboRacerTeam"
+      }
+    ],
+    "credit": null,
+    "media": {
+      "/media/news/news-how-we-inadvertently-built-an-overtake-blocking-controller-f-1.jpg": {
+        "kind": "image",
+        "width": 918,
+        "height": 290
+      },
+      "youtube:pQDPI6AlFME": {
+        "kind": "youtube",
+        "video_id": "pQDPI6AlFME",
+        "url": "https://www.youtube.com/watch?v=pQDPI6AlFME",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/pQDPI6AlFME/maxresdefault.jpg"
+      },
+      "youtube:EzAnoEncuYI": {
+        "kind": "youtube",
+        "video_id": "EzAnoEncuYI",
+        "url": "https://www.youtube.com/watch?v=EzAnoEncuYI",
+        "width": 1280,
+        "height": 720,
+        "poster": "https://i.ytimg.com/vi/EzAnoEncuYI/maxresdefault.jpg"
+      }
+    }
+  },
+  "excerpt": "On December 6th, 2026 we participated in the final race of the ESE6510 RoboRacer Autonomous Racing Cars course at the University of Pennsylvania. In preparation for this final race we developed two...",
+  "files": [
+    {
+      "name": "news-how-we-inadvertently-built-an-overtake-blocking-controller-f-cover.jpg",
+      "bytes": 853721,
+      "width": 1600,
+      "height": 1200,
+      "type": "image/jpeg"
+    },
+    {
+      "name": "news-how-we-inadvertently-built-an-overtake-blocking-controller-f-1.jpg",
+      "bytes": 72237,
+      "width": 918,
+      "height": 290,
+      "type": "image/jpeg"
+    }
+  ],
+  "consent": {
+    "rights": true,
+    "at": "2026-12-16T20:22:50.952Z"
+  }
+}
