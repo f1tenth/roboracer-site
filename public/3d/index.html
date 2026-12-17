@@ -474,8 +474,8 @@ fetch('/models/car/roboracer-car.bin').then(r=>r.arrayBuffer()).then(buf=>{
     '5d6070':'mid','646778':'mid','9a9db0':'mid','c4c7d3':'light','f2f3f7':'light','eceef3':'light','b81d2a':'acc','c81f2b':'acc'};
   const hex=(r,g,b)=>[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
   const mini=new Float32Array(nV*3);
-  for(let i=0;i<nV;i++){const k=FOLD[hex(c[3*i],c[3*i+1],c[3*i+2])]||'mid',v=PAL[k];mini[3*i]=v[0]/255;mini[3*i+1]=v[1]/255;mini[3*i+2]=v[2]/255}
-  const posA=new T3.BufferAttribute(Float32Array.from(q,v=>v*Q),3),colA=new T3.BufferAttribute(mini,3);
+  for(let i=0;i<nV;i++){const hx=hex(c[3*i],c[3*i+1],c[3*i+2]);if(hx==='16171d')camV.push(i);const k=FOLD[hx]||'mid',v=PAL[k];mini[3*i]=v[0]/255;mini[3*i+1]=v[1]/255;mini[3*i+2]=v[2]/255}
+  const posA=new T3.BufferAttribute(Float32Array.from(q,v=>v*Q),3),colA=new T3.BufferAttribute(mini,3);camAttr=colA;
   const mat=new T3.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.62,metalness:.05,side:T3.DoubleSide});
   mat.color.setScalar(.86); // the scene's lights are bright; this keeps the car solid rather than washed out
   const part=i=>{const g=new T3.BufferGeometry();g.setAttribute('position',posA);g.setAttribute('color',colA);
@@ -489,16 +489,9 @@ const sh=document.createElement('canvas');sh.width=sh.height=128;const sx=sh.get
 const rg=sx.createRadialGradient(64,64,4,64,64,62);rg.addColorStop(0,'rgba(30,20,70,.45)');rg.addColorStop(1,'rgba(30,20,70,0)');sx.fillStyle=rg;sx.fillRect(0,0,128,128);
 const shadow=new T3.Mesh(new T3.PlaneGeometry(2.1,3),new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sh),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;shadow.position.y=.03;car.add(shadow);
-// The stereo depth camera, mounted on the front deck: dark with the rest of the car, lit in RoboRacer cyan while its chapter has the focus.
-const camMod=new T3.Group(),camMat=new T3.MeshStandardMaterial({color:0x2a2b3d,roughness:.5,metalness:.1,emissive:0x00c2cb,emissiveIntensity:0});
-{const K=CAR_K,box=(w,h,d,x,y,z,m)=>{const b=new T3.Mesh(new T3.BoxGeometry(w*K,h*K,d*K),m);b.position.set(x*K,y*K,z*K);camMod.add(b)};
- const lens=new T3.MeshStandardMaterial({color:0x0e0f1a,roughness:.3});
- box(14,90,14,0,-50,0,camMat);box(96,26,26,0,0,0,camMat);
- for(const sx of[-1,1]){const l=new T3.Mesh(new T3.CylinderGeometry(8*K,8*K,4*K,20),lens);l.rotation.x=Math.PI/2;l.position.set(sx*32*K,0,14*K);camMod.add(l)}
- camMod.position.set(0,150*K,205*K);camMod.visible=false;car.add(camMod)}
-const camHalo=new T3.Mesh(new T3.SphereGeometry(52*CAR_K,24,16),new T3.MeshBasicMaterial({color:0x00c2cb,transparent:true,opacity:0,depthWrite:false}));
-camMod.add(camHalo);
-let camShow=0,camLit=0;
+// The stereo depth camera is the CAD's own front deck block (the model's "black" vertices): dark with the car, lit in RoboRacer cyan while its chapter has the focus.
+let camAttr=null,camV=[],camLit=0;
+const INK=[20/255,21/255,32/255],CYAN=[0,.78,.82];
 car.scale.setScalar(1.15);
 scene.add(car);
 
@@ -519,7 +512,7 @@ const tagsOn=true,chapEl={1:document.querySelector('[data-k="1"]'),2:document.qu
 const hz=document.getElementById('hz'),hg=document.getElementById('hg'),hp=document.getElementById('hp'),hb=document.getElementById('hb');
 
 // continuous pose: interpolate between samples, no snapping
-const g2cam=()=>camMod.localToWorld(V(0,0,0));
+const CK=CAR_K,camPt=()=>car.localToWorld(V(0,126*CK,150*CK)),vescPt=()=>car.localToWorld(V(8*CK,136*CK,45*CK));
 function frameAt(u){const x=Math.max(0,Math.min(N-1e-6,u*N)),i=Math.floor(x),t=x-i,j=Math.min(N,i+1);
   const L=(A)=>A[i].clone().lerp(A[j],t);return{p:L(P),t:L(TG).normalize(),s:L(SD).normalize(),n:L(NR).normalize()}}
 // slow heading: the track direction averaged over a long stretch, flattened, so the camera never twitches
@@ -593,16 +586,14 @@ function tick(){
   if(tagsOn){
     const vw=innerWidth,vh=innerHeight,sc=Math.min(vw/1440,vh/900);
     const pj=v=>{const q=v.clone().project(cam);return[(q.x*.5+.5)*vw,(-q.y*.5+.5)*vh]};
-    const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(g2cam())};
+    const up=V(0,.12,0),A={a:pj(frameAt(Math.min(.995,u+.022)).p.clone().add(up)),b:pj(frameAt(Math.max(.004,u-.03)).p.clone().add(up)),c:pj(camPt()),v:pj(vescPt())};
     const OFF={a:[40,-215],b:[-270,135],c:[205,140]};
-    {const r2=chapEl[2].getBoundingClientRect(),lit=Math.abs((r2.top+r2.bottom)/2-vh/2)<vh*.3?1:0,shown=r2.top<vh*.8?1:0;
-     camShow+=(shown-camShow)*.12;camLit+=(lit-camLit)*.1;
-     camMod.visible=camShow>.02;camMod.scale.setScalar((.4+.6*camShow)*1.6);
-     camMat.color.setHex(0x2a2b3d).lerp(new T3.Color(0x00c2cb),camLit);camMat.emissiveIntensity=.9*camLit;
-     camHalo.material.opacity=camLit*(.09+.04*Math.sin(performance.now()*.004));camHalo.visible=camLit>.02}
+    {const r2=chapEl[2].getBoundingClientRect(),lit=Math.abs((r2.top+r2.bottom)/2-vh/2)<vh*.3?1:0;
+     camLit+=(lit-camLit)*.1;
+     if(camAttr){const a=camAttr.array;for(const i of camV)for(let j=0;j<3;j++)a[3*i+j]=INK[j]+(CYAN[j]-INK[j])*camLit;camAttr.needsUpdate=true}}
     for(const g of[1,2]){const r=chapEl[g].getBoundingClientRect(),on=Math.abs((r.top+r.bottom)/2-vh/2)<vh*.3;
       for(const t of tagEls[g]){
-        const k=t.dataset.a,an=A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-175,an[1]+OFF[k][1]*sc));
+        const k=t.dataset.a,an=(g===1&&k==='c')?A.v:A[k],bx=Math.max(565,Math.min(vw-232,an[0]+OFF[k][0]*sc)),by=Math.max(135,Math.min(vh-175,an[1]+OFF[k][1]*sc));
         t.style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px)`;t.classList.toggle('on',on);
         const h=t.offsetHeight,nx=Math.max(bx,Math.min(bx+214,an[0])),ny=Math.max(by,Math.min(by+h,an[1])),L=t._l;
         L.g.classList.toggle('on',on);L.l.setAttribute('x1',an[0]);L.l.setAttribute('y1',an[1]);L.l.setAttribute('x2',nx);L.l.setAttribute('y2',ny);L.c.setAttribute('cx',an[0]);L.c.setAttribute('cy',an[1])}}
