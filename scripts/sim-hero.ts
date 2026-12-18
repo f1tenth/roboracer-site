@@ -81,7 +81,8 @@ if (stage) {
   const shape = (): Pt[] => {
     if (!wide.matches) return NARROW.map(([x, y]) => [x * W, y * H]);
     const t = textBox();
-    const low = Math.min(H - 62, t.bottom + 200); // the lowest run stays a fixed reach under the buttons
+    const reach = 200 - 60 * Math.max(0, Math.min(1, (W - 1440) / 480)); // on big screens the sweep sits tighter under the buttons
+    const low = Math.min(H - 62, t.bottom + reach);
     return WIDE.map(([x, y]) => {
       let sx = (x * W) / 1447;
       const sy = y <= 400 ? t.top + ((y - 54) / 346) * (t.bottom - t.top) : t.bottom + ((y - 400) / 175) * (low - t.bottom);
