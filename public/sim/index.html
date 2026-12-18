@@ -204,6 +204,7 @@ footer img { height: 20px; }
 .head > *, .feat > *, .media > *, .intro-grid > *, .setup > div > * { min-width: 0; }
 .head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(28px, 4vw, 64px); }
 .head h2 { text-wrap: balance; }
+@media (min-width: 961px) { #modules .head { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } }
 .head .sub { justify-self: start; }
 @media (max-width: 960px) { .head, .feat, .feat.flip { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .media.g2 { grid-template-columns: minmax(0, 1fr); } p code, li code, td code { overflow-wrap: anywhere; } }
@@ -305,8 +306,8 @@ footer img { height: 20px; }
 <section class="band" id="modules">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">Features</span><h2>All the features<br />for 3D racing,<br />from sim to real</h2></div>
-      <p class="sub">Build the map, drive, race, sense, replay and train in one place. Pick a module for what it does, the one line to try it, and pictures from real sessions.</p>
+      <div><span class="eyebrow">Features</span><h2>Everything for 3D racing,<br />from sim to real</h2></div>
+      <p class="sub">Multiple features to build the map, drive, race, sense, replay and train. Pick a module to see what it does, the one line to try it, and pictures from real sessions.</p>
     </div>
     <div class="mods">
       <a href="#maps" data-n="01"><span class="thumb"><img src="assets/img/mod/maps.jpg" alt="Bristol scan in the simulator" width="640" height="400" loading="lazy" /></span><span class="body"><span class="num">01</span><b>Maps</b><span class="d">Circuits, test tracks, scans and splats</span><span class="go">Open →</span></span></a>
