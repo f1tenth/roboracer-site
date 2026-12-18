@@ -5,6 +5,7 @@
 
 import { marked, type Token, type Tokens } from "marked";
 import { fetchJson } from "../../lib/data";
+import { readReplay, type BoardPin, type ReplayConfig } from "../race/leaderboardData";
 
 /** One picture, clip or video the text shows, keyed in `Post.media` by the
  * path the Markdown names. Width and height are the file's own, so the page
@@ -41,6 +42,45 @@ export const WRAP_SPAN = 0.42;
 
 export type PostFact = { label: string; value: string; href?: string | null };
 
+/** A post that presents other posts: the roundup of a class, a race, a series. */
+export type PostCollection = {
+  /** Short name of the series, shown on the member posts' pages: "ESE 6150 final race". */
+  name: string;
+  /** Small line above the heading on the roundup page: "ESE 6150, Fall 2026". */
+  eyebrow?: string | null;
+  /** The section's h2 on the roundup page. */
+  heading: string;
+  /** One sentence under the heading. */
+  lead?: string | null;
+  /** The member posts, in display order. `kicker` is the short label of one member: "Team 3". */
+  posts: { slug: string; kicker: string; blurb: string }[];
+};
+
+/** The board's own full-screen view of a race bracket, framed in a post. */
+export type PostBracket = {
+  eyebrow?: string | null;
+  heading: string;
+  lead?: string | null;
+  /** Framed: the board's view, https only. */
+  src: string;
+  /** The same bracket on the board's own page, for the link under the frame. */
+  href: string;
+  link_label: string;
+  /** The iframe's accessible name. */
+  frame_title: string;
+};
+
+/** One board of the class leaderboard in a post: its top rows and the replay
+ * (board, rows and replay as in courses.json catalog.leaderboard_heading). */
+export type PostLeaderboard = {
+  eyebrow?: string | null;
+  heading: string;
+  lead?: string | null;
+  board: string;
+  rows: number;
+  replay: ReplayConfig;
+};
+
 export type Post = {
   slug: string;
   /** "Guest post": the breadcrumb and the card's kind. */
@@ -63,7 +103,122 @@ export type Post = {
   media?: Record<string, PostMedia>;
   /** Where the text and every added fact come from; never rendered. */
   sources?: string | null;
+  /** A roundup lists its member posts here; a member carries nothing (the
+   * first post in file order that lists it is its roundup). Maintainers'
+   * field: the post writer never writes it. */
+  collection?: PostCollection | null;
+  /** A race bracket, framed after the collection. Maintainers' field. */
+  bracket?: PostBracket | null;
+  /** A board of the class leaderboard, after the bracket. Maintainers' field. */
+  leaderboard?: PostLeaderboard | null;
 };
+
+/** One member post as the roundup's cards and index and a member page's
+ * series links show it: the roundup's own words (kicker, blurb) beside the
+ * member's title, author and cover from its own entry. */
+export type CollectionMember = {
+  slug: string;
+  kicker: string;
+  blurb: string;
+  title: string;
+  author: string;
+  cover: Post["cover"];
+};
+
+/** The series a member post belongs to: its roundup, every member in order,
+ * and where this post sits among them. */
+export type PostSeries = {
+  name: string;
+  roundup: string;
+  members: CollectionMember[];
+  index: number;
+};
+
+/**
+ * The members of a collection that are in posts.json, in the collection's
+ * order. A slug with no entry yet is skipped (posts are added one at a
+ * time), and so is a repeat or the roundup itself.
+ */
+export function collectionMembers(collection: PostCollection, posts: Post[], self?: string): CollectionMember[] {
+  const bySlug = new Map(posts.map((p) => [p.slug, p] as const));
+  const seen = new Set<string>(self ? [self] : []);
+  const members: CollectionMember[] = [];
+  for (const entry of Array.isArray(collection.posts) ? collection.posts : []) {
+    const post = bySlug.get(entry.slug);
+    if (!post || seen.has(entry.slug)) continue;
+    seen.add(entry.slug);
+    members.push({
+      slug: post.slug,
+      kicker: entry.kicker,
+      blurb: entry.blurb,
+      title: post.title,
+      author: post.author?.name ?? "",
+      cover: post.cover ?? null,
+    });
+  }
+  return members;
+}
+
+/** The series `slug` is a member of: the first other post in file order
+ * whose collection lists it, or null. */
+export function findSeries(slug: string, posts: Post[]): PostSeries | null {
+  for (const roundup of posts) {
+    if (!roundup.collection || roundup.slug === slug) continue;
+    const members = collectionMembers(roundup.collection, posts, roundup.slug);
+    const index = members.findIndex((m) => m.slug === slug);
+    if (index >= 0) return { name: roundup.collection.name, roundup: roundup.slug, members, index };
+  }
+  return null;
+}
+
+const isText = (v: unknown): v is string => typeof v === "string" && v.trim().length > 0;
+const optText = (v: unknown): string | null => (isText(v) ? v : null);
+const isHttps = (v: unknown): v is string => {
+  if (!isText(v)) return false;
+  try {
+    return new URL(v).protocol === "https:";
+  } catch {
+    return false;
+  }
+};
+
+/** A post's bracket as the page frames it, or null (nothing rendered) when a
+ * text is missing or `src` or `href` is not an https address. */
+export function readBracket(v: Post["bracket"] | unknown): PostBracket | null {
+  if (typeof v !== "object" || v === null) return null;
+  const b = v as Record<string, unknown>;
+  if (!isText(b.heading) || !isText(b.link_label) || !isText(b.frame_title)) return null;
+  if (!isHttps(b.src) || !isHttps(b.href)) return null;
+  return {
+    eyebrow: optText(b.eyebrow),
+    heading: b.heading,
+    lead: optText(b.lead),
+    src: b.src,
+    href: b.href,
+    link_label: b.link_label,
+    frame_title: b.frame_title,
+  };
+}
+
+/** A post's board as the page shows it: the header's words and the pin it
+ * lays over leaderboard.json. */
+export type PostBoard = { eyebrow: string | null; heading: string; lead: string | null; pin: BoardPin };
+
+/** A post's `leaderboard`, or null (nothing rendered) without a heading or a
+ * board. A malformed replay means no replay; malformed posters, no posters
+ * (readReplay). Rows as leaderboard.json's `limit`: 1 to 20. */
+export function readPostLeaderboard(v: Post["leaderboard"] | unknown): PostBoard | null {
+  if (typeof v !== "object" || v === null) return null;
+  const l = v as Record<string, unknown>;
+  if (!isText(l.heading) || !isText(l.board)) return null;
+  const rows = typeof l.rows === "number" && Number.isFinite(l.rows) && l.rows >= 1 ? Math.min(Math.floor(l.rows), 20) : 5;
+  return {
+    eyebrow: optText(l.eyebrow),
+    heading: l.heading,
+    lead: optText(l.lead),
+    pin: { board: l.board, rows, replay: readReplay(l.replay) },
+  };
+}
 
 type PostsFile = { updated?: string; posts: Post[] };
 
@@ -71,13 +226,16 @@ type PostsFile = { updated?: string; posts: Post[] };
 const BODY_TIMEOUT_MS = 12000;
 
 /**
- * A post and its text. `null` means no post has that slug; a file that does
- * not answer throws, so the page can tell "not here" from "did not load".
+ * A post and its text, with every post in the index (a roundup's members and
+ * a member's neighbours come from it, at no extra request). `null` means no
+ * post has that slug; a file that does not answer throws, so the page can
+ * tell "not here" from "did not load".
  */
-export async function loadPost(slug: string): Promise<{ post: Post; markdown: string } | null> {
+export async function loadPost(slug: string): Promise<{ post: Post; markdown: string; posts: Post[] } | null> {
   const base = import.meta.env.BASE_URL;
   const file = await fetchJson<PostsFile>(`${base}data/posts.json`);
-  const post = Array.isArray(file?.posts) ? file.posts.find((p) => p.slug === slug) : undefined;
+  const posts = Array.isArray(file?.posts) ? file.posts : [];
+  const post = posts.find((p) => p.slug === slug);
   if (!post) return null;
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), BODY_TIMEOUT_MS);
@@ -87,7 +245,7 @@ export async function loadPost(slug: string): Promise<{ post: Post; markdown: st
     const markdown = await res.text();
     // A static host answers a missing file with the app's own index.html.
     if (/^\s*<!doctype html/i.test(markdown)) throw new Error(`${post.body}: not a text file`);
-    return { post, markdown };
+    return { post, markdown, posts };
   } finally {
     window.clearTimeout(timer);
   }

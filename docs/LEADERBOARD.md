@@ -91,7 +91,11 @@ alias as the row header.
 
 ## Which board is featured
 
-Pinned since 2026-09-25 (Cedric: "let's have it stay on follow the gap"):
+**Since 2026-12-18** (Cedric: "replace the Leaderboard section's follow the gap with MPC in spielberg"): `featured: "lab-7-model-predictive-control-spielberg"`, the Levine board on the second chip, replay "Top 5, MPC" with its own posters (RACE-LB-05/06, phone dialog 402 x 696 measured). `readReplay` now reads `posters` (a malformed block drops the posters, not the replay). The paragraphs below describe the lab 4 pin it replaced.
+
+**Posts (2026-12-18).** A post may carry `leaderboard` (board, rows, replay, as courses.json's catalog block; rendered with `Leaderboard feature` and no `more`, so the link is "See the full leaderboard") and `bracket` (the board's `?lab=race-3&full` view framed by `PostBoards.tsx`: window 1320 x 760, or the card's width when wider, scaled to the card while team names stay at 10.5 px or more, else unscaled at the card's width and 872 tall under 640 px; the top 24 px cropped, `scrolling="no"`, transparent until 900 ms after load). The Schedule tab is taller than the frame and is cut.
+
+Pinned 2026-09-25 to 2026-12-18 (Cedric: "let's have it stay on follow the gap"):
 `featured: "lab-4-follow-the-gap-lap"` in `leaderboard.json` and in the
 bundled `FALLBACK_CONFIG`, with the obstacle board on the second chip. A
 pinned board that has no ranked row (a new term's reset) falls back to the

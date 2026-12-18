@@ -48,17 +48,19 @@ function Bar({ w }: { w: string }) {
   return <span aria-hidden="true" className={`inline-block h-[0.7em] ${w} rounded-sm bg-paper-200 align-middle`} />;
 }
 
-/** The catalog's variant (/learn/courses): the section's own header in the
- * first cell, the replay beside it from lg (right after it on a phone), the
- * table under the header, a board of its own, and the way on to the race
- * page's board instead of the board's own site. /race leaves it out. */
+/** The featured variant (/learn/courses, and a post's `leaderboard`): the
+ * section's own header in the first cell, the replay beside it from lg
+ * (right after it on a phone), the table under the header and a board of its
+ * own. The catalog also passes `more`, the way on to the race page's board;
+ * without it the link is "See the full leaderboard", as on /race, which
+ * leaves the whole prop out. */
 export type LeaderboardFeature = {
   /** The section header, drawn in the grid's first cell. */
   intro: ReactNode;
   /** The board, rows and replay this page shows over leaderboard.json's. */
   pin: BoardPin;
   /** An internal link that replaces "See the full leaderboard". */
-  more: { href: string; label: string };
+  more?: { href: string; label: string };
 };
 
 function BoardLink({ href, more }: { href?: string; more?: LeaderboardFeature["more"] }) {
@@ -122,15 +124,16 @@ export default function Leaderboard({ feature }: { feature?: LeaderboardFeature 
  * The top of the ESE 6150 class leaderboard, read live from the board's own
  * public JSON (see ./leaderboardData and docs/LEADERBOARD.md).
  *
- * It features one board: the one leaderboard.json pins (lab 4, follow the
- * gap), or else the most recently opened lab with a ranked lap. When that lab
- * has more than one board with laps (lab 4 ranks a plain lap and an obstacle
- * lap) a two-chip switch picks between them; boards of other labs stay on the
- * board's own site, behind the link.
+ * It features one board: the one leaderboard.json pins (lab 7, MPC on
+ * Spielberg, since 2026-12-18; lab 4, follow the gap, before), or else the
+ * most recently opened lab with a ranked lap. When that lab has more than one
+ * board with laps (lab 7 ranks a Levine and a Spielberg lap) a two-chip
+ * switch picks between them; boards of other labs stay on the board's own
+ * site, behind the link.
  *
  * Beside the table from lg (under it below), the board's own player races
- * the top cars of the board shown, loaded on a click (./LeaderboardReplay).
- * It follows the chips. A board with fewer than two recorded laps has no
+ * the top cars of the board shown, loaded once the reader has scrolled to it
+ * (./LeaderboardReplay). It follows the chips. A board with fewer than two recorded laps has no
  * race to show, and the table then keeps the row to itself.
  *
  * Every state keeps the way out: while loading, the table's frame is drawn
@@ -144,9 +147,10 @@ export default function Leaderboard({ feature }: { feature?: LeaderboardFeature 
  * fails: a board that answers with no ranked lab is empty now. A board
  * switch made while that read runs stands: the read only refreshes the cache.
  *
- * With `feature` (the catalog) the same parts are laid out around the
- * replay: the page's section header first, the replay beside it, the table
- * under the header, and the link goes to /race#leaderboard.
+ * With `feature` (the catalog, a post) the same parts are laid out around
+ * the replay: the page's section header first, the replay beside it, the
+ * table under the header; the link goes to `feature.more` when the page
+ * gives one (the catalog: /race#leaderboard), else to the board's own site.
  */
 function LeaderboardBlock({ feature }: { feature?: LeaderboardFeature }) {
   // The page's own board over the config (the catalog); read once, as the

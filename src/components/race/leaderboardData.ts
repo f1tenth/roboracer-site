@@ -24,15 +24,16 @@ export type LeaderboardConfig = {
 
 /** The board's player racing a board's top cars (`?compare=top5`). */
 export type ReplayConfig = {
-  /** Its heading, e.g. "Top 5, follow the gap". */
+  /** Its heading, e.g. "Top 5, MPC". */
   label: string;
   /** One line under the heading. */
   note: string;
   compare: "top3" | "top5";
   /** A board whose player differs from lab 4's (the bundled posters): its
    * own posters (paths under public/, as the bundled ones) and the height of
-   * its phone dialog in the board's 440 x 720 window. The catalog's
-   * Spielberg board (docs/ASSET_MANIFEST.md RACE-LB-03/04). */
+   * its phone dialog in the board's 440 x 720 window. The Spielberg boards:
+   * lab 5 on the catalog, lab 7 on /race and the ESE 6150 roundup post
+   * (docs/ASSET_MANIFEST.md RACE-LB-03 to 06). */
   posters?: { wide: string; narrow: string; narrow_height: number };
 };
 
@@ -90,27 +91,35 @@ export const FALLBACK_CONFIG: LeaderboardConfig = {
   label: "ESE 6150 leaderboard",
   url: "https://roboracer-class.github.io/leaderboard/",
   term: null,
-  // Cedric, 2026-09-25: the section stays on lab 4, follow the gap.
-  featured: "lab-4-follow-the-gap-lap",
+  // Cedric, 2026-12-18: the section shows lab 7, MPC on Spielberg ("replace
+  // the Leaderboard section's follow the gap with MPC in spielberg"); it had
+  // stayed on lab 4, follow the gap, since 2026-09-25.
+  featured: "lab-7-model-predictive-control-spielberg",
   extra: "top_mps",
   limit: 5,
   replay: {
-    label: "Top 5, follow the gap",
+    label: "Top 5, MPC",
     note: "The best clean laps in the grading simulator, replayed.",
     compare: "top5",
+    posters: {
+      wide: "media/race/race-leaderboard-replay-mpc-spielberg-wide.webp",
+      narrow: "media/race/race-leaderboard-replay-mpc-spielberg-narrow.webp",
+      narrow_height: 696,
+    },
   },
 };
 
 /** A page's own board laid over the config (the catalog, /learn/courses:
- * Cedric, 2026-10-20, the top 5 on Spielberg, pure pursuit): the board it
- * pins, the rows it shows and its replay. /race takes leaderboard.json as
- * it is. */
+ * Cedric, 2026-10-20, the top 5 on Spielberg, pure pursuit; a post's
+ * `leaderboard`): the board it pins, the rows it shows and its replay.
+ * /race takes leaderboard.json as it is. */
 export type BoardPin = {
   /** A board slug from index.json, pinned while it has ranked laps (else
    * the usual pick: the most recently opened lab with laps). */
   board: string;
   rows: number;
-  replay: ReplayConfig;
+  /** null: no replay, the table takes the row. */
+  replay: ReplayConfig | null;
 };
 
 export function pinBoard(cfg: LeaderboardConfig, pin: BoardPin | undefined): LeaderboardConfig {
@@ -180,12 +189,32 @@ export function readConfig(v: unknown): LeaderboardConfig | null {
   return { label: v.label, url: v.url, term, featured, extra, limit, replay: readReplay(v.replay) };
 }
 
+/** A poster's path under public/, relative as the bundled ones: an image
+ * file of the site, nothing that leaves it or climbs out of public/. */
+const POSTER_PATH = /^[A-Za-z0-9][A-Za-z0-9._/-]*\.(?:webp|avif|png|jpe?g)$/;
+const isPosterPath = (v: unknown): v is string => isStr(v) && POSTER_PATH.test(v) && !v.includes("..");
+/** The phone dialog's height fits the board's 440 x 720 window
+ * (LeaderboardReplay's NARROW): never taller than the window, and its canvas
+ * alone is at least 200 px. */
+const NARROW_HEIGHT = { min: 200, max: 720 };
+
+/** The replay's own posters, or undefined when the block is absent or any
+ * field is malformed (the bundled lab 4 posters and sizes then apply). */
+function readPosters(v: unknown): ReplayConfig["posters"] {
+  if (!isObj(v) || !isPosterPath(v.wide) || !isPosterPath(v.narrow)) return undefined;
+  const h = v.narrow_height;
+  if (!isNum(h) || h < NARROW_HEIGHT.min || h > NARROW_HEIGHT.max) return undefined;
+  return { wide: v.wide, narrow: v.narrow, narrow_height: h };
+}
+
 /** The replay block; absent, null or malformed means no replay (the table
- * stands on its own). */
-function readReplay(v: unknown): ReplayConfig | null {
+ * stands on its own). Malformed `posters` only drop the posters. */
+export function readReplay(v: unknown): ReplayConfig | null {
   if (!isObj(v) || !isStr(v.label) || !isStr(v.note)) return null;
   const compare = v.compare === "top3" ? "top3" : v.compare === "top5" || v.compare === undefined ? "top5" : null;
-  return compare ? { label: v.label, note: v.note, compare } : null;
+  if (!compare) return null;
+  const posters = readPosters(v.posters);
+  return posters ? { label: v.label, note: v.note, compare, posters } : { label: v.label, note: v.note, compare };
 }
 
 function readInfo(v: unknown): MetricInfo | null {
@@ -298,7 +327,9 @@ export function topRows(board: BoardFile, limit: number): BoardRow[] {
 /**
  * A chip label short enough that a lab's two boards share one row on a phone
  * (the skeleton reserves one row; lab 4's "Fastest clean lap" and "Fastest
- * clean obstacle lap" wrapped to two at 390 and pushed the table down 46 px).
+ * clean obstacle lap" wrapped to two at 390 and pushed the table down 46 px;
+ * lab 5's and lab 7's "Levine, ..." and "Spielberg, ..." read "Levine" and
+ * "Spielberg").
  * "Levine, fastest clean lap" -> "Levine"; "Fastest clean obstacle lap" ->
  * "Clean obstacle lap". Anything else is returned as it is.
  */

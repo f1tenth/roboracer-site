@@ -4,10 +4,13 @@ import Button from "../ui/Button";
 import DocsToc from "../learn/docs/DocsToc";
 import AccentTitle from "./AccentTitle";
 import PostBody from "./PostBody";
-import type { ParsedPost, Post } from "./postData";
+import PostCollectionSection, { SeriesNav } from "./PostCollection";
+import { PostBracketSection, PostLeaderboardSection } from "./PostBoards";
+import { readBracket, readPostLeaderboard, type CollectionMember, type ParsedPost, type Post, type PostSeries } from "./postData";
 import { LINK, TAP, isExternal } from "../learn/learnStyles";
 
-export function PostCrumbs({ label }: { label: string }) {
+/** "News / {label}", or "News / {parent} / {label}" for a post in a series. */
+export function PostCrumbs({ label, parent }: { label: string; parent?: { label: string; href: string } | null }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-small text-text-muted">
@@ -17,6 +20,14 @@ export function PostCrumbs({ label }: { label: string }) {
             News
           </Link>
         </li>
+        {parent && (
+          <li className="flex items-center gap-2">
+            <span aria-hidden="true">/</span>
+            <Link to={parent.href} className={`${LINK} ${TAP} decoration-ink-950/20`}>
+              {parent.label}
+            </Link>
+          </li>
+        )}
         <li className="flex items-center gap-2">
           <span aria-hidden="true">/</span>
           <span aria-current="page">{label}</span>
@@ -35,17 +46,45 @@ export function PostCrumbs({ label }: { label: string }) {
  * One component for two pages: /news/<slug> renders a published post with
  * it, and the post writer (/news/write) renders a draft with it, so a
  * preview is the published page and not a likeness of it.
+ *
+ * A roundup (a post with a `collection`) shows its member posts after the
+ * text; a member shows its series in the breadcrumb and a previous / all /
+ * next strip after the text. Both come from posts.json as the page resolves
+ * them; the writer's preview passes neither, so a draft never shows them.
+ * A post may also carry a race `bracket` and a class `leaderboard` board,
+ * shown in that order after the collection (maintainers' fields: the writer
+ * never writes them).
  */
-export default function PostArticle({ post, parsed, className }: { post: Post; parsed: ParsedPost; className?: string }) {
+export default function PostArticle({
+  post,
+  parsed,
+  className,
+  members,
+  series,
+}: {
+  post: Post;
+  parsed: ParsedPost;
+  className?: string;
+  /** A roundup's members that posts.json holds, in its collection's order. */
+  members?: CollectionMember[] | null;
+  /** The series this post is a member of. */
+  series?: PostSeries | null;
+}) {
   const { author, cover, cta } = post;
   const who = [author.role, author.affiliation].filter(Boolean).join(", ");
+  const crumb = series
+    ? { label: series.members[series.index].kicker, parent: { label: series.name, href: `/news/${series.roundup}` } }
+    : { label: post.label, parent: null };
+  // Nothing renders for a missing or malformed block (postData's readers).
+  const bracket = readBracket(post.bracket);
+  const board = readPostLeaderboard(post.leaderboard);
 
   return (
     <article className={className} aria-labelledby="post-title">
       <Section width="page" className="compact:pt-4 pb-10 desktop:pb-14">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <header className="lg:col-span-7">
-            <PostCrumbs label={post.label} />
+            <PostCrumbs label={crumb.label} parent={crumb.parent} />
             <h1 id="post-title" className="max-w-[20ch] font-display text-display-l font-semibold text-text-strong">
               <AccentTitle title={post.title} accent={post.title_accent} />
             </h1>
@@ -133,6 +172,13 @@ export default function PostArticle({ post, parsed, className }: { post: Post; p
           )}
         </div>
       </Section>
+
+      {post.collection && members && members.length > 0 && (
+        <PostCollectionSection collection={post.collection} members={members} />
+      )}
+      {bracket && <PostBracketSection bracket={bracket} />}
+      {board && <PostLeaderboardSection board={board} />}
+      {series && <SeriesNav series={series} />}
 
       <Section width="page" edge rule tight aria-labelledby="post-author">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">

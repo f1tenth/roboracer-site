@@ -28,8 +28,10 @@ const PER_YEAR = 4;
 /** The newest year opens with more: Cedric's call (2026-09-26), so its visible
  * run ends at UPenn's ICRA 2026 post and only the last two 2026 items fold.
  * Fifteen since the AuRoRus post took the lead (2026-11-17): the IFAC 2026
- * story it replaced there is a card in this run again. */
-const NEWEST_YEAR_OPEN = 15;
+ * story it replaced there is a card in this run again. Sixteen since the
+ * ESE 6150 class roundup joined 2026 (2026-12): one more card, and the run
+ * still ends at the same post. */
+const NEWEST_YEAR_OPEN = 16;
 /** On a phone only the newest years open; every older year is its heading,
  * its count and a closed fold. With the history back to 2016 (74 items) the
  * phone page was far past 12,000 px with every year open. */
