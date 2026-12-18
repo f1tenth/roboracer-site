@@ -105,7 +105,7 @@ main{position:relative;z-index:2}
       <div class="btns"><a class="btn p" href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Join the Slack</a><a class="btn g" href="#kit">Get the race kit</a></div>
       <div class="quick" aria-label="Available now">
         <span>Available now</span>
-        <a href="https://roboracer.ai/sim/">Simulator →</a><a href="https://roboracer.ai/3d#g3d-next">Stack →</a><a href="https://roboracer.ai/build">Car →</a>
+        <a href="https://roboracer.ai/sim/">Simulator →</a>
       </div>
       <div class="hint"><i></i>Scroll to drive the track, or <a href="#kit">skip to the race kit ↓</a></div>
     </div>
@@ -205,16 +205,16 @@ main{position:relative;z-index:2}
 @media(max-width:900px){.cards,.road,.faq{grid-template-columns:1fr}.faq{gap:24px}}
 </style>
 <section class="after" id="kit">
-  <span class="kicker">Available now</span>
+  <span class="kicker">The race kit</span>
   <h2>Everything you need to race in 3D</h2>
-  <p class="lead">The reference platform for the first 3D race at ICRA 2027: the simulator to train in, the software stack to start from, and the car to race. All three are available today.</p>
+  <p class="lead">The reference platform for the first 3D race at ICRA 2027: the simulator to train in, the software stack to start from, and the car to race. The simulator is available now; the stack and the car are coming soon.</p>
   <div class="cards">
     <article class="card"><figure><img src="img/sim.jpg" alt="The new RoboRacer car in the RoboRacer simulator" loading="lazy"><span>Available now</span></figure>
       <div class="b"><h3>The Reference <em class="grad">Simulator</em></h3><p>Train before you touch the car. A 3D simulator of the 1/10-scale RoboRacer, with hilly terrain and the same sensors as the car.</p><ul><li>Off-road 3D tracks with a live depth camera</li></ul><a href="https://roboracer.ai/sim/">Open the simulator →</a></div></article>
-    <article class="card" id="g3d-next" style="scroll-margin-top:130px"><figure><video id="stackv" src="img/stack.mp4" poster="img/stack-poster.jpg" muted loop playsinline preload="metadata" aria-label="The reference stack mapping a track in 3D and planning the racing line"></video><span>Available now</span><button class="vbtn" id="stackb" type="button" aria-pressed="false">Pause</button></figure>
-      <div class="b"><h3>The Reference <em class="grad">Stack</em></h3><p>Software built for a 3D world. It takes the car from camera images to steering on terrain that rises and falls.</p><ul><li>Vision-based perception with a stereo depth camera</li></ul><a href="https://roboracer.ai/3d#g3d-next">View the stack →</a></div></article>
-    <article class="card"><figure><img src="img/car.jpg" alt="The new RoboRacer car with its stereo depth camera, on a red ramp" loading="lazy"><span>Available now</span></figure>
-      <div class="b"><h3>The Reference <em class="grad">Car</em></h3><p>The same 1/10-scale chassis, retrofitted for 3D. The 2D LiDAR is swapped for a stereo depth camera, with an IMU on board.</p><ul><li>Same chassis as RoboRacer 2D racing</li></ul><a href="https://roboracer.ai/build">Build the car →</a></div></article>
+    <article class="card" id="g3d-next" style="scroll-margin-top:130px"><figure><video id="stackv" src="img/stack.mp4" poster="img/stack-poster.jpg" muted loop playsinline preload="metadata" aria-label="The reference stack mapping a track in 3D and planning the racing line"></video><span>Coming soon</span><button class="vbtn" id="stackb" type="button" aria-pressed="false">Pause</button></figure>
+      <div class="b"><h3>The Reference <em class="grad">Stack</em></h3><p>Software built for a 3D world. It takes the car from camera images to steering on terrain that rises and falls.</p><ul><li>Vision-based perception with a stereo depth camera</li></ul></div></article>
+    <article class="card"><figure><img src="img/car.jpg" alt="The new RoboRacer car with its stereo depth camera, on a red ramp" loading="lazy"><span>Coming soon</span></figure>
+      <div class="b"><h3>The Reference <em class="grad">Car</em></h3><p>The same 1/10-scale chassis, retrofitted for 3D. The 2D LiDAR is swapped for a stereo depth camera, with an IMU on board.</p><ul><li>Same chassis as RoboRacer 2D racing</li></ul></div></article>
   </div>
 </section>
 <section class="after" id="road">
@@ -227,14 +227,14 @@ main{position:relative;z-index:2}
     </div>
     <ol class="steps">
       <li class="done"><b>Announced</b><span>ICRA 2027 · Seoul, Korea</span></li>
-      <li class="now"><b>Reference platform released</b><span>Simulator, stack and car · we are here</span></li>
+      <li class="now"><b>Reference simulator released</b><span>Stack and car coming soon · we are here</span></li>
       <li><b>Rules and registration</b><span>To be announced</span></li>
       <li><b>Race day</b><span>ICRA 2027 · May 24–28, 2027</span></li>
     </ol>
   </div>
   <div class="faq" id="faq">
     <div><span class="kicker">FAQ</span><h2>Questions about the format and rules</h2><p class="more">Something else? <a href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Ask the community on Slack ↗</a></p></div>
-    <div class="qa"><details><summary>What is the first 3D race?</summary><p>The 32nd RoboRacer Autonomous Racing Competition, held at ICRA 2027 at Coex in Seoul, Korea, May 24–28, 2027. For the first time the cars race on a non-planar, off-road track that climbs, drops and banks.</p></details><details><summary>What is the format?</summary><p>A qualifying time trial first, then head-to-head racing with several cars on the track at once.</p></details><details><summary>What car do I need?</summary><p>The Reference Car: the same 1/10-scale chassis as RoboRacer 2D racing, with the 2D LiDAR swapped for a stereo depth camera and an IMU. The parts list and build guide are on the <a href="https://roboracer.ai/build">Build page</a>.</p></details><details><summary>Can I use reinforcement learning?</summary><p>Yes. Classical control and reinforcement learning are both welcome.</p></details><details><summary>Can I start without a car?</summary><p>Yes. The Reference Simulator has the same sensors as the car and hilly off-road tracks, so you can train and test before you build. <a href="https://roboracer.ai/sim/">Open the simulator</a>.</p></details><details><summary>Where are the rules, and how do I register?</summary><p>Rules and registration are on the way. The RoboRacer community hears it first on <a href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Slack</a>.</p></details><details><summary>Is 2D racing going away?</summary><p>No. RoboRacer 2D racing continues; the 3D race is added alongside it.</p></details></div>
+    <div class="qa"><details><summary>What is the first 3D race?</summary><p>The 32nd RoboRacer Autonomous Racing Competition, held at ICRA 2027 at Coex in Seoul, Korea, May 24–28, 2027. For the first time the cars race on a non-planar, off-road track that climbs, drops and banks.</p></details><details><summary>What is the format?</summary><p>A qualifying time trial first, then head-to-head racing with several cars on the track at once.</p></details><details><summary>What car do I need?</summary><p>The Reference Car: the same 1/10-scale chassis as RoboRacer 2D racing, with the 2D LiDAR swapped for a stereo depth camera and an IMU. The Reference Car is coming soon.</p></details><details><summary>Can I use reinforcement learning?</summary><p>Yes. Classical control and reinforcement learning are both welcome.</p></details><details><summary>Can I start without a car?</summary><p>Yes. The Reference Simulator has the same sensors as the car and hilly off-road tracks, so you can train and test before you build. <a href="https://roboracer.ai/sim/">Open the simulator</a>.</p></details><details><summary>Where are the rules, and how do I register?</summary><p>Rules and registration are on the way. The RoboRacer community hears it first on <a href="https://join.slack.com/t/robo-racer/shared_invite/zt-4h0klssmv-W0B2a~qDNgiheYaceJf6Iw">Slack</a>.</p></details><details><summary>Is 2D racing going away?</summary><p>No. RoboRacer 2D racing continues; the 3D race is added alongside it.</p></details></div>
   </div>
 </section>
 
