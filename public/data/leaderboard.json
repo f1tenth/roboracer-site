@@ -2,13 +2,18 @@
   "label": "ESE 6150 leaderboard",
   "url": "https://roboracer-class.github.io/leaderboard/",
   "term": null,
-  "featured": "lab-4-follow-the-gap-lap",
+  "featured": "lab-7-model-predictive-control-spielberg",
   "extra": "top_mps",
   "limit": 5,
   "replay": {
-    "label": "Top 5, follow the gap",
+    "label": "Top 5, MPC",
     "note": "The best clean laps in the grading simulator, replayed.",
-    "compare": "top5"
+    "compare": "top5",
+    "posters": {
+      "wide": "media/race/race-leaderboard-replay-mpc-spielberg-wide.webp",
+      "narrow": "media/race/race-leaderboard-replay-mpc-spielberg-narrow.webp",
+      "narrow_height": 696
+    }
   },
-  "notes": "url: the class leaderboard site; its data is read from <url>data/. term: null reads the current term; an archived term's label (see <url>data/archive/index.json) pins that term instead. featured: a board slug from <url>data/index.json pins that board while it has ranked laps (Cedric, 2026-09-25: stay on lab 4, follow the gap); null picks the most recently opened lab that has ranked laps. extra: the one extra column (a metric.extras key), null for none. limit: rows shown. replay: the board's own player beside the table, loaded on click (<url>?lab=<board>&compare=<compare>, compare is top3 or top5); it follows the board chips; null hides it. See docs/LEADERBOARD.md."
+  "notes": "url: the class leaderboard site; its data is read from <url>data/. term: null reads the current term; an archived term's label (see <url>data/archive/index.json) pins that term instead. featured: a board slug from <url>data/index.json pins that board while it has ranked laps (Cedric, 2026-12-18: lab 7, MPC on Spielberg, in place of lab 4, follow the gap, pinned since 2026-09-25); null picks the most recently opened lab that has ranked laps. extra: the one extra column (a metric.extras key), null for none. limit: rows shown. replay: the board's own player beside the table (<url>?lab=<board>&compare=<compare>, compare is top3 or top5), loaded once the reader has scrolled to it (a click under reduced motion); it follows the board chips; posters: the board's own posters under public/ (manifest RACE-LB-05/06) and its phone dialog's height, measured in the board's 440 x 720 window; without posters the lab 4 posters and sizes apply; null hides the replay. See docs/LEADERBOARD.md."
 }

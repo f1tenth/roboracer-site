@@ -5,13 +5,13 @@ import NewsAnchor from "./NewsAnchor";
 import { YouTubePlayer } from "../ui/YouTubeFacade";
 
 // Site-wide link contract (landing-v2): ink text, underline, violet on hover.
-const TITLE_LINK = "underline-offset-4 hover:decoration-rr-violet hover:decoration-2";
+export const TITLE_LINK = "underline-offset-4 hover:decoration-rr-violet hover:decoration-2";
 /** A 2.75rem hit area on touch screens for the headline link: padding on an
  * inline box grows the target without moving a line (mobile pass). */
-const TITLE_TAP = "relative coarse:py-3";
+export const TITLE_TAP = "relative coarse:py-3";
 const TOGGLE =
   "inline-flex items-center gap-2 font-mono text-small text-text-strong underline decoration-ink-950/25 underline-offset-4 transition-colors hover:decoration-rr-violet hover:decoration-2 coarse:min-h-11";
-const FRAME =
+export const FRAME =
   "group flex h-full flex-col overflow-hidden rounded-card border border-ink-950/10 transition-colors duration-[var(--duration-fast)] hover:border-ink-950/30";
 
 type NewsCardProps = {
@@ -56,7 +56,7 @@ function Byline({ item }: { item: NewsItem }) {
 /** The headline with its arrow glued to the last word in one no-wrap span, so
  * the arrow never starts a line alone. A post hosted here takes the plain
  * arrow: the up-right one says "leaves the site". */
-function ArrowTitle({ title, here = false }: { title: string; here?: boolean }) {
+export function ArrowTitle({ title, here = false }: { title: string; here?: boolean }) {
   const cut = title.lastIndexOf(" ");
   return (
     <>
