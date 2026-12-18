@@ -256,7 +256,7 @@ if (stage) {
   // Each car is simulated, not animated: a bicycle model (rear axle, wheelbase, steering angle) drives it, a pure-pursuit
   // steering law tries to follow the road, a speed controller brakes it for bends and a spring-and-damper body leans and dips
   // with the forces on it. Heading, speed and pose all come out of that, so they are smooth and obey the same limits.
-  const VMAX = 7.6, VMIN = 3.6, ACC = 3.2, BRAKE = 5.5, STEER_MAX = 0.5, STEER_RATE = 3;
+  const VMAX = 9.5, VMIN = 4.5, ACC = 4, BRAKE = 6.8, STEER_MAX = 0.5, STEER_RATE = 3;
   type Sim = {
     x: number; z: number; psi: number; v: number; delta: number; // rear axle, heading, speed, steering angle
     s: number; roll: number; rollV: number; dip: number; dipV: number; spin: number;
