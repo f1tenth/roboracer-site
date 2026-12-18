@@ -1,6 +1,31 @@
 {
-  "updated": "2026-11-17",
+  "updated": "2026-12-18",
   "items": [
+    {
+      "id": "post-ese-6150-fall-2026",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "date_precision": "day",
+      "title": "RoboRacer at Penn: 14 teams, from follow the gap to MPPI\u00a0and\u00a0RL",
+      "title_accent": "RoboRacer at Penn",
+      "excerpt": "Penn's 14 student teams started the fall with follow the gap and ended it racing MPPI and reinforcement learning on real cars. Their own posts, the final bracket, and the fastest MPC laps on Spielberg.",
+      "kind": "post",
+      "event": null,
+      "link": "/news/ese-6150-fall-2026",
+      "author": "Cedric Hollande",
+      "affiliation": "University of Pennsylvania",
+      "publisher": "RoboRacer blog",
+      "credit": "Photo from Team 14's post.",
+      "image": {
+        "src": "/media/news/news-ese-6150-fall-2026-cover-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Four RoboRacer cars on the starting grid of an indoor track lined with yellow ducting, with students standing along the wall"
+      },
+      "featured": true,
+      "status": "published",
+      "sources": "See the post's entry in posts.json. Featured (the /news lead) since 2026-12-18 on Cedric's call; the AuRoRus post moves into the 2026 list."
+    },
     {
       "id": "post-aurorus",
       "date": "2026-11-17",
