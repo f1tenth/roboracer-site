@@ -1,4 +1,4 @@
-For our final project, our team tried to answer one main question: can we build racing strategies into an MPPI controller? Standard MPPI only tries small random changes to its last plan and blends them together. We wanted to bias it toward specific moves, like passing left, right, or breaking, and have it commit to the best one.
+Hi, we are team 12 (Shafaa Munjal, Jacob Bauman, Simon Higgins, Kevin Huang)! For our final project, our team tried to answer one main question: can we build racing strategies into an MPPI controller? Standard MPPI only tries small random changes to its last plan and blends them together. We wanted to bias it toward specific moves, like passing left, right, or breaking, and have it commit to the best one.
 
 ### Problem:
 
