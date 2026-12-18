@@ -469,13 +469,13 @@ footer img { height: 20px; }
 <section class="band" id="edit">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">02 · Map editing</span><h2>Edit the world it drives in</h2></div>
+      <div><span class="eyebrow">02 · Map editing</span><h2>Edit the world you drive in</h2></div>
       <p class="sub">Open <b>Edit Map</b> in the viewer on localhost. Edits are saved per map and used everywhere: teleop, races and training.</p>
     </div>
     <div class="feat">
       <div>
         <span class="num">2.1</span><h3>Trajectory editor</h3>
-        <p>Double-click the reference line to edit its waypoints: drag points, choose how many, or draw a new line, then <b>Save path</b> as a raceline or centre line. Pure pursuit follows it by name.</p>
+        <p>Double-click the reference line to edit its waypoints: drag points, choose how many, or draw a new line, then <b>Save path</b> as a raceline or centre line.</p>
         <div class="cmd"><code>uv run python examples/run_pure_pursuit.py --track red_bull_ring --path my_line --live</code><button>copy</button></div>
         <ul class="more"><li>In races: <code>--agent pure_pursuit:path=my_line</code></li><li><b>Record waypoints</b> in a live session saves the line you drive, with speeds.</li></ul>
       </div>
@@ -591,7 +591,7 @@ footer img { height: 20px; }
     <div class="feat">
       <div>
         <span class="num">5.1</span><h3>2-D lidar</h3>
-        <p>The F1TENTH gym scan model: 1080 beams over 269°, 30 m range, 1 cm noise. Beams stop on the wall's face, and other cars and props are hit as their real 3-D shape.</p>
+        <p>1080 beams over 269°, 30 m range, 1 cm noise. Beams stop on the wall's face, and other cars and props are hit as their real 3-D shape.</p>
         <div class="cmd"><code>uv run roboracer-teleop --track hallwaytest --lidar</code><button>copy</button></div>
         <ul class="more"><li><code>--lidar-preset sick_tim5xx</code> · <code>--lidar-beams</code> · <code>--lidar-range</code> · <code>--lidar-noise</code></li><li>Python: <code>info.lidar_scan</code>, or <code>LidarConfig(in_observation=True)</code>.</li><li>Viewer: <b>Overlays → LiDAR scan</b> plus a top-down panel.</li></ul>
       </div>
@@ -681,7 +681,7 @@ obs, state, reward, done, info = env.step(jax.random.key(<span class="s">1</span
 <section class="band dark" id="training">
   <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow">08 · Training</span><h2>Train it, then race it</h2></div>
+      <div><span class="eyebrow">08 · Training</span><h2>Train and race with an RL policy</h2></div>
       <p class="sub">Train a driving policy with reinforcement learning on batched MJX worlds, or race the trained checkpoint that ships in <code>examples/pretrained/</code>. Evaluation runs are saved as replays.</p>
     </div>
     <div>
