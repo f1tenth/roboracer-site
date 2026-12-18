@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-17",
+  "updated": "2026-12-18",
   "posts": [
     {
       "slug": "aurorus",
@@ -112,6 +112,872 @@
         }
       },
       "sources": "Text and media: Enrico Mannocci's post repository, https://github.com/Noce99/AuRoRus_Roboracer_Post (README.md and assets/, commit 361f7ad, 2026-10-28), handed over on Slack and passed on by Cedric, 2026-11-17. The body file is the README as written, with its H1 dropped (this file carries the title) and the media paths pointing at our encodes. Cedric's rulings, 2026-11-17, after reviewing the preview: the title reads 'a RoboRacer stack' (the README says 'our'); the flagship picture, here and on the news card, is a landscape crop of the Atlanta team photo; the README's own cover photo (the car and the trophy) moves into the text, after the introduction. Added by us: the Atlanta final video (Enrico's own YouTube Short, https://youtube.com/shorts/cEtLJ8aXSXk, suggested on Slack) with its caption, the two cover captions (the plate in the car photo reads UBM-Atlas; the trophy reads 2nd place Master Cup, ICRA 2026; teams.json has UBM-Atlas second) and the byline role (from his own second paragraph). DATE: 2026-11-17, the day it went live."
+    },
+    {
+      "slug": "racing-with-mppi-autonomous-parallel-parking-with-a-trailer",
+      "label": "Guest post",
+      "title": "Racing with MPPI & Autonomous Parallel Parking with a Trailer",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Jiaming Chen, Kristian Prifti, Tabitha Juliana Sathish, Chi Zhang",
+        "role": "ESE 6150 FALL 26 Students",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-cover.webp",
+        "width": 601,
+        "height": 253,
+        "alt": "Car and Trailer Parked"
+      },
+      "body": "posts/racing-with-mppi-autonomous-parallel-parking-with-a-trailer.md",
+      "media": {
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-1.webp": {
+          "kind": "image",
+          "width": 1077,
+          "height": 371
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-2.webp": {
+          "kind": "image",
+          "width": 1477,
+          "height": 520
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-3.webp": {
+          "kind": "image",
+          "width": 717,
+          "height": 325,
+          "size": "narrow"
+        },
+        "youtube:Gpv1aAZYwas": {
+          "kind": "youtube",
+          "video_id": "Gpv1aAZYwas",
+          "url": "https://www.youtube.com/shorts/Gpv1aAZYwas",
+          "width": 1080,
+          "height": 1920,
+          "poster": "https://i.ytimg.com/vi/Gpv1aAZYwas/oardefault.jpg",
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-4.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 767,
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-5.webp": {
+          "kind": "image",
+          "width": 592,
+          "height": 338,
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-6.webp": {
+          "kind": "image",
+          "width": 733,
+          "height": 341,
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-7.webp": {
+          "kind": "image",
+          "width": 1200,
+          "height": 673,
+          "size": "narrow"
+        },
+        "youtube:ECJPguzYYjI": {
+          "kind": "youtube",
+          "video_id": "ECJPguzYYjI",
+          "url": "https://www.youtube.com/watch?v=ECJPguzYYjI",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/ECJPguzYYjI/maxresdefault.jpg"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-8.webp": {
+          "kind": "image",
+          "width": 1200,
+          "height": 900,
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-9.webp": {
+          "kind": "image",
+          "width": 655,
+          "height": 226,
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-10.webp": {
+          "kind": "image",
+          "width": 678,
+          "height": 493,
+          "size": "narrow"
+        },
+        "/media/news/news-racing-with-mppi-autonomous-parallel-parking-with-a-trailer-11.webp": {
+          "kind": "image",
+          "width": 1200,
+          "height": 675,
+          "size": "narrow"
+        },
+        "youtube:Mw8i5Sxb6hA": {
+          "kind": "youtube",
+          "video_id": "Mw8i5Sxb6hA",
+          "url": "https://www.youtube.com/watch?v=Mw8i5Sxb6hA",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/Mw8i5Sxb6hA/maxresdefault.jpg"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-17T01:17:40.920Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-17T01:17:40.920Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "controlled-drifting-on-f1tenth-with-mppi",
+      "label": "Guest post",
+      "title": "Controlled Drifting on F1TENTH with MPPI",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Zhihan Wang,Zhichao Di, Amy Pajak, Jason Luo",
+        "role": "Master's student",
+        "affiliation": "Team 2, ESE 6150, University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-cover.webp",
+        "width": 1600,
+        "height": 946,
+        "alt": "Drifting at Levine"
+      },
+      "body": "posts/controlled-drifting-on-f1tenth-with-mppi.md",
+      "media": {
+        "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-1.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 692,
+          "wrap": "right",
+          "span": 0.65
+        },
+        "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-2.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 900,
+          "wrap": "left",
+          "span": 0.65
+        },
+        "/media/news/news-controlled-drifting-on-f1tenth-with-mppi-3.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 933,
+          "wrap": "left",
+          "span": 0.65
+        },
+        "youtube:C73NPrqdCQ4": {
+          "kind": "youtube",
+          "video_id": "C73NPrqdCQ4",
+          "url": "https://www.youtube.com/watch?v=C73NPrqdCQ4",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/C73NPrqdCQ4/maxresdefault.jpg"
+        },
+        "youtube:Ne6g01Y9Dz0": {
+          "kind": "youtube",
+          "video_id": "Ne6g01Y9Dz0",
+          "url": "https://www.youtube.com/watch?v=Ne6g01Y9Dz0",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/Ne6g01Y9Dz0/maxresdefault.jpg"
+        },
+        "youtube:58CwWZllUXk": {
+          "kind": "youtube",
+          "video_id": "58CwWZllUXk",
+          "url": "https://www.youtube.com/shorts/58CwWZllUXk",
+          "width": 1080,
+          "height": 1920,
+          "poster": "https://i.ytimg.com/vi/58CwWZllUXk/oardefault.jpg",
+          "size": "narrow"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/66; package built 2026-12-15T00:02:07.498Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-15T00:02:07.498Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "autonomous-racing-using-roboracervla-obstacle-aware-pure-pur",
+      "label": "Guest post",
+      "title": "Autonomous Racing using RoboRacerVLA + Obstacle aware Pure Pursuit",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Samuel Chua",
+        "url": "https://samuelchua.github.io/",
+        "role": "MS Robotics Student",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-autonomous-racing-using-roboracervla-obstacle-aware-pure-pur-cover.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Team 3 - ESE6150 RoboRacer",
+        "caption": "Team 3 - ESE6150 RoboRacer"
+      },
+      "body": "posts/autonomous-racing-using-roboracervla-obstacle-aware-pure-pur.md",
+      "media": {
+        "/media/news/news-autonomous-racing-using-roboracervla-obstacle-aware-pure-pur-1.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 2133,
+          "wrap": "left",
+          "span": 0.36
+        },
+        "/media/news/news-autonomous-racing-using-roboracervla-obstacle-aware-pure-pur-2.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 2133,
+          "wrap": "right",
+          "span": 0.32
+        },
+        "youtube:1rBOxCpbVoo": {
+          "kind": "youtube",
+          "video_id": "1rBOxCpbVoo",
+          "url": "https://www.youtube.com/watch?v=1rBOxCpbVoo",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/1rBOxCpbVoo/maxresdefault.jpg"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-16T21:07:14.988Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T21:07:14.988Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "upenn-race-reflection",
+      "label": "Guest post",
+      "title": "UPenn Race Reflection",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Rick Wang, Rajdeep Singh, Sarah Jamal, Jonathan Hou",
+        "role": "Team 4",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-upenn-race-reflection-cover.webp",
+        "width": 1170,
+        "height": 606,
+        "alt": "Race Day Shot of Our Car (Green)"
+      },
+      "body": "posts/upenn-race-reflection.md",
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-16T02:49:22.966Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T02:49:22.966Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "ese6150-team-5-final-race",
+      "label": "Guest post",
+      "title": "ESE6150 Team 5 Final Race",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Sonam Okuda",
+        "role": "MEAM Master's Student",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-ese6150-team-5-final-race-cover.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Team 5's car barreling down the straight on race day",
+        "caption": "Team 5 car on race day"
+      },
+      "body": "posts/ese6150-team-5-final-race.md",
+      "media": {
+        "youtube:O2ny2P-1fSI": {
+          "kind": "youtube",
+          "video_id": "O2ny2P-1fSI",
+          "url": "https://www.youtube.com/watch?v=O2ny2P-1fSI",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/O2ny2P-1fSI/maxresdefault.jpg"
+        },
+        "youtube:t1j4dDO5QIw": {
+          "kind": "youtube",
+          "video_id": "t1j4dDO5QIw",
+          "url": "https://www.youtube.com/watch?v=t1j4dDO5QIw",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/t1j4dDO5QIw/maxresdefault.jpg"
+        },
+        "/media/news/news-ese6150-team-5-final-race-1.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 1437,
+          "size": "narrow"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-14T03:29:43.888Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-14T03:29:43.888Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "final-race-reflections-consistency-over-raw-speed",
+      "label": "Guest post",
+      "title": "Final Race Reflections: Consistency over Raw Speed",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Amna Hayat, Srujan Kulkarni, Yingqi Yuan, Gaoxiang Zhao",
+        "role": "Team members",
+        "affiliation": "Team 6"
+      },
+      "cover": {
+        "src": "/media/news/news-final-race-reflections-consistency-over-raw-speed-cover.webp",
+        "width": 793,
+        "height": 793,
+        "alt": "A group of race cars",
+        "caption": "The race"
+      },
+      "body": "posts/final-race-reflections-consistency-over-raw-speed.md",
+      "media": {
+        "/media/news/news-final-race-reflections-consistency-over-raw-speed-1.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 913,
+          "wrap": "right",
+          "span": 0.45
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/67; package built 2026-12-15T01:41:22.520Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-15T01:41:22.520Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o",
+      "label": "Guest post",
+      "title": "Beyond the Raceline: Autonomous Racing with MPC and Dynamic Obstacle Avoidance",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Nithya, Mann, Yunzhe, Jilu",
+        "role": "Team 8 ( Fall '26)",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-cover.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "The RoboRacer car."
+      },
+      "body": "posts/beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o.md",
+      "media": {
+        "/media/news/news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-1.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 803
+        },
+        "youtube:gXSzNHEXhfA": {
+          "kind": "youtube",
+          "video_id": "gXSzNHEXhfA",
+          "url": "https://www.youtube.com/watch?v=gXSzNHEXhfA",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/gXSzNHEXhfA/maxresdefault.jpg"
+        },
+        "/media/news/news-beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o-2.webp": {
+          "kind": "image",
+          "width": 1600,
+          "height": 1321,
+          "zoom": true
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/83; package built 2026-12-16T01:35:38.582Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T01:35:38.582Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "a-semester-of-robo-racing-drifting",
+      "label": "Guest post",
+      "title": "A semester of Robo-racing & Drifting",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Ruturaj Desai, Ziming Luo, Jingyi Li, Vatsal Singhal",
+        "url": "https://github.com/ruturaj961",
+        "role": "Master's at UPenn",
+        "affiliation": "Team 9 - University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-a-semester-of-robo-racing-drifting-cover.webp",
+        "width": 642,
+        "height": 754,
+        "alt": "After Final Race of the semester",
+        "caption": "Left to Right: Jingyi Li, Ruturaj Desai & Ziming Luo; MIA: Vatsal Singhal"
+      },
+      "body": "posts/a-semester-of-robo-racing-drifting.md",
+      "facts": [
+        { "label": "Final Race Code- Team 9", "value": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-9", "href": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-9" },
+        { "label": "Final Project- Team 9", "value": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-9", "href": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-9" }
+      ],
+      "media": {
+        "/media/news/news-a-semester-of-robo-racing-drifting-1.webp": {
+          "kind": "image",
+          "width": 759,
+          "height": 1174,
+          "wrap": "right",
+          "span": 0.42
+        },
+        "youtube:MfcTmxymdr0": {
+          "kind": "youtube",
+          "video_id": "MfcTmxymdr0",
+          "url": "https://www.youtube.com/watch?v=MfcTmxymdr0",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/MfcTmxymdr0/maxresdefault.jpg"
+        },
+        "/media/news/news-a-semester-of-robo-racing-drifting-2.webp": {
+          "kind": "image",
+          "width": 916,
+          "height": 226
+        },
+        "/media/news/news-a-semester-of-robo-racing-drifting-3.webp": {
+          "kind": "image",
+          "width": 460,
+          "height": 337,
+          "wrap": "right",
+          "span": 0.54
+        },
+        "/media/news/news-a-semester-of-robo-racing-drifting-4.webp": {
+          "kind": "image",
+          "width": 1014,
+          "height": 202
+        },
+        "youtube:5hjaDoyj2-U": {
+          "kind": "youtube",
+          "video_id": "5hjaDoyj2-U",
+          "url": "https://www.youtube.com/watch?v=5hjaDoyj2-U",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/5hjaDoyj2-U/maxresdefault.jpg"
+        },
+        "youtube:YpGtqPf0Sdw": {
+          "kind": "youtube",
+          "video_id": "YpGtqPf0Sdw",
+          "url": "https://www.youtube.com/watch?v=YpGtqPf0Sdw",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/YpGtqPf0Sdw/maxresdefault.jpg"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-16T19:05:58.843Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T19:05:58.843Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "team-11-blog-post",
+      "label": "Guest post",
+      "title": "Team 11 Blog Post",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Owen Shaffer, Debby Liu, Aviral Kedia, Yanqian Wang",
+        "role": "...the team?",
+        "affiliation": "Team 11"
+      },
+      "cover": {
+        "src": "/media/news/news-team-11-blog-post-cover.webp",
+        "width": 697,
+        "height": 384,
+        "alt": "(left to right) Aviral, Owen, Debby, Yanqian",
+        "caption": "Team Photo!"
+      },
+      "body": "posts/team-11-blog-post.md",
+      "facts": [
+        { "label": "GitHub Repo (Race)", "value": "Github", "href": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-11" },
+        { "label": "GitHub Repo (Project)", "value": "Github", "href": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-11" }
+      ],
+      "media": {
+        "/media/news/news-team-11-blog-post-1.webp": {
+          "kind": "image",
+          "width": 1501,
+          "height": 1054,
+          "wrap": "right",
+          "span": 0.42
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-17T05:00:54.060Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-17T05:00:54.060Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "strategy-aware-mppi-for-overtaking",
+      "label": "Guest post",
+      "title": "Strategy-Aware MPPI for Overtaking",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Shafaa Munjal",
+        "role": "Accelerated Master's Student, ESE 6150 RoboRacer",
+        "affiliation": "University of Pennsylvania, Team 12"
+      },
+      "cover": {
+        "src": "/media/news/news-strategy-aware-mppi-for-overtaking-cover.webp",
+        "width": 938,
+        "height": 1050,
+        "alt": "This is our roboracer car, configured with a LiDAR sensor and camera in the front. The green box is for other cars to detect us with their LiDAR sensors since we were racing on a multi-car obstacle track.",
+        "caption": "Team 12's Rockstar"
+      },
+      "body": "posts/strategy-aware-mppi-for-overtaking.md",
+      "facts": [
+        { "label": "Simulation Demo", "value": "https://youtu.be/TWVCEaz9lZs", "href": "https://youtu.be/TWVCEaz9lZs" },
+        { "label": "Real-Car Demo", "value": "https://youtu.be/QrD1mtz62c4", "href": "https://youtu.be/QrD1mtz62c4" }
+      ],
+      "media": {
+        "/media/news/news-strategy-aware-mppi-for-overtaking-1.webp": {
+          "kind": "image",
+          "width": 1394,
+          "height": 678
+        },
+        "/media/news/news-strategy-aware-mppi-for-overtaking-2.webp": {
+          "kind": "image",
+          "width": 1378,
+          "height": 772
+        },
+        "/media/news/news-strategy-aware-mppi-for-overtaking-3.webp": {
+          "kind": "image",
+          "width": 1390,
+          "height": 782
+        },
+        "/media/news/news-strategy-aware-mppi-for-overtaking-4.webp": {
+          "kind": "image",
+          "width": 1380,
+          "height": 774
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/96; package built 2026-12-16T00:33:43.106Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T00:33:43.106Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "ese-6150-race-3-learning-through-challenges",
+      "label": "Guest post",
+      "title": "ESE 6150 Race 3: Learning through challenges",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Andrea González Varela",
+        "role": "Undergraduate student",
+        "affiliation": "Team 13 (University of Pennsylvania)"
+      },
+      "cover": {
+        "src": "/media/news/news-ese-6150-race-3-learning-through-challenges-cover.webp",
+        "width": 987,
+        "height": 703,
+        "alt": "Final race start"
+      },
+      "body": "posts/ese-6150-race-3-learning-through-challenges.md",
+      "facts": [
+        { "label": "Code", "value": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-13", "href": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-13" }
+      ],
+      "media": {
+        "youtube:R610cojzNO8": {
+          "kind": "youtube",
+          "video_id": "R610cojzNO8",
+          "url": "https://www.youtube.com/watch?v=R610cojzNO8",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/R610cojzNO8/hqdefault.jpg"
+        },
+        "youtube:mse1wtaFfPk": {
+          "kind": "youtube",
+          "video_id": "mse1wtaFfPk",
+          "url": "https://www.youtube.com/shorts/mse1wtaFfPk",
+          "width": 1080,
+          "height": 1920,
+          "poster": "https://i.ytimg.com/vi/mse1wtaFfPk/oardefault.jpg",
+          "size": "narrow"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/84; package built 2026-12-16T19:02:13.515Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T19:02:13.515Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "ancara-messi-f1tenth-meets-rocket-league",
+      "label": "Guest post",
+      "title": "AnCARa Messi: F1Tenth Meets Rocket League",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Aniruddah Manikandan",
+        "url": "https://github.com/SLATG",
+        "role": "Team Lead",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-cover.jpg",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Our F1TENTH car modified with the RealSense camera placed on top of the LiDAR pitched down at 19 degrees to track the tennis ball that is guided by the passive V-shaped claw",
+        "caption": "Our F1TENTH car modified with its SOCCER1TENTH gear!"
+      },
+      "body": "posts/ancara-messi-f1tenth-meets-rocket-league.md",
+      "facts": [
+        { "label": "Project Repo", "value": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-7", "href": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-7" }
+      ],
+      "credit": "Aniruddah \"SLATG\" Manikandan",
+      "media": {
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-1-720.mp4": {
+          "kind": "clip",
+          "width": 720,
+          "height": 404,
+          "poster": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-1.jpg"
+        },
+        "youtube:7QcmhOvxNqg": {
+          "kind": "youtube",
+          "video_id": "7QcmhOvxNqg",
+          "url": "https://www.youtube.com/watch?v=7QcmhOvxNqg",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/7QcmhOvxNqg/maxresdefault.jpg"
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-2.jpg": {
+          "kind": "image",
+          "width": 1600,
+          "height": 552
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-3.jpg": {
+          "kind": "image",
+          "width": 1354,
+          "height": 526
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-4-720.mp4": {
+          "kind": "clip",
+          "width": 720,
+          "height": 404,
+          "poster": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-4.jpg"
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-5-720.mp4": {
+          "kind": "clip",
+          "width": 720,
+          "height": 404,
+          "poster": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-5.jpg"
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-6-448.mp4": {
+          "kind": "clip",
+          "width": 448,
+          "height": 448,
+          "poster": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-6.jpg"
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-7-448.mp4": {
+          "kind": "clip",
+          "width": 448,
+          "height": 448,
+          "poster": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-7.jpg"
+        },
+        "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-8-968.mp4": {
+          "kind": "clip",
+          "width": 968,
+          "height": 360,
+          "poster": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-8.jpg"
+        },
+        "youtube:BAKBhK9RCoQ": {
+          "kind": "youtube",
+          "video_id": "BAKBhK9RCoQ",
+          "url": "https://www.youtube.com/watch?v=BAKBhK9RCoQ",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/BAKBhK9RCoQ/maxresdefault.jpg"
+        },
+        "youtube:0XGzXq4k7kc": {
+          "kind": "youtube",
+          "video_id": "0XGzXq4k7kc",
+          "url": "https://www.youtube.com/watch?v=0XGzXq4k7kc",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/0XGzXq4k7kc/maxresdefault.jpg"
+        },
+        "youtube:K7ylwMki3mw": {
+          "kind": "youtube",
+          "video_id": "K7ylwMki3mw",
+          "url": "https://www.youtube.com/watch?v=K7ylwMki3mw",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/K7ylwMki3mw/maxresdefault.jpg"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write); package built 2026-12-16T20:55:13.338Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T20:55:13.338Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "hybrid-mppi-mpc-for-autonomous-racing",
+      "label": "Guest post",
+      "title": "Hybrid MPPI & MPC for Autonomous Racing",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Mira Sivaprasad",
+        "url": "https://github.com/shipp02/hybrid-mppi",
+        "role": "Student in ESE 6150 RoboRacer",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-cover.jpg",
+        "width": 1600,
+        "height": 1201,
+        "alt": "Mira Sivaprasad, Aashay Shah and Shuyu Zhang (left to right) at the RoboRacer Finals with their car. This picture was taken after team 10 won 3rd place in the Grand Finals!",
+        "caption": "Team 10 at RoboRacer Finals!"
+      },
+      "body": "posts/hybrid-mppi-mpc-for-autonomous-racing.md",
+      "facts": [
+        { "label": "Project Code", "value": "github.com/RoboRacer-Class/ese-6150-final-project-group-10/tree/main", "href": "https://github.com/RoboRacer-Class/ese-6150-final-project-group-10/tree/main" },
+        { "label": "Race Code", "value": "github.com/RoboRacer-Class/ese-6150-final-race-group-10", "href": "https://github.com/RoboRacer-Class/ese-6150-final-race-group-10" }
+      ],
+      "media": {
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-1.jpg": {
+          "kind": "image",
+          "width": 1024,
+          "height": 712,
+          "wrap": "right",
+          "span": 0.48
+        },
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-2.jpg": {
+          "kind": "image",
+          "width": 1280,
+          "height": 815,
+          "wrap": "right",
+          "span": 0.45
+        },
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-3.jpg": {
+          "kind": "image",
+          "width": 946,
+          "height": 1196
+        },
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-4.jpg": {
+          "kind": "image",
+          "width": 1170,
+          "height": 969,
+          "wrap": "left",
+          "span": 0.25
+        },
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-5.jpg": {
+          "kind": "image",
+          "width": 882,
+          "height": 970,
+          "wrap": "right",
+          "span": 0.25
+        },
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-6.jpg": {
+          "kind": "image",
+          "width": 556,
+          "height": 444,
+          "wrap": "right",
+          "span": 0.28
+        },
+        "/media/news/news-hybrid-mppi-mpc-for-autonomous-racing-7.jpg": {
+          "kind": "image",
+          "width": 1074,
+          "height": 1196,
+          "wrap": "left",
+          "span": 0.25
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/59; package built 2026-12-10T05:14:43.450Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-10T05:14:43.450Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "how-we-inadvertently-built-an-overtake-blocking-controller-f",
+      "label": "Guest post",
+      "title": "How we inadvertently built an overtake-blocking controller for the final race of ESE6510",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Team 14: Lukas Vacek, Xuan Luo, Isabella Huang, Louis Han",
+        "url": "https://github.com/RoboRacerTeam",
+        "role": "Masters' students",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-how-we-inadvertently-built-an-overtake-blocking-controller-f-cover.jpg",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Our car in the 4th starting position, ready to race"
+      },
+      "body": "posts/how-we-inadvertently-built-an-overtake-blocking-controller-f.md",
+      "facts": [
+        { "label": "Team GitHub", "value": "github.com/RoboRacerTeam", "href": "https://github.com/RoboRacerTeam" }
+      ],
+      "media": {
+        "/media/news/news-how-we-inadvertently-built-an-overtake-blocking-controller-f-1.jpg": {
+          "kind": "image",
+          "width": 918,
+          "height": 290
+        },
+        "youtube:pQDPI6AlFME": {
+          "kind": "youtube",
+          "video_id": "pQDPI6AlFME",
+          "url": "https://www.youtube.com/watch?v=pQDPI6AlFME",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/pQDPI6AlFME/maxresdefault.jpg"
+        },
+        "youtube:EzAnoEncuYI": {
+          "kind": "youtube",
+          "video_id": "EzAnoEncuYI",
+          "url": "https://www.youtube.com/watch?v=EzAnoEncuYI",
+          "width": 1280,
+          "height": 720,
+          "poster": "https://i.ytimg.com/vi/EzAnoEncuYI/maxresdefault.jpg"
+        }
+      },
+      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/87; package built 2026-12-16T20:22:50.952Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T20:22:50.952Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+    },
+    {
+      "slug": "ese-6150-fall-2026",
+      "label": "Class posts",
+      "title": "RoboRacer at Penn: 14 teams, from follow the gap to MPPI\u00a0and\u00a0RL",
+      "title_accent": "RoboRacer at Penn",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "author": {
+        "name": "Cedric Hollande",
+        "role": "Teaching assistant, ESE 6150",
+        "affiliation": "University of Pennsylvania"
+      },
+      "cover": {
+        "src": "/media/news/news-ese-6150-fall-2026-cover-1600.webp",
+        "width": 1600,
+        "height": 1200,
+        "alt": "Four RoboRacer cars on the starting grid of an indoor track lined with yellow ducting, with students standing along the wall",
+        "caption": "The starting grid at the final race. Photo from Team 14's post."
+      },
+      "body": "posts/ese-6150-fall-2026.md",
+      "facts": [
+        { "label": "Course", "value": "ESE 6150, University of Pennsylvania" },
+        { "label": "Term", "value": "Fall 2026" },
+        { "label": "Teams", "value": "14" },
+        { "label": "Final race", "value": "December 6, 2026" },
+        { "label": "Class leaderboard", "value": "roboracer-class.github.io/leaderboard", "href": "https://roboracer-class.github.io/leaderboard/" }
+      ],
+      "cta": { "label": "See the course", "href": "/learn/courses/penn" },
+      "collection": {
+        "name": "ESE 6150, Fall 2026",
+        "eyebrow": "ESE 6150, Fall 2026",
+        "heading": "Read the teams' posts",
+        "lead": "One post per team. Start anywhere.",
+        "posts": [
+          { "slug": "racing-with-mppi-autonomous-parallel-parking-with-a-trailer", "kicker": "Team 1", "blurb": "MPPI tuned for the real car in the race, then a harder trick: parallel parking with a trailer. Swapping a noisy hitch encoder for two IMUs cut the hitch angle noise from 4.9° to 0.2°." },
+          { "slug": "controlled-drifting-on-f1tenth-with-mppi", "kicker": "Team 2", "blurb": "Why a team that kept crashing at speed decided to drift on purpose: a new state estimator, a tire model with a learned correction, and MPPI that commands motor current." },
+          { "slug": "autonomous-racing-using-roboracervla-obstacle-aware-pure-pur", "kicker": "Team 3", "blurb": "A vision-language-action model that drives laps on the car's own computer, and a final race that turned on lap 8 when the particle filter stopped." },
+          { "slug": "upenn-race-reflection", "kicker": "Team 4", "blurb": "Three changes to a plain MPPI controller: an understeer term in the model, a fix for plans that average into an obstacle, and parameters tuned by reinforcement learning." },
+          { "slug": "ese6150-team-5-final-race", "kicker": "Team 5", "blurb": "A race tactician that follows the car ahead until it takes an early apex, then cuts inside. Last place in the first heat, fifth by the end of the day." },
+          { "slug": "final-race-reflections-consistency-over-raw-speed", "kicker": "Team 6", "blurb": "Not the fastest car on the track, and second place anyway. More than 80 test laps, clean tires, and a car that almost never touched a wall." },
+          { "slug": "ancara-messi-f1tenth-meets-rocket-league", "kicker": "Team 7", "blurb": "A car that dribbles a tennis ball around obstacles without losing it. The ball slows down at 0.19 m/s², and that one number sets the lap time." },
+          { "slug": "beyond-the-raceline-autonomous-racing-with-mpc-and-dynamic-o", "kicker": "Team 8", "blurb": "Sense, plan, act: a full race stack explained in plain words, and the two disconnects that ended their race day." },
+          { "slug": "a-semester-of-robo-racing-drifting", "kicker": "Team 9", "blurb": "A drifting policy trained on 512 simulated cars at once, and the work it took to make the simulator slide like the real car." },
+          { "slug": "hybrid-mppi-mpc-for-autonomous-racing", "kicker": "Team 10", "blurb": "MPPI plans the path and MPC smooths the commands. What the pairing fixed, what it broke, and the standalone MPPI the team raced to third place." },
+          { "slug": "team-11-blog-post", "kicker": "Team 11", "blurb": "A neural network that corrects the physics model inside MPPI, built with a Formula Student car in mind. Mostly a story about getting the training data right." },
+          { "slug": "strategy-aware-mppi-for-overtaking", "kicker": "Team 12", "blurb": "Plain MPPI can average a pass on the left and a pass on the right into the back of the other car. This version keeps the options apart and commits to one." },
+          { "slug": "ese-6150-race-3-learning-through-challenges", "kicker": "Team 13", "blurb": "Racing on UNICORN's open-source stack: what had to change to fit their car, and the hotspot trouble that cut their race short." },
+          { "slug": "how-we-inadvertently-built-an-overtake-blocking-controller-f", "kicker": "Team 14", "blurb": "Two controllers, one of them pure reinforcement learning. The other swerved so much on race day that faster cars could not get past." }
+        ]
+      },
+      "bracket": {
+        "eyebrow": "Final race, December 6",
+        "heading": "The final race, heat by heat",
+        "lead": "Fourteen teams, four cars a race, double elimination. Team 2 won, ahead of Team 6 and Team 10.",
+        "src": "https://roboracer-class.github.io/leaderboard/?lab=race-3&full",
+        "href": "https://roboracer-class.github.io/leaderboard/?lab=race-3",
+        "link_label": "Open the bracket on the class leaderboard",
+        "frame_title": "ESE 6150 Race 3: bracket, schedule and standings"
+      },
+      "leaderboard": {
+        "eyebrow": "Lab 7, in the simulator",
+        "heading": "The five fastest MPC laps on Spielberg",
+        "lead": "Model predictive control was lab 7. These are the class's five fastest clean laps on the Spielberg track, replayed against each other in the grading simulator.",
+        "board": "lab-7-model-predictive-control-spielberg",
+        "rows": 5,
+        "replay": {
+          "label": "Top 5, MPC",
+          "note": "The best clean laps in the grading simulator, replayed.",
+          "compare": "top5",
+          "posters": {
+            "wide": "media/race/race-leaderboard-replay-mpc-spielberg-wide.webp",
+            "narrow": "media/race/race-leaderboard-replay-mpc-spielberg-narrow.webp",
+            "narrow_height": 696
+          }
+        }
+      },
+      "sources": "Intro drafted by the roundup's builder; Cedric Hollande (TA, ESE 6150) reviewed the draft on localhost on 2026-12-18, set the title's framing ('14 teams start at FTG and end with RL and MPPI') and asked for the bracket and the MPC replay on Spielberg. Final race facts (December 6, four cars a race, double elimination, Team 2 first, Team 6 second, Team 10 third) are from the class leaderboard's Race 3 board (roboracer-class.github.io/leaderboard, data/race-3.json and the officials' results sheet it reads), read 2026-12-18. 'Three times' are the board's Race 1, Race 2 and Race 3. Follow the gap is the board's lab 4, the first team lab; MPPI is lab 8 and reinforcement learning lab 9. The cover is team 14's photo from its own post. The blurbs are the maintainers' summaries of each post, in team order. Teams 2 and 3 each sent two posts: this uses PR #66 and the team 3 zip; the alternates are PR #85 (closed by its author) and PR #65. bracket.src is the board's own full-screen bracket view (?lab=race-3&full); leaderboard.board, rows and replay have the shape of courses.json catalog.leaderboard_heading."
     }
   ]
 }
