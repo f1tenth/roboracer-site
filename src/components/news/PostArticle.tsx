@@ -5,8 +5,9 @@ import DocsToc from "../learn/docs/DocsToc";
 import AccentTitle from "./AccentTitle";
 import PostBody from "./PostBody";
 import PostCollectionSection, { SeriesNav } from "./PostCollection";
+import PostMarginMedia from "./PostMargin";
 import { PostBracketSection, PostLeaderboardSection } from "./PostBoards";
-import { readBracket, readPostLeaderboard, type CollectionMember, type ParsedPost, type Post, type PostSeries } from "./postData";
+import { readBracket, readMargin, readPostLeaderboard, type CollectionMember, type ParsedPost, type Post, type PostSeries } from "./postData";
 import { LINK, TAP, isExternal } from "../learn/learnStyles";
 
 /** "News / {label}", or "News / {parent} / {label}" for a post in a series. */
@@ -52,8 +53,9 @@ export function PostCrumbs({ label, parent }: { label: string; parent?: { label:
  * next strip after the text. Both come from posts.json as the page resolves
  * them; the writer's preview passes neither, so a draft never shows them.
  * A post may also carry a race `bracket` and a class `leaderboard` board,
- * shown in that order after the collection (maintainers' fields: the writer
- * never writes them).
+ * shown in that order after the collection, and a `margin` clip or video in
+ * the left margin of a text without headings (maintainers' fields: the
+ * writer never writes them).
  */
 export default function PostArticle({
   post,
@@ -78,6 +80,9 @@ export default function PostArticle({
   // Nothing renders for a missing or malformed block (postData's readers).
   const bracket = readBracket(post.bracket);
   const board = readPostLeaderboard(post.leaderboard);
+  // The left margin is "On this page" in a post with headings (DocsToc shows
+  // from two); a post without them can put a clip or a video there.
+  const margin = parsed.toc.length < 2 ? readMargin(post.margin) : null;
 
   return (
     <article className={className} aria-labelledby="post-title">
@@ -147,6 +152,8 @@ export default function PostArticle({
               </p>
             )}
           </div>
+          {/* After the text in reading order, beside it on the page. */}
+          {margin && <PostMarginMedia margin={margin} />}
           {post.facts && post.facts.length > 0 && (
             <aside
               aria-label="About this project"

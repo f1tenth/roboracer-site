@@ -206,6 +206,8 @@ type YouTubeLoopProps = {
   /** The video's page: the poster links there if the embed fails. */
   url: string;
   poster: { src: string; width: number; height: number };
+  /** CSS aspect ratio of the frame, when the video is not 16:9 (a Short). */
+  aspect?: string;
   /** Beside the controls, under the frame: what the reader is watching. */
   caption?: ReactNode;
   className?: string;
@@ -224,7 +226,7 @@ type YouTubeLoopProps = {
  * until a click (which plays with sound). If the player never answers or
  * reports an error, the poster comes back as a link to the video on YouTube.
  */
-export function YouTubeLoop({ videoId, title, url, poster, caption, className = "" }: YouTubeLoopProps) {
+export function YouTubeLoop({ videoId, title, url, poster, aspect, caption, className = "" }: YouTubeLoopProps) {
   const reduced = usePrefersReducedMotion();
   const frameId = useId();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -360,11 +362,17 @@ export function YouTubeLoop({ videoId, title, url, poster, caption, className = 
   const live = Boolean(playing) && ready && !failed;
   return (
     <div className={`flex flex-col ${className}`}>
-      <div ref={frameRef} id={frameId} className="relative aspect-video bg-ink-950">
+      <div
+        ref={frameRef}
+        id={frameId}
+        className={`relative bg-ink-950 ${aspect ? "" : "aspect-video"}`}
+        style={aspect ? { aspectRatio: aspect } : undefined}
+      >
         <YouTubePlayer
           videoId={videoId}
           title={title}
           poster={poster}
+          aspect={aspect}
           playing={failed ? false : playing}
           onPlay={() => {
             setMuted(false);
