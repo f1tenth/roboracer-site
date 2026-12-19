@@ -21,6 +21,11 @@ export type PostMedia = {
   /** youtube only. */
   video_id?: string;
   url?: string;
+  /** youtube only: the video starts by itself once it is on screen, muted
+   * and looped, with the page's Pause and Sound controls. A reader under
+   * reduced motion or Data Saver keeps the click-to-play poster.
+   * Maintainers' field: the post writer never writes it. */
+  autoplay?: boolean;
   /** Portrait or small media: capped narrow, and two in a row share a line. */
   size?: "narrow";
   /** false for a picture that carries its own ground (a diagram on white). */
@@ -81,6 +86,29 @@ export type PostLeaderboard = {
   replay: ReplayConfig;
 };
 
+/** A clip or a video in the left margin of the text, the column "On this
+ * page" takes in a post with headings. Wide screens only (from xl), and
+ * never beside a table of contents. Maintainers' field. */
+export type PostMargin = {
+  /** youtube: plays muted and looped while on screen. clip: a silent loop
+   * of ours, as in the text. */
+  kind: "clip" | "youtube";
+  /** clip: the .mp4, a site path. youtube: the video's page. */
+  src: string;
+  /** youtube only. */
+  video_id?: string;
+  width: number;
+  height: number;
+  poster: string;
+  /** What the video shows: its accessible name. */
+  title: string;
+  /** The small line over the caption. */
+  eyebrow: string | null;
+  caption: string | null;
+  /** The caption's link (a site path or an https address) and its words. */
+  link: { href: string; label: string } | null;
+};
+
 export type Post = {
   slug: string;
   /** "Guest post": the breadcrumb and the card's kind. */
@@ -111,6 +139,8 @@ export type Post = {
   bracket?: PostBracket | null;
   /** A board of the class leaderboard, after the bracket. Maintainers' field. */
   leaderboard?: PostLeaderboard | null;
+  /** A clip or a video beside the start of the text. Maintainers' field. */
+  margin?: unknown;
 };
 
 /** One member post as the roundup's cards and index and a member page's
@@ -218,6 +248,39 @@ export function readPostLeaderboard(v: Post["leaderboard"] | unknown): PostBoard
     lead: optText(l.lead),
     pin: { board: l.board, rows, replay: readReplay(l.replay) },
   };
+}
+
+const isSitePath = (v: unknown): v is string => isText(v) && v.startsWith("/") && !v.startsWith("//");
+const isSize = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v > 0;
+
+/** A post's `margin`, or null (nothing rendered) when it is not a clip of
+ * ours (an .mp4 site path) or a YouTube video (an 11-character id and https
+ * addresses), or lacks a size, a poster or a title. A link needs both its
+ * address and its words. */
+export function readMargin(v: unknown): PostMargin | null {
+  if (typeof v !== "object" || v === null) return null;
+  const m = v as Record<string, unknown>;
+  if (!isSize(m.width) || !isSize(m.height) || !isText(m.title)) return null;
+  const poster = isSitePath(m.poster) || isHttps(m.poster) ? m.poster : null;
+  if (!poster) return null;
+  const href = isSitePath(m.href) || isHttps(m.href) ? m.href : null;
+  const base = {
+    width: m.width,
+    height: m.height,
+    poster,
+    title: m.title,
+    eyebrow: optText(m.eyebrow),
+    caption: optText(m.caption),
+    link: href && isText(m.link_label) ? { href, label: m.link_label } : null,
+  };
+  if (m.kind === "clip") {
+    return isSitePath(m.src) && m.src.endsWith(".mp4") ? { kind: "clip", src: m.src, ...base } : null;
+  }
+  if (m.kind === "youtube") {
+    if (typeof m.video_id !== "string" || !/^[\w-]{11}$/.test(m.video_id) || !isHttps(m.src)) return null;
+    return { kind: "youtube", src: m.src, video_id: m.video_id, ...base };
+  }
+  return null;
 }
 
 type PostsFile = { updated?: string; posts: Post[] };

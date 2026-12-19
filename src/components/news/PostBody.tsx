@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode 
 import { Link } from "react-router-dom";
 import type { Token, Tokens } from "marked";
 import PauseToggle from "../ui/PauseToggle";
-import { YouTubePlayer } from "../ui/YouTubeFacade";
+import { YouTubeLoop, YouTubePlayer } from "../ui/YouTubeFacade";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { LINK, UNDER_NAV } from "../learn/learnStyles";
 import { WRAP_SPAN, type PostBlock, type PostFigure, type PostMedia } from "./postData";
@@ -145,9 +145,9 @@ function CodeBlock({ text, lang }: { text: string; lang?: string }) {
  * it is in view and holds still off screen. Under reduced motion it stays on
  * its poster until the reader presses Play. The control sits beside the
  * caption, at every pointer: a clip longer than five seconds must be
- * pausable (WCAG 2.2.2).
+ * pausable (WCAG 2.2.2). Shared with the margin clip (PostMargin).
  */
-function Clip({ figure, media, caption }: { figure: PostFigure; media: PostMedia; caption: ReactNode }) {
+export function Clip({ figure, media, caption }: { figure: PostFigure; media: PostMedia; caption: ReactNode }) {
   const reduced = usePrefersReducedMotion();
   const ref = useRef<HTMLVideoElement>(null);
   const id = useId();
@@ -220,6 +220,25 @@ function Video({ figure, media }: { figure: PostFigure; media: PostMedia }) {
   );
 }
 
+/** A YouTube video the index marks `autoplay`: like the clips, it starts by
+ * itself once it is on screen, muted and looped, and holds still off screen;
+ * Pause and Sound sit beside the caption (YouTubeLoop). Under reduced motion
+ * or Data Saver it is the click-to-play poster. */
+function LoopVideo({ figure, media, caption }: { figure: PostFigure; media: PostMedia; caption: ReactNode }) {
+  if (!media.video_id) return null;
+  return (
+    <YouTubeLoop
+      className={FRAME}
+      videoId={media.video_id}
+      title={figure.alt}
+      url={media.url ?? `https://www.youtube.com/watch?v=${media.video_id}`}
+      poster={{ src: media.poster ?? "", width: media.width, height: media.height }}
+      aspect={`${media.width} / ${media.height}`}
+      caption={caption ? <p className="font-mono text-small text-text-muted">{caption}</p> : undefined}
+    />
+  );
+}
+
 function Still({ figure, media }: { figure: PostFigure; media: PostMedia }) {
   return (
     <img
@@ -269,6 +288,8 @@ function Figure({ figure, paired }: { figure: PostFigure; paired: boolean }) {
     <figure className={place} style={wrap ? ({ ...style, "--wrap-span": `${(share * 100).toFixed(2)}%` } as CSSProperties) : style}>
       {media.kind === "clip" ? (
         <Clip figure={figure} media={media} caption={caption} />
+      ) : media.kind === "youtube" && media.autoplay ? (
+        <LoopVideo figure={figure} media={media} caption={caption} />
       ) : (
         <>
           {media.kind === "youtube" ? (
