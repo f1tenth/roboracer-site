@@ -83,3 +83,36 @@ Branch `revamp/class-posts`, 2026-12-18. Scripts and screenshots: `docs/qa/class
 ### Not run
 
 - Safari, a real touch device.
+
+## Follow-up 3, 2026-12-19: YouTube's overlay on the self-started video
+
+### The report
+
+Cedric, in Firefox: "every time i load the soccer video the youtube play signs comes in front and blocks a good chunk of the video (even if my cursor is not on it)".
+
+### What was measured
+
+- Whenever playback starts (first start, a resume, a seek, each loop restart), YouTube draws its own overlay over the picture: title and channel, previous / pause / next, a link button, its logo. It is gone 4.00 to 4.08 s after the player reports state 1, in Firefox and in Chromium. On the margin's 345 px frame it covers most of the picture. A pause draws nothing.
+- A Firefox set to block every autoplay (`media.autoplay.default: 5`) never starts the video: YouTube's red play button stayed over the frame for good, while the page's controls read Pause.
+
+### What changed (`YouTubeLoop`)
+
+- A self-started loop keeps its poster drawn over the frame until the player has played for 5 s without a break, brings it back 0.8 s before the video ends and before each resume, and fades it out (300 ms) once the overlay is gone.
+- The loop's frame takes no pointer events and no focus: a hover no longer calls the overlay back, and Pause and Sound under the frame are its controls.
+- A self-started player that has answered but is not playing after 4 s on screen is taken down for the poster and its play disc, what reduced-motion readers get. A click starts it with sound. Pause and Sound show only once the player has played.
+
+### Checks and results
+
+- The helper's runs (dev server; roundup and team 7's post, Firefox and Chromium at 1440, Chromium at 390 touch): 243 to 261 samples per run with the overlay up, every one with the poster at full opacity; hover, Pause then Play, scrolling 3,000 px away and back, and the loop restart at 37 s all clean. `/about`'s loop still mounts and plays. Reduced motion: poster and play disc, no frame until a click. 45 Tabs: the frame never takes focus. axe on the block with the poster up and down: zero violations.
+- A second pass on the built site, by hand: Firefox and Chromium at 1440, sampled every 0.25 s for 11 s after load and for 2.5 s with the mouse moving over the frame: 0 samples with YouTube's overlay showing through; the poster was fully off 7.4 s (Firefox) and 6.8 s (Chromium) after load, with the video running. Firefox with every autoplay blocked: after 9 s the poster with its play button and no frame; after a click the video plays with sound.
+- `npm run lint` and `npm run build`: pass.
+
+### Known
+
+- The loop shows its still poster for about 5 s after it starts and for about 6 s around each restart (of 37 s). The alternative measured was YouTube's overlay itself. A video file of ours (a clip) has no overlay at all.
+- A click-started player (reduced motion, blocked autoplay) shows YouTube's overlay for its 4 s: the reader asked for the video and hears it.
+- Firefox refuses port 4190 (a restricted port): preview on another one.
+
+### Not run
+
+- Safari, a real touch device, Cedric's own Firefox profile.
