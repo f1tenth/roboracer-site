@@ -18,6 +18,8 @@ const SECONDS_PER_CARD = 70 / 12;
 const SECONDS_PER_CARD_MD = 110 / 12;
 /** Fewer cards than this do not fill a wide screen twice: the row holds still. */
 const MIN_LOOP = 6;
+/** Space between two rows: the cards' own gap. */
+const ROW_GAP = "gap-5 md:gap-6";
 
 /** The community strip's full-bleed band, out to the screen's edges. */
 const BLEED = "relative left-1/2 w-screen -translate-x-1/2";
@@ -105,13 +107,15 @@ function CollectionCard({
 
 /**
  * Keyboard focus on a card the loop has carried out of the window: the
- * strip already holds still (index.css), and this seeks both tracks alike so
- * the focused card sits in view. Focus scrolling cannot do it: the strip
- * only clips, and a card moved off to its left is not scrollable to.
+ * strip already holds still (index.css), and this seeks both tracks of the
+ * focused card's row alike so the card sits in view. A reversed row plays
+ * the keyframe backwards, so its time is mirrored. Focus scrolling cannot do
+ * it: the strip only clips, and a card moved off to its side is not
+ * scrollable to.
  */
 function revealFocused(e: FocusEvent<HTMLDivElement>) {
   const target = e.target as HTMLElement;
-  const strip = e.currentTarget.querySelector<HTMLElement>(".rr-marquee");
+  const strip = target.closest<HTMLElement>(".rr-marquee");
   if (!strip || !target.matches(":focus-visible")) return;
   requestAnimationFrame(() => {
     const card = target.closest("article");
@@ -129,8 +133,13 @@ function revealFocused(e: FocusEvent<HTMLDivElement>) {
     const at = Math.min(Math.max(share, 0), 0.999);
     for (const t of strip.querySelectorAll<HTMLElement>(".rr-marquee-track")) {
       for (const anim of t.getAnimations()) {
-        const duration = Number(anim.effect?.getComputedTiming().duration) || 0;
-        anim.currentTime = at * duration;
+        const timing = anim.effect?.getComputedTiming();
+        const duration = Number(timing?.duration) || 0;
+        // Reverse: translateX = -50% x (1 - progress). The full duration
+        // would land on the next loop's start, the clones' place, so stop a
+        // millisecond short.
+        anim.currentTime =
+          timing?.direction === "reverse" ? Math.min((1 - at) * duration, duration - 1) : at * duration;
       }
     }
   });
@@ -138,14 +147,27 @@ function revealFocused(e: FocusEvent<HTMLDivElement>) {
 
 type CollectionProps = { collection: PostCollection; members: CollectionMember[] };
 
+/** The strip's rows in collection order: the first half, then the rest,
+ * once each half fills a loop on its own; else one row. */
+function stripRows(members: CollectionMember[]) {
+  const half = Math.ceil(members.length / 2);
+  if (members.length - half < MIN_LOOP) return [{ start: 0, items: members }];
+  return [
+    { start: 0, items: members.slice(0, half) },
+    { start: half, items: members.slice(half) },
+  ];
+}
+
 /**
  * A roundup's posts, between its text and "Written by": the header, then the
  * members as the landing's community strip runs them (a full-bleed loop at
- * that strip's speed, held by hover, keyboard focus and, on touch screens,
- * a Pause control; the same cards as a row the reader swipes under reduced
- * motion or when there are too few to loop), then the complete index in
- * order, which never moves: the one list a keyboard or screen-reader user,
- * or anyone who will not wait for the strip, reads every post from.
+ * that strip's speed; from 12 members two rows, the first half traveling
+ * left and the rest right, as the landing's highlight reel; hover, keyboard
+ * focus and, on touch screens, a Pause control hold every row; the same rows
+ * as rows the reader swipes under reduced motion, or one still row when
+ * there are too few to loop), then the complete index in order, which never
+ * moves: the one list a keyboard or screen-reader user, or anyone who will
+ * not wait for the strip, reads every post from.
  */
 export default function PostCollectionSection({ collection, members }: CollectionProps) {
   const reduced = usePrefersReducedMotion();
@@ -153,6 +175,10 @@ export default function PostCollectionSection({ collection, members }: Collectio
   const n = members.length;
   if (n === 0) return null;
   const moving = !reduced && n >= MIN_LOOP;
+  const strip = stripRows(members);
+  const two = strip.length > 1;
+  const rowLabel = (start: number, count: number) =>
+    two ? `${collection.heading}: posts ${start + 1} to ${start + count}` : collection.heading;
   // The index fills its first column, then the second (from lg).
   const rows = Math.ceil(n / 2);
 
@@ -174,18 +200,38 @@ export default function PostCollectionSection({ collection, members }: Collectio
           id="posts-strip"
           data-marquee-paused={paused || undefined}
           onFocus={revealFocused}
-          className={BLEED}
+          className={two ? `${BLEED} rr-marquee-group flex flex-col ${ROW_GAP}` : BLEED}
         >
-          <Marquee
-            label={collection.heading}
-            duration={n * SECONDS_PER_CARD}
-            durationMd={n * SECONDS_PER_CARD_MD}
-            gap="gap-5 pr-5 md:gap-6 md:pr-6"
-          >
-            {({ clone }) =>
-              members.map((m) => <CollectionCard key={m.slug} member={m} clone={clone} moving />)
-            }
-          </Marquee>
+          {/* The second row travels the other way; its cards still read
+              left to right. */}
+          {strip.map(({ start, items }, r) => (
+            <Marquee
+              key={start}
+              label={rowLabel(start, items.length)}
+              duration={items.length * SECONDS_PER_CARD}
+              durationMd={items.length * SECONDS_PER_CARD_MD}
+              direction={r === 1 ? "reverse" : "normal"}
+              gap="gap-5 pr-5 md:gap-6 md:pr-6"
+            >
+              {({ clone }) =>
+                items.map((m) => <CollectionCard key={m.slug} member={m} clone={clone} moving />)
+              }
+            </Marquee>
+          ))}
+        </div>
+      ) : two ? (
+        // pb-4 under each row (its scrollbar's room) plus this gap makes the
+        // cards' own gap between the rows.
+        <div className={`${BLEED} flex flex-col gap-1 md:gap-2`}>
+          {strip.map(({ start, items }) => (
+            <ul key={start} aria-label={rowLabel(start, items.length)} className={ROW}>
+              {items.map((m) => (
+                <li key={m.slug} className="flex shrink-0 snap-start">
+                  <CollectionCard member={m} />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       ) : (
         <ul
