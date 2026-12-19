@@ -30,3 +30,31 @@ Branch `revamp/class-posts`, 2026-12-18. Scripts and screenshots: `docs/qa/class
 - axe on the bracket and board sections; their 1280, 1024 and 768 captures; a click on Standings inside the frame.
 - `/learn/courses` after the change to `LeaderboardFeature.more` (now optional; the page still passes its own).
 - Safari, Firefox, a real touch device.
+
+## Follow-up, 2026-12-19
+
+### What changed
+
+- The strip runs as two rows from 12 members: posts 1 to 7 travel left, posts 8 to 14 (still laid out left to right) travel right, at the same speed. Hover, keyboard focus and the Pause control hold both rows. Under reduced motion: two rows the reader swipes.
+- A YouTube video marked `autoplay` in a post's `media` starts by itself once it is on screen, muted and looped, with Pause and Sound (`YouTubeLoop`). Set on the first video of team 7's post.
+- `margin`: a clip or a video in the left margin of a text without headings, from 1280 px wide. The roundup shows team 7's video there, with a link to their post.
+- The byline names the course's four teaching assistants (2026-12-18).
+
+### Checks and results
+
+- `npm run lint`, `npm run build`, `node scripts/check-post-writer.mjs`: pass.
+- The strip (`collection_fixture.py`, 155 of 156 on the fixture and the real roundup; the one failure is the console check, on messages from the leaderboard frame and the YouTube player, none from the strip): Team 1 to 7 above Team 8 to 14; over 2 s the rows move -63.9 and +63.9 px at 1440, -117.5 and +117.5 px at 390; hovering either row holds both; the Pause control holds and releases both (touch, 390); 14 tab stops in order with each focused card inside the window, at 1440 and 390; no horizontal overflow; under reduced motion two still rows that scroll sideways; axe on the section with zero violations.
+- A second pass by hand at 1440: the same order, -62.9 and +62.9 px in 2 s, 0 and 0 while hovering row 2, 14 of 14 focused cards inside the window.
+- Team 7's video at 1440 and 390: the poster until it is scrolled into view, then the muted looping player with Pause and Sound; under reduced motion the poster and its play button only; axe on the figure with zero violations; no console error.
+- The margin video on the roundup: mounted at 1280, 1440 and 1920 (310, 345 and 460 px wide), level with the first paragraph; not mounted at 1024 or 390; its control reads Play 2.5 s after scrolling 3,200 px away and Pause again once back; under reduced motion the poster only; axe with zero violations; no horizontal overflow.
+- The AuRoRus post keeps its table of contents and shows no margin media.
+
+### Known
+
+- A wrapper-level Tailwind variant cannot pause the marquee (the unlayered `animation` shorthand wins, measured), so the two-row hold is an unlayered rule in `index.css`. The landing reel's `focus-within` variant is the same kind of utility and was not touched.
+- Each row takes its own tallest card's height (424 and 433 px at 1440).
+- The margin video and team 7's video load YouTube's player without a click, except under reduced motion or Data Saver.
+
+### Not run
+
+- Safari, a real touch device, the two videos in Firefox.
