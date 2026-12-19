@@ -20,9 +20,9 @@ The team started strong with the first race in the first place, although left wa
 
 ## Final Project Overview: Controlled Drifting with RL
 
-Most autonomous racing algorithms try to keep the tires gripping. For our ESE 6150 final project, we did the opposite. We trained a reinforcement-learning policy to make an F1TENTH car follow a path while sliding sideways at a chosen drift angle, about 30° in the corners and straight on the straights.
+Most autonomous racing algorithms try to keep the tires gripping. For our ESE 6150 final project, we did the opposite. We trained a reinforcement-learning policy to make a RoboRacer car follow a path while sliding sideways at a chosen drift angle, about 30° in the corners and straight on the straights.
 
-The hard part isn't the learning. A policy trained in simulation only works on the real car if the simulator slides the way the car does. In the stock F1Tenth simulator, the tires keep gaining grip until about 30° of slip, so the car basically never breaks loose.
+The hard part isn't the learning. A policy trained in simulation only works on the real car if the simulator slides the way the car does. In the stock RoboRacer simulator, the tires keep gaining grip until about 30° of slip, so the car basically never breaks loose.
 
 ![This image provides an over-arching view of the project pipeline we followed to implement RL Drifting](/media/news/news-a-semester-of-robo-racing-drifting-2.webp)
 

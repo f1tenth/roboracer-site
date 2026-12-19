@@ -1,4 +1,4 @@
-F1TENTH controllers only care about one thing - go around a track really, really fast. We thought that sounded too easy. So, we gave it a ball.
+RoboRacer controllers only care about one thing - go around a track really, really fast. We thought that sounded too easy. So, we gave it a ball.
 
 For the past few weeks, my team and I have been working on getting our car to dribble the ball past obstacles and complete the fastest possible lap while staying in complete control of the ball. The rules were simple:
 
@@ -18,7 +18,7 @@ For the past few weeks, my team and I have been working on getting our car to dr
 
 ### What You'll Need:
 
-1. An F1TENTH car with a 2D LiDAR for localization and obstacle detection.
+1. A RoboRacer car with a 2D LiDAR for localization and obstacle detection.
 2. A RealSense RGB-D camera on a pitched-down 3D printed mount.
 3. A passive V-shaped pusher that "holds" the ball in its notch.
 
@@ -90,7 +90,7 @@ While we were able to prove that kicking is *faster* than dribbling around corne
 
 ### Everything That Went Wrong
 
-Of course, it's not an F1TENTH project if nothing ever went wrong. Over here, we highlight a handful of issues we ran into and how we solved them:
+Of course, it's not a RoboRacer project if nothing ever went wrong. Over here, we highlight a handful of issues we ran into and how we solved them:
 
 1. **The ball's deceleration rate changed daily:** Any changes to the floor surface - such as it being cleaned or polished - would lead to a pretty dramatic change in the ball's deceleration rate which would then heavily impact the controller's decisions. Our fix for this wasn't very glamorous but it was practical given the timeline: we averaged the rate from various days and took 70% of that to ensure that the ball never leaves the scoop while trading it off for the best possible time we could achieve.
 2. **Our detector saw balls everywhere:** It would "see" the ball on doors, walls, and the speckle on the floor - if it was even vaguely yellow, it would categorize it as a ball. So, we decided to move away from an HSV-based ball detector to a LAB-based detector which also took into account the depth and dimension of the ball to verify if it was above the ground. This dropped our FPR to 0 while pushing the TPR to almost 100%.
