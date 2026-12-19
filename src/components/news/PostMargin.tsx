@@ -11,8 +11,9 @@ const FRAME = "overflow-hidden rounded-media border border-ink-950/10";
 
 /**
  * A post's `margin`: one clip or video in the left margin, level with the
- * first line of the text. It mounts on a wide screen only, so a phone never
- * fetches the poster or the player. Both kinds start by themselves while on
+ * first line of the text, and under it, when the post names one, a picture
+ * whose caption links to its full-size file. It mounts on a wide screen
+ * only, so a phone never fetches the poster, the player or the picture. Both kinds start by themselves while on
  * screen, muted, hold still off screen and under reduced motion wait for the
  * reader (Clip, YouTubeLoop). The caption says where it comes from and links
  * there.
@@ -56,6 +57,30 @@ export default function PostMarginMedia({ margin }: { margin: PostMargin }) {
       ) : (
         <figure>
           <Clip figure={{ src: margin.src, alt: margin.title, caption: null, media }} media={media} caption={caption} />
+        </figure>
+      )}
+      {margin.photo && (
+        <figure className="mt-6">
+          <img
+            src={margin.photo.src}
+            alt={margin.photo.alt}
+            width={margin.photo.width}
+            height={margin.photo.height}
+            loading="lazy"
+            decoding="async"
+            className={`${FRAME} block h-auto w-full bg-paper-100`}
+          />
+          {(margin.photo.caption || margin.photo.full) && (
+            <figcaption className="mt-3 font-mono text-small text-text-muted">
+              {margin.photo.caption}
+              {margin.photo.caption && margin.photo.full && " "}
+              {margin.photo.full && (
+                <a href={margin.photo.full} target="_blank" rel="noopener noreferrer" className={`${LINK} whitespace-nowrap`}>
+                  Open full size
+                </a>
+              )}
+            </figcaption>
+          )}
         </figure>
       )}
     </aside>

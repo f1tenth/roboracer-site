@@ -107,6 +107,19 @@ export type PostMargin = {
   caption: string | null;
   /** The caption's link (a site path or an https address) and its words. */
   link: { href: string; label: string } | null;
+  /** One picture under the video. */
+  photo: PostMarginPhoto | null;
+};
+
+/** A picture in the margin, under its video: the file shown (a site path,
+ * sized for the margin), its words, and a larger file the caption links to. */
+export type PostMarginPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string | null;
+  full: string | null;
 };
 
 export type Post = {
@@ -253,6 +266,22 @@ export function readPostLeaderboard(v: Post["leaderboard"] | unknown): PostBoard
 const isSitePath = (v: unknown): v is string => isText(v) && v.startsWith("/") && !v.startsWith("//");
 const isSize = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v) && v > 0;
 
+/** The margin's `photo`, or null when it lacks a file of ours, a size or
+ * its alt text. */
+function readMarginPhoto(v: unknown): PostMarginPhoto | null {
+  if (typeof v !== "object" || v === null) return null;
+  const p = v as Record<string, unknown>;
+  if (!isSitePath(p.src) || !isSize(p.width) || !isSize(p.height) || !isText(p.alt)) return null;
+  return {
+    src: p.src,
+    width: p.width,
+    height: p.height,
+    alt: p.alt,
+    caption: optText(p.caption),
+    full: isSitePath(p.full) ? p.full : null,
+  };
+}
+
 /** A post's `margin`, or null (nothing rendered) when it is not a clip of
  * ours (an .mp4 site path) or a YouTube video (an 11-character id and https
  * addresses), or lacks a size, a poster or a title. A link needs both its
@@ -272,6 +301,7 @@ export function readMargin(v: unknown): PostMargin | null {
     eyebrow: optText(m.eyebrow),
     caption: optText(m.caption),
     link: href && isText(m.link_label) ? { href, label: m.link_label } : null,
+    photo: readMarginPhoto(m.photo),
   };
   if (m.kind === "clip") {
     return isSitePath(m.src) && m.src.endsWith(".mp4") ? { kind: "clip", src: m.src, ...base } : null;
