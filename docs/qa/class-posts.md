@@ -58,3 +58,28 @@ Branch `revamp/class-posts`, 2026-12-18. Scripts and screenshots: `docs/qa/class
 ### Not run
 
 - Safari, a real touch device, the two videos in Firefox.
+
+## Follow-up 2, 2026-12-19
+
+### What changed
+
+- Title: "RoboRacer at Penn: 14 teams, from Model Predictive Control to MPPI and RL" on the post and the news lead.
+- Two class pictures Cedric supplied. The staircase picture sits under the margin's video (`margin.photo`, wide screens only, 960 px file, caption links to the 2400 px file). The track picture sits in the text after the second paragraph, on every screen (`zoom`).
+- In the three class posts that used it (teams 2, 7 and 9), F1TENTH reads RoboRacer: two titles, team 7's cover alt and caption, five sentences. Slugs, media file names and links keep the old word. Team 7's "SOCCER1TENTH" is their gear's name and stays.
+
+### Checks and results
+
+- `npm run lint`, `npm run build`, `node scripts/check-post-writer.mjs`: pass.
+- Title at 1440, 1920 and 390: four lines on the post (six at 390), three on the news lead (four at 390), no horizontal overflow.
+- Pictures at 1280, 1440 and 1920: both loaded; the staircase picture is the margin's width (310, 345, 460 px) under the video; the track picture is the text's width (552, 552, 736 px). At 390 the track picture shows (342 px wide) and the margin is not mounted. No horizontal overflow, no console error beyond the two known 404s.
+- Source files were Display P3; the three published files are sRGB with no EXIF, ICC or comment (165, 768 and 436 KB).
+- Visible text and image alt text of the roundup and of the posts of teams 2, 7 and 9, read in the browser at 1440: zero matches for F1TENTH in any spelling. The strip shows the two new titles.
+
+### Known
+
+- The news page keeps F1TENTH in older items where it is the name of the time (the rename announcement, team names, links).
+- The staircase picture is not shown below 1280 px, like the margin's video.
+
+### Not run
+
+- Safari, a real touch device.

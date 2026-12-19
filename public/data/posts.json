@@ -227,7 +227,7 @@
     {
       "slug": "controlled-drifting-on-f1tenth-with-mppi",
       "label": "Guest post",
-      "title": "Controlled Drifting on F1TENTH with MPPI",
+      "title": "Controlled Drifting on RoboRacer with MPPI",
       "date": "2026-12-18",
       "date_display": "Dec 18, 2026",
       "author": {
@@ -290,7 +290,7 @@
           "size": "narrow"
         }
       },
-      "sources": "Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/66; package built 2026-12-15T00:02:07.498Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-15T00:02:07.498Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+      "sources": "F1TENTH reads RoboRacer in the title and text (addresses and file names keep the old word), on Cedric Hollande's call (2026-12-19). Submitted through the post writer (/news/write) in pull request https://github.com/f1tenth/roboracer-site/pull/66; package built 2026-12-15T00:02:07.498Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-15T00:02:07.498Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
     },
     {
       "slug": "autonomous-racing-using-roboracervla-obstacle-aware-pure-pur",
@@ -548,7 +548,7 @@
           "poster": "https://i.ytimg.com/vi/YpGtqPf0Sdw/maxresdefault.jpg"
         }
       },
-      "sources": "Submitted through the post writer (/news/write); package built 2026-12-16T19:05:58.843Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T19:05:58.843Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+      "sources": "F1TENTH reads RoboRacer in the title and text (addresses and file names keep the old word), on Cedric Hollande's call (2026-12-19). Submitted through the post writer (/news/write); package built 2026-12-16T19:05:58.843Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T19:05:58.843Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
     },
     {
       "slug": "team-11-blog-post",
@@ -676,7 +676,7 @@
     {
       "slug": "ancara-messi-f1tenth-meets-rocket-league",
       "label": "Guest post",
-      "title": "AnCARa Messi: F1Tenth Meets Rocket League",
+      "title": "AnCARa Messi: RoboRacer Meets Rocket League",
       "date": "2026-12-18",
       "date_display": "Dec 18, 2026",
       "author": {
@@ -689,8 +689,8 @@
         "src": "/media/news/news-ancara-messi-f1tenth-meets-rocket-league-cover.jpg",
         "width": 1600,
         "height": 1200,
-        "alt": "Our F1TENTH car modified with the RealSense camera placed on top of the LiDAR pitched down at 19 degrees to track the tennis ball that is guided by the passive V-shaped claw",
-        "caption": "Our F1TENTH car modified with its SOCCER1TENTH gear!"
+        "alt": "Our RoboRacer car modified with the RealSense camera placed on top of the LiDAR pitched down at 19 degrees to track the tennis ball that is guided by the passive V-shaped claw",
+        "caption": "Our RoboRacer car modified with its SOCCER1TENTH gear!"
       },
       "body": "posts/ancara-messi-f1tenth-meets-rocket-league.md",
       "facts": [
@@ -778,7 +778,7 @@
           "poster": "https://i.ytimg.com/vi/K7ylwMki3mw/maxresdefault.jpg"
         }
       },
-      "sources": "Submitted through the post writer (/news/write); package built 2026-12-16T20:55:13.338Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T20:55:13.338Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
+      "sources": "F1TENTH reads RoboRacer in the title and text (addresses and file names keep the old word), on Cedric Hollande's call (2026-12-19). Submitted through the post writer (/news/write); package built 2026-12-16T20:55:13.338Z. The writer confirmed the right to publish the text and the pictures (the post writer's consent box, ticked 2026-12-16T20:55:13.338Z); nothing else about the rights is verified. Checked and moved into the site by scripts/publish-post.mjs on 2026-12-18. For a maintainer to confirm: the facts in the text and the margin card, the byline, and the date (set it to the day the post goes live)."
     },
     {
       "slug": "hybrid-mppi-mpc-for-autonomous-racing",
@@ -961,6 +961,14 @@
         "link_label": "Open the bracket on the class leaderboard",
         "frame_title": "ESE 6150 Race 3: bracket, schedule and standings"
       },
+      "media": {
+        "/media/news/news-ese-6150-fall-2026-class-track.jpg": {
+          "kind": "image",
+          "width": 2400,
+          "height": 1088,
+          "zoom": true
+        }
+      },
       "margin": {
         "kind": "youtube",
         "video_id": "7QcmhOvxNqg",
@@ -972,7 +980,15 @@
         "eyebrow": "Team 7, AnCARa Messi",
         "caption": "The car dribbles a tennis ball down a hallway.",
         "href": "/news/ancara-messi-f1tenth-meets-rocket-league",
-        "link_label": "Read the post"
+        "link_label": "Read the post",
+        "photo": {
+          "src": "/media/news/news-ese-6150-fall-2026-class-stairs-960.jpg",
+          "width": 960,
+          "height": 699,
+          "alt": "The ESE 6150 class on a staircase, beside a RoboRacer banner that reads Build. Code. Race.",
+          "caption": "ESE 6150, Fall 2026.",
+          "full": "/media/news/news-ese-6150-fall-2026-class-stairs.jpg"
+        }
       },
       "leaderboard": {
         "eyebrow": "Lab 7, in the simulator",
@@ -991,7 +1007,7 @@
           }
         }
       },
-      "sources": "Byline: the course's four teaching assistants, on Cedric Hollande's call (2026-12-18). Margin video: Team 7's own YouTube video from their post, placed beside the intro on Cedric Hollande's call (2026-12-18); its caption describes what the video shows. Intro drafted by the roundup's builder; Cedric Hollande (TA, ESE 6150) reviewed the draft on localhost on 2026-12-18, set the title's framing ('14 teams start at FTG and end with RL and MPPI') and asked for the bracket and the MPC replay on Spielberg. Final race facts (December 6, four cars a race, double elimination, Team 2 first, Team 6 second, Team 10 third) are from the class leaderboard's Race 3 board (roboracer-class.github.io/leaderboard, data/race-3.json and the officials' results sheet it reads), read 2026-12-18. 'Three times' are the board's Race 1, Race 2 and Race 3. Follow the gap is the board's lab 4, the first team lab; MPPI is lab 8 and reinforcement learning lab 9. The cover is team 14's photo from its own post. The blurbs are the maintainers' summaries of each post, in team order. Teams 2 and 3 each sent two posts: this uses PR #66 and the team 3 zip; the alternates are PR #85 (closed by its author) and PR #65. bracket.src is the board's own full-screen bracket view (?lab=race-3&full); leaderboard.board, rows and replay have the shape of courses.json catalog.leaderboard_heading."
+      "sources": "Byline: the course's four teaching assistants, on Cedric Hollande's call (2026-12-18). Class pictures (the staircase in the margin, the track in the text): two photos Cedric Hollande supplied and placed (2026-12-19); their captions say only what the pictures show. Title set by Cedric Hollande (2026-12-19): from Model Predictive Control. Margin video: Team 7's own YouTube video from their post, placed beside the intro on Cedric Hollande's call (2026-12-18); its caption describes what the video shows. Intro drafted by the roundup's builder; Cedric Hollande (TA, ESE 6150) reviewed the draft on localhost on 2026-12-18, set the title's framing ('14 teams start at FTG and end with RL and MPPI') and asked for the bracket and the MPC replay on Spielberg. Final race facts (December 6, four cars a race, double elimination, Team 2 first, Team 6 second, Team 10 third) are from the class leaderboard's Race 3 board (roboracer-class.github.io/leaderboard, data/race-3.json and the officials' results sheet it reads), read 2026-12-18. 'Three times' are the board's Race 1, Race 2 and Race 3. Follow the gap is the board's lab 4, the first team lab; MPPI is lab 8 and reinforcement learning lab 9. The cover is team 14's photo from its own post. The blurbs are the maintainers' summaries of each post, in team order. Teams 2 and 3 each sent two posts: this uses PR #66 and the team 3 zip; the alternates are PR #85 (closed by its author) and PR #65. bracket.src is the board's own full-screen bracket view (?lab=race-3&full); leaderboard.board, rows and replay have the shape of courses.json catalog.leaderboard_heading."
     }
   ]
 }
